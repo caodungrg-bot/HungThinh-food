@@ -1,0 +1,19 @@
+<%- include('partials/head', { description: 'Danh mục ' + rows.length + ' mặt hàng rau củ, trái cây, nấm, gia vị, trứng, đậu hũ, bún bánh của Hưng Thịnh Food, kèm đơn giá hôm nay.' }) %>
+<%- include('partials/header') %>
+<%- include('partials/banner', { heading: 'Sản phẩm', trail: [['Sản phẩm']] }) %>
+<section class="wrap products-page">
+  <nav class="cat-jump" aria-label="Nhóm hàng">
+    <% groups.forEach(function (g) { %><a href="#<%= g.slug %>"><%= g.name %> <small><%= g.total %></small></a><% }) %>
+  </nav>
+  <div>
+    <% groups.forEach(function (g) { %>
+    <div class="cat-block" id="<%= g.slug %>">
+      <div class="ribbon-head"><h2 class="ribbon"><%= g.name %></h2><span class="ribbon-more"><%= g.total %> mặt hàng, đơn giá phiên <%= date ? u.fmtDate(date, { year: false }) : '' %></span></div>
+      <ul class="pgrid four">
+        <% g.items.forEach(function (r) { %><li><%- include('partials/pcard', { r }) %></li><% }) %>
+      </ul>
+    </div>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials/footer') %>

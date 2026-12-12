@@ -1,8 +1,8 @@
 <%- include('partials/head', { description: 'Bảng giá sỉ và giá lẻ rau củ, trái cây chợ đầu mối Thủ Đức ngày ' + u.fmtDate(date) + '. Cập nhật mỗi sáng.' }) %>
 <%- include('partials/header') %>
 
+<%- include('partials/banner', { heading: 'Bảng giá ' + u.fmtDate(date, { weekday: true }).replace(/^./, function (c) { return c.toLowerCase(); }), trail: [['Bảng giá']] }) %>
 <section class="page-head wrap">
-  <h1>Bảng giá <%= u.fmtDate(date, { weekday: true }).replace(/^./, function (c) { return c.toLowerCase(); }) %></h1>
   <p class="page-sub">
     <% if (updatedAt) { %>Cập nhật lúc <%= u.fmtTime(updatedAt) %>. <% } %>
     <% if (!isToday) { %>Giá hôm nay chưa chốt, đang hiển thị giá phiên gần nhất. <% } %>
@@ -27,44 +27,48 @@
       <select id="sort">
         <option value="cat">Theo danh mục</option>
         <option value="name">Tên A–Z</option>
-        <option value="up">Tăng giá nhiều nhất</option>
-        <option value="down">Giảm giá nhiều nhất</option>
+        <% if (hasChange) { %><option value="up">Tăng giá nhiều nhất</option>
+        <option value="down">Giảm giá nhiều nhất</option><% } %>
         <option value="price">Giá thấp đến cao</option>
       </select>
     </label>
+    <div class="seg" role="group" aria-label="Kiểu hiển thị">
+      <button type="button" data-view="table" aria-pressed="true">Dạng bảng</button>
+      <button type="button" data-view="grid" aria-pressed="false">Dạng ảnh</button>
+    </div>
     <a class="btn btn-small" href="/bang-gia.xlsx">Tải Excel</a>
     <button class="btn btn-small btn-ghost" type="button" data-print>In bảng giá</button>
   </div>
 </section>
 
 <section class="wrap">
-  <table class="price-table" id="price-table">
+  <table class="price-table<%= hasRetail ? '' : ' no-retail' %>" id="price-table">
     <thead>
       <tr>
         <th scope="col">Mặt hàng</th>
         <th scope="col">Đơn vị</th>
-        <th scope="col" class="num">Giá sỉ</th>
-        <th scope="col" class="num">Giá lẻ</th>
-        <th scope="col" class="num">So phiên trước</th>
+        <th scope="col" class="num">Đơn giá</th>
+        <% if (hasRetail) { %><th scope="col" class="num">Giá lẻ</th><% } %>
+        <% if (hasChange) { %><th scope="col" class="num">So phiên trước</th><% } %>
       </tr>
     </thead>
     <% categories.forEach(function (c) { const list = rows.filter(r => r.category_id === c.id); if (!list.length) return; %>
     <tbody data-group="<%= c.slug %>">
-      <tr class="group-row"><th colspan="5" scope="rowgroup"><%- include('partials/caticon', { slug: c.slug }) %><%= c.name %></th></tr>
+      <tr class="group-row"><th colspan="<%= 3 + (hasRetail ? 1 : 0) + (hasChange ? 1 : 0) %>" scope="rowgroup"><%- include('partials/caticon', { slug: c.slug }) %><%= c.name %></th></tr>
       <% list.forEach(function (r) { %>
       <tr class="item" data-cat="<%= c.slug %>" data-name="<%= r.name %> <%= r.origin %>" data-price="<%= r.wholesale || 0 %>" data-pct="<%= r.pct === null ? 0 : r.pct.toFixed(3) %>" data-sort="<%= r.category_sort * 1000 + r.sort %>">
-        <th scope="row"><a href="/bang-gia/<%= r.slug %>"><%= r.name %></a><small><%= r.origin %></small></th>
+        <th scope="row"><a href="/bang-gia/<%= r.slug %>"><span class="thumb"><% if (r.image) { %><img src="<%= u.img(r.image, 's') %>" alt="" loading="lazy" width="360" height="270"><% } else { %><%- include('partials/caticon', { slug: c.slug }) %><% } %></span><span class="pname"><%= r.name %><% if (r.origin) { %><small><%= r.origin %></small><% } %></span></a></th>
         <td class="unit"><%= r.unit %></td>
         <td class="num price"><%= r.wholesale ? u.fmtMoney(r.wholesale) : '–' %></td>
-        <td class="num retail"><%= r.retail ? u.fmtMoney(r.retail) : '–' %></td>
-        <td class="num"><%- include('partials/change', { r }) %></td>
+        <% if (hasRetail) { %><td class="num retail"><%= r.retail ? u.fmtMoney(r.retail) : '–' %></td><% } %>
+        <% if (hasChange) { %><td class="num"><%- include('partials/change', { r }) %></td><% } %>
       </tr>
       <% }) %>
     </tbody>
     <% }) %>
   </table>
   <p class="empty-state" id="empty" hidden>Không có mặt hàng nào khớp. Thử từ khóa ngắn hơn hoặc chọn "Tất cả" danh mục. Cần hàng không có trong bảng? <a href="/lien-he">Gửi yêu cầu</a>, chúng tôi tìm tại chợ cho bạn.</p>
-  <p class="table-note">Giá tính bằng đồng (VNĐ). Giá trên website để tham khảo, giá chốt theo xác nhận khi đặt hàng.</p>
+  <p class="table-note">Giá tính bằng đồng (VNĐ). Ảnh chỉ để minh họa (<a href="/nguon-anh">nguồn ảnh</a>). Giá trên website để tham khảo, giá chốt theo xác nhận khi đặt hàng.</p>
 </section>
 
 <%- include('partials/footer') %>

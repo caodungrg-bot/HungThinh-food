@@ -1,5 +1,5 @@
 node_modules/
-data/
+/data/
 *.db
 *.db-wal
 *.db-shm
@@ -7,3 +7,6 @@ data/
 .DS_Store
 Thumbs.db
 npm-debug.log*
+
+# File báo giá gốc (dữ liệu đã chuyển vào src/data/catalog.json)
+/*.xlsx

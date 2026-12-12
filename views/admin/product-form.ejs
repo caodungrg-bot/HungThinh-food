@@ -1,7 +1,7 @@
 <%- include('_head') %>
 <div class="a-head"><h1><%= title %></h1></div>
 <% if (error) { %><p class="notice err" role="alert"><%= error %></p><% } %>
-<form class="a-card a-form" method="post" action="/admin/mat-hang">
+<form class="a-card a-form" method="post" action="/admin/mat-hang?_csrf=<%= csrf %>" enctype="multipart/form-data">
   <input type="hidden" name="_csrf" value="<%= csrf %>">
   <% if (p.id) { %><input type="hidden" name="id" value="<%= p.id %>"><% } %>
   <label>Tên mặt hàng<input name="name" value="<%= p.name || '' %>" required maxlength="100"></label>
@@ -15,7 +15,16 @@
   <label>Nguồn hàng<input name="origin" value="<%= p.origin || '' %>" maxlength="60" placeholder="Đà Lạt, Tiền Giang..."></label>
   <label>Thứ tự hiển thị<input name="sort" type="number" value="<%= p.sort || 0 %>"></label>
   <label class="wide">Ghi chú hiển thị trên trang mặt hàng<input name="note" value="<%= p.note || '' %>" maxlength="300" placeholder="Ví dụ: hàng loại 1, trái 300–400 g"></label>
+  <div class="wide photo-field">
+    <div class="photo-preview"><% if (p.image) { %><img src="<%= u.img(p.image, 'm') %>" alt="Ảnh hiện tại" data-preview><% } else { %><span data-preview-empty>Chưa có ảnh</span><img alt="" data-preview hidden><% } %></div>
+    <div>
+      <label>Ảnh mặt hàng (JPG, PNG, tối đa 8 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-photo></label>
+      <p class="muted">Ảnh được tự cắt khung 4:3 và nén nhẹ. Nên chụp mặt hàng thật, đủ sáng, nền gọn.</p>
+      <% if (p.image) { %><label class="check"><input type="checkbox" name="remove_image" value="1"> Xóa ảnh hiện tại</label><% } %>
+    </div>
+  </div>
   <label class="check"><input type="checkbox" name="active" value="1" <%= p.active ? 'checked' : '' %>> Hiển thị trên bảng giá</label>
+  <label class="check"><input type="checkbox" name="featured" value="1" <%= p.featured ? 'checked' : '' %>> Mặt hàng tiêu biểu (hiện ở trang chủ)</label>
   <div class="wide actions"><button class="btn" type="submit">Lưu mặt hàng</button> <a class="btn-lite" href="/admin/mat-hang">Hủy</a></div>
 </form>
 <%- include('_foot') %>

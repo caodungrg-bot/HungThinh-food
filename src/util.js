@@ -54,4 +54,9 @@ function parseMoney(v) {
   return Number.isFinite(n) ? n : null;
 }
 
-module.exports = { TZ, todayVN, isISODate, addDays, fmtDate, fmtTime, fmtMoney, slugify, parseMoney };
+// Ảnh mặt hàng lưu dạng tiền tố, ví dụ "/img/sp/tomatoes" -> "/img/sp/tomatoes-s.webp"
+function img(prefix, size = 'm') {
+  return prefix ? `${prefix}-${size}.webp` : '';
+}
+
+module.exports = { img, TZ, todayVN, isISODate, addDays, fmtDate, fmtTime, fmtMoney, slugify, parseMoney };

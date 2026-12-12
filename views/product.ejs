@@ -1,15 +1,15 @@
-<%- include('partials/head', { description: 'Giá ' + p.name.toLowerCase() + ' chợ đầu mối Thủ Đức hôm nay: ' + u.fmtMoney(row && row.wholesale) + ' đ/' + p.unit + '. Lịch sử giá 90 ngày.' }) %>
+<%- include('partials/head', { description: 'Giá ' + p.name.toLowerCase() + ' chợ đầu mối Thủ Đức hôm nay: ' + u.fmtMoney(row && row.wholesale) + ' đ/' + p.unit + '. Ảnh và lịch sử giá.' }) %>
 <%- include('partials/header') %>
 
-<nav class="crumbs wrap" aria-label="Đường dẫn"><a href="/bang-gia">Bảng giá</a><span aria-hidden="true">/</span><a href="/bang-gia?danh-muc=<%= p.category_slug %>"><%= p.category_name %></a><span aria-hidden="true">/</span><span aria-current="page"><%= p.name %></span></nav>
+<%- include('partials/banner', { heading: p.name, trail: [['Sản phẩm', '/san-pham'], [p.category_name, '/san-pham#' + p.category_slug], [p.name]] }) %>
 
 <section class="wrap product">
   <div class="product-main">
-    <h1><%= p.name %></h1>
-    <p class="product-origin">Nguồn hàng: <%= p.origin || 'Chợ đầu mối Thủ Đức' %><% if (p.note) { %>. <%= p.note %><% } %></p>
+    <h2 class="product-title"><%= p.name %></h2>
+    <p class="product-origin">Đơn vị tính: <%= p.unit %>. Nguồn hàng: <%= p.origin || 'chợ đầu mối Thủ Đức' %><% if (p.note) { %>. <%= p.note %><% } %></p>
     <div class="product-price">
       <div>
-        <span class="label">Giá sỉ <%= row && row.price_date ? u.fmtDate(row.price_date, { year: false }) : '' %></span>
+        <span class="label">Đơn giá <%= row && row.price_date ? u.fmtDate(row.price_date, { year: false }) : '' %></span>
         <b class="num"><%= row && row.wholesale ? u.fmtMoney(row.wholesale) : '–' %></b><span class="per">đ/<%= p.unit %></span>
       </div>
       <% if (row && row.retail) { %>
@@ -18,7 +18,7 @@
         <b class="num small"><%= u.fmtMoney(row.retail) %></b><span class="per">đ/<%= p.unit %></span>
       </div>
       <% } %>
-      <div><span class="label">So phiên trước</span><%- include('partials/change', { r: row || { change: null } }) %></div>
+      <% if (row && row.change !== null) { %><div><span class="label">So phiên trước</span><%- include('partials/change', { r: row }) %></div><% } %>
     </div>
     <div class="hero-actions">
       <a class="btn btn-primary" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Đặt <%= p.name.toLowerCase() %> qua Zalo</a>
@@ -26,15 +26,22 @@
     </div>
   </div>
 
+  <div class="product-side">
+  <% if (p.image) { %>
+  <figure class="product-photo">
+    <img src="<%= u.img(p.image, 'm') %>" alt="<%= p.name %> (ảnh minh họa)" width="900" height="675">
+    <figcaption>Ảnh minh họa<% if (credit) { %>: <a href="<%= credit.page %>" target="_blank" rel="noopener"><%= credit.artist || 'Wikimedia Commons' %></a>, <%= credit.license %><% } %></figcaption>
+  </figure>
+  <% } %>
   <div class="chart-card">
     <div class="chart-head">
-      <h2>Giá sỉ theo ngày</h2>
+      <h2>Đơn giá theo ngày</h2>
       <div class="seg" role="group" aria-label="Khoảng thời gian">
         <button type="button" data-range="30" aria-pressed="true">30 ngày</button>
         <button type="button" data-range="90" aria-pressed="false">90 ngày</button>
       </div>
     </div>
-    <div id="chart" class="chart" role="img" aria-label="Biểu đồ giá sỉ <%= p.name %> theo ngày"></div>
+    <div id="chart" class="chart" role="img" aria-label="Biểu đồ đơn giá <%= p.name %> theo ngày"></div>
     <script type="application/json" id="hist-data"><%- JSON.stringify({ unit: p.unit, history: hist.map(h => [h.date, h.wholesale]) }).replace(/</g, '\\u003c') %></script>
     <% if (stats) { %>
     <dl class="stats">
@@ -44,14 +51,15 @@
     </dl>
     <% } %>
   </div>
+  </div>
 </section>
 
 <% if (related.length) { %>
 <section class="wrap related">
-  <h2>Cùng danh mục <%= p.category_name.toLowerCase() %></h2>
-  <ul>
+  <h2>Cùng nhóm <%= p.category_name.toLowerCase() %></h2>
+  <ul class="pgrid">
   <% related.forEach(function (r) { %>
-    <li><a href="/bang-gia/<%= r.slug %>"><span><%= r.name %></span><span class="num"><%= u.fmtMoney(r.wholesale) %> đ/<%= r.unit %></span><%- include('partials/change', { r }) %></a></li>
+    <li><%- include('partials/pcard', { r }) %></li>
   <% }) %>
   </ul>
 </section>

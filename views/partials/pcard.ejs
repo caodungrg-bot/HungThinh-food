@@ -1,0 +1,7 @@
+<a class="pcard" href="/bang-gia/<%= r.slug %>">
+  <span class="pcard-img"><% if (r.image) { %><img src="<%= u.img(r.image, 's') %>" alt="<%= r.name %>" loading="lazy" width="360" height="270"><% } else { %><%- include('caticon', { slug: r.category_slug }) %><% } %></span>
+  <span class="pcard-body">
+    <span class="pcard-name"><%= r.name %></span>
+    <span class="pcard-price">Giá: <b><%= r.wholesale ? u.fmtMoney(r.wholesale) + ' đ' : 'Liên hệ' %></b><% if (r.wholesale) { %>/<%= r.unit %><% } %></span>
+  </span>
+</a>

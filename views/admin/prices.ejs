@@ -2,7 +2,7 @@
 <div class="a-head">
   <div>
     <h1>Giá ngày <%= u.fmtDate(date, { weekday: true }) %></h1>
-    <p class="muted">Đã có giá <b><%= filled %></b>/<%= rows.length %> mặt hàng cho ngày này. Ô trống được điền sẵn giá phiên gần nhất, bấm Lưu để chốt. Xóa trắng giá sỉ nếu hôm nay không bán mặt hàng đó.</p>
+    <p class="muted">Đã có giá <b><%= filled %></b>/<%= rows.length %> mặt hàng cho ngày này. Ô trống được điền sẵn giá phiên gần nhất, bấm Lưu để chốt. Xóa trắng đơn giá nếu hôm nay không bán mặt hàng đó. Giá lẻ không bắt buộc, để trống thì website chỉ hiện một cột Đơn giá.</p>
   </div>
   <form class="date-pick" method="get" action="/admin">
     <a class="btn-lite" href="/admin?ngay=<%= addDays(date, -1) %>" aria-label="Ngày trước">‹</a>
@@ -21,7 +21,7 @@
     <button class="btn" type="submit">Lưu giá ngày <%= u.fmtDate(date, { year: false }) %></button>
   </div>
   <table class="a-table" id="ptable">
-    <thead><tr><th>Mã</th><th>Mặt hàng</th><th>Đơn vị</th><th class="num">Phiên trước</th><th class="num">Giá sỉ (đ)</th><th class="num">Giá lẻ (đ)</th><th>Trạng thái</th></tr></thead>
+    <thead><tr><th>Mã</th><th>Mặt hàng</th><th>Đơn vị</th><th class="num">Phiên trước</th><th class="num">Đơn giá (đ)</th><th class="num">Giá lẻ (tùy chọn)</th><th>Trạng thái</th></tr></thead>
     <tbody>
     <% rows.forEach(function (r) { const isSet = r.price_date === date; const prevW = isSet ? r.prev : r.wholesale; %>
       <tr data-name="<%= r.name %> <%= r.code %>">
@@ -29,7 +29,7 @@
         <td><b><%= r.name %></b> <small class="muted"><%= r.category_name %></small></td>
         <td class="muted"><%= r.unit %></td>
         <td class="num muted"><%= prevW ? u.fmtMoney(prevW) : '–' %></td>
-        <td class="num"><input class="money" name="wholesale" inputmode="numeric" value="<%= r.wholesale ? u.fmtMoney(r.wholesale) : '' %>" data-prev="<%= prevW || '' %>" aria-label="Giá sỉ <%= r.name %>"></td>
+        <td class="num"><input class="money" name="wholesale" inputmode="numeric" value="<%= r.wholesale ? u.fmtMoney(r.wholesale) : '' %>" data-prev="<%= prevW || '' %>" aria-label="Đơn giá <%= r.name %>"></td>
         <td class="num"><input class="money" name="retail" inputmode="numeric" value="<%= r.retail ? u.fmtMoney(r.retail) : '' %>" aria-label="Giá lẻ <%= r.name %>"></td>
         <td><% if (isSet) { %><span class="tag ok">Đã chốt</span><% } else { %><span class="tag">Chưa chốt</span><% } %></td>
       </tr>

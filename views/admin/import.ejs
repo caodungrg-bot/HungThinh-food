@@ -12,7 +12,7 @@
 <form class="a-card upload" method="post" action="/admin/nhap-excel?_csrf=<%= csrf %>" enctype="multipart/form-data">
   <label>Áp dụng cho ngày<input type="date" name="date" value="<%= today %>" required></label>
   <label class="drop">File Excel (.xlsx) hoặc CSV<input type="file" name="file" accept=".xlsx,.csv" required></label>
-  <p class="muted">Cột bắt buộc: <b>Mã</b> hoặc <b>Tên mặt hàng</b>, và <b>Giá sỉ</b>. Cột <b>Giá lẻ</b> không bắt buộc.</p>
+  <p class="muted">Cột bắt buộc: <b>Mã</b> hoặc <b>Tên hàng</b>, và <b>Đơn giá</b>. Dùng được luôn file báo giá hằng tháng (cột "Tên hàng hóa", "Đơn giá tháng ..."). Cột <b>Giá lẻ</b> không bắt buộc.</p>
   <button class="btn" type="submit">Đọc file và xem trước</button>
 </form>
 <% } else { %>
@@ -26,7 +26,7 @@
     <a class="btn-lite" href="/admin/nhap-excel">Chọn file khác</a>
   </form>
   <table class="a-table">
-    <thead><tr><th>Dòng</th><th>Mã</th><th>Tên trong file</th><th>Khớp với</th><th class="num">Giá cũ</th><th class="num">Giá sỉ mới</th><th class="num">Giá lẻ</th><th>Ghi chú</th></tr></thead>
+    <thead><tr><th>Dòng</th><th>Mã</th><th>Tên trong file</th><th>Khớp với</th><th class="num">Giá cũ</th><th class="num">Đơn giá mới</th><th class="num">Giá lẻ</th><th>Ghi chú</th></tr></thead>
     <tbody>
     <% preview.rows.forEach(function (r) { const ok = r.product && r.wholesale; const diff = ok && r.old ? (r.wholesale - r.old) / r.old : 0; %>
       <tr class="<%= ok ? '' : 'bad' %>">
@@ -35,7 +35,7 @@
         <td class="num muted"><%= u.fmtMoney(r.old) %></td>
         <td class="num"><b><%= u.fmtMoney(r.wholesale) %></b></td>
         <td class="num"><%= u.fmtMoney(r.retail) %></td>
-        <td><%= !r.product ? 'Không tìm thấy mặt hàng' : !r.wholesale ? 'Thiếu giá sỉ' : Math.abs(diff) > 0.3 ? 'Chênh ' + Math.round(diff * 100) + '%, kiểm tra lại' : '' %></td>
+        <td><%= !r.product ? 'Không tìm thấy mặt hàng' : !r.wholesale ? 'Thiếu đơn giá' : Math.abs(diff) > 0.3 ? 'Chênh ' + Math.round(diff * 100) + '%, kiểm tra lại' : '' %></td>
       </tr>
     <% }) %>
     </tbody>

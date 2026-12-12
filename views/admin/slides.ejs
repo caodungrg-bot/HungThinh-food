@@ -1,0 +1,29 @@
+<%- include('_head') %>
+<div class="a-head"><div><h1>Ảnh đầu trang (slider)</h1><p class="muted">Ảnh lớn chạy tự động ở đầu trang chủ. Nên dùng ảnh ngang, rộng từ 1600 px: sạp hàng ở chợ, kho, xe giao hàng, đội ngũ. Ảnh được tự cắt cho máy tính và điện thoại. Khi chưa có ảnh nào, trang chủ dùng ảnh các nhóm hàng.</p></div></div>
+<% if (error) { %><p class="notice err" role="alert"><%= error %></p><% } %>
+<% slides.forEach(function (s) { %>
+<form class="a-card a-form slide-row" method="post" action="/admin/slider?_csrf=<%= csrf %>" enctype="multipart/form-data">
+  <input type="hidden" name="id" value="<%= s.id %>">
+  <div class="wide slide-edit">
+    <img src="<%= s.image %>-l.webp" alt="" class="slide-thumb">
+    <div class="slide-fields">
+      <label>Tiêu đề<input name="title" value="<%= s.title %>" maxlength="120"></label>
+      <label>Dòng mô tả<input name="subtitle" value="<%= s.subtitle %>" maxlength="240"></label>
+      <label>Nút dẫn tới (vd. /bang-gia)<input name="link" value="<%= s.link %>" maxlength="200"></label>
+      <label>Thứ tự<input name="sort" type="number" value="<%= s.sort %>"></label>
+      <label>Thay ảnh<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+  </div>
+  <div class="wide actions"><button class="btn" type="submit">Lưu</button><button class="btn-lite danger" name="action" value="delete" data-confirm="Xóa ảnh này khỏi slider?">Xóa</button></div>
+</form>
+<% }) %>
+<form class="a-card a-form" method="post" action="/admin/slider?_csrf=<%= csrf %>" enctype="multipart/form-data">
+  <h2 class="wide">Thêm ảnh mới</h2>
+  <label class="wide">Ảnh (JPG, PNG, tối đa 8 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>
+  <label>Tiêu đề<input name="title" maxlength="120" placeholder="Rau củ chợ đầu mối Thủ Đức"></label>
+  <label>Dòng mô tả<input name="subtitle" maxlength="240" placeholder="Giao tận bếp trước 7 giờ sáng"></label>
+  <label>Nút dẫn tới<input name="link" maxlength="200" placeholder="/bang-gia"></label>
+  <label>Thứ tự<input name="sort" type="number" value="<%= slides.length + 1 %>"></label>
+  <div class="wide actions"><button class="btn" type="submit">Thêm ảnh</button></div>
+</form>
+<%- include('_foot') %>

@@ -70,6 +70,15 @@
         apply();
       });
     });
+    // Dạng bảng / dạng ảnh (ghi nhớ lựa chọn)
+    var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+    var setView = function (v) {
+      table.classList.toggle('as-grid', v === 'grid');
+      views.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+      try { localStorage.setItem('ht-view', v); } catch (e) {}
+    };
+    views.forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
+    try { if (localStorage.getItem('ht-view') === 'grid') setView('grid'); } catch (e) {}
     q.addEventListener('input', apply);
     sort.addEventListener('change', apply);
     apply();
@@ -94,7 +103,7 @@
     var draw = function () {
       chartEl.innerHTML = '';
       var pts = all.slice(-range);
-      if (pts.length < 2) { chartEl.textContent = 'Chưa đủ dữ liệu để vẽ biểu đồ.'; return; }
+      if (pts.length < 2) { chartEl.innerHTML = '<p class="chart-empty">Biểu đồ sẽ hiện khi có giá từ hai ngày trở lên. Giá được cập nhật hằng ngày.</p>'; return; }
       var W = chartEl.clientWidth, H = chartEl.clientHeight;
       var m = { t: 12, r: 12, b: 26, l: 56 };
       var vals = pts.map(function (p) { return p[1]; });
@@ -158,4 +167,54 @@
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
     draw();
   }
+})();
+
+// Menu điện thoại, nút lên đầu trang, slider đầu trang
+(function () {
+  var btn = document.querySelector('[data-menu]');
+  var nav = document.getElementById('site-nav');
+  if (btn && nav) btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    nav.hidden = !open;
+  });
+
+  var top = document.querySelector('[data-top]');
+  if (top) {
+    var onScroll = function () { top.hidden = window.scrollY < 600; };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  }
+
+  var slider = document.querySelector('[data-slider]');
+  if (!slider) return;
+  var slides = Array.prototype.slice.call(slider.querySelectorAll('.slide'));
+  var dots = Array.prototype.slice.call(slider.querySelectorAll('[data-dot]'));
+  if (slides.length < 2) return;
+  var cur = 0, timer = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var go = function (n) {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) {
+      s.classList.toggle('is-active', i === cur);
+      if (i === cur) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+    });
+    dots.forEach(function (d, i) { d.setAttribute('aria-current', String(i === cur)); });
+  };
+  var play = function () { if (!reduce) { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 6000); } };
+  slider.querySelector('[data-prev]').addEventListener('click', function () { go(cur - 1); play(); });
+  slider.querySelector('[data-next]').addEventListener('click', function () { go(cur + 1); play(); });
+  dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.dot); play(); }); });
+  slider.addEventListener('mouseenter', function () { clearInterval(timer); });
+  slider.addEventListener('mouseleave', play);
+  slider.addEventListener('focusin', function () { clearInterval(timer); });
+  var x0 = null;
+  slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); play(); }
+  });
+  play();
 })();

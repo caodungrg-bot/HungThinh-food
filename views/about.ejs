@@ -1,7 +1,8 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
+<%- include('partials/banner', { heading: 'Giới thiệu', trail: [['Giới thiệu']] }) %>
 <section class="wrap page-head">
-  <h1>Bạn hàng của bếp, từ chợ đầu mối Thủ Đức</h1>
+  <h2 class="script">Bạn hàng của bếp, từ chợ đầu mối Thủ Đức</h2>
   <p class="page-sub">Hưng Thịnh bắt đầu từ một sạp rau ở chợ đầu mối Thủ Đức. Hôm nay chúng tôi vẫn đứng ở chợ mỗi đêm, chỉ khác là giao hàng đi xa hơn.</p>
 </section>
 <section class="wrap prose-grid">
@@ -17,7 +18,7 @@
     </ul>
   </div>
   <aside class="about-aside">
-    <h2>Khu vực giao hàng</h2>
+    <h2 id="giao-hang">Khu vực giao hàng</h2>
     <p>Nội thành TP.HCM, TP. Thủ Đức cũ, Dĩ An và Thuận An (Bình Dương cũ). Khu vực khác vui lòng liên hệ.</p>
     <h2>Giờ làm việc</h2>
     <p><%= site.hours %></p>

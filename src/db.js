@@ -53,19 +53,37 @@ CREATE TABLE IF NOT EXISTS messages (
   is_read INTEGER NOT NULL DEFAULT 0
 );
 
+CREATE TABLE IF NOT EXISTS slides (
+  id INTEGER PRIMARY KEY,
+  image TEXT NOT NULL,
+  title TEXT NOT NULL DEFAULT '',
+  subtitle TEXT NOT NULL DEFAULT '',
+  link TEXT NOT NULL DEFAULT '',
+  sort INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
 `);
 
+// Nâng cấp CSDL cũ: thêm cột nếu chưa có
+const cols = db.prepare('PRAGMA table_info(products)').all().map((c) => c.name);
+if (!cols.includes('image')) db.exec("ALTER TABLE products ADD COLUMN image TEXT NOT NULL DEFAULT ''");
+if (!cols.includes('featured')) db.exec('ALTER TABLE products ADD COLUMN featured INTEGER NOT NULL DEFAULT 0');
+
+const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
 const DEFAULT_SETTINGS = {
+  company: 'Công ty TNHH Hưng Thịnh Food',
   phone: '0900 000 000',
   zalo: '0900000000',
   email: 'lienhe@hungthinhfood.vn',
   address: 'Sạp A-00, Chợ đầu mối nông sản Thủ Đức, 141 Quốc lộ 1A, P. Tam Bình, TP. Hồ Chí Minh',
   hours: 'Nhận đơn 7:00 – 22:00, giao hàng 3:00 – 7:00 sáng hằng ngày',
-  wholesale_note: 'Giá sỉ áp dụng cho đơn từ 10 kg mỗi mặt hàng hoặc đơn từ 1.000.000 đ. Giá có thể thay đổi trong ngày theo giá chợ.',
+  wholesale_note: 'Đơn giá tham khảo theo báo giá của Hưng Thịnh Food, có thể thay đổi theo giá chợ. Liên hệ để có giá theo số lượng và điều kiện công nợ.',
   map_query: 'Chợ đầu mối nông sản Thủ Đức',
 };
 
@@ -85,6 +103,10 @@ function tx(fn) {
   db.exec('BEGIN');
   try { const r = fn(); db.exec('COMMIT'); return r; }
   catch (e) { db.exec('ROLLBACK'); throw e; }
+}
+
+function slides() {
+  return db.prepare('SELECT * FROM slides ORDER BY sort, id').all();
 }
 
 function categories() {
@@ -172,6 +194,6 @@ function savePrices(date, items) {
 }
 
 module.exports = {
-  db, DB_FILE, DATA_DIR, tx, categories, getSettings, saveSettings, DEFAULT_SETTINGS,
+  db, DB_FILE, DATA_DIR, UPLOAD_DIR, tx, categories, slides, getSettings, saveSettings, DEFAULT_SETTINGS,
   latestPriceDate, board, lastUpdatedAt, productBySlug, history, savePrices, upsertPriceStmt,
 };

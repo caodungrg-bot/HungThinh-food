@@ -1,7 +1,7 @@
 'use strict';
 const express = require('express');
 const db = require('../db');
-const { todayVN, fmtDate } = require('../util');
+const { todayVN, fmtDate, img: u_img } = require('../util');
 const { priceWorkbook } = require('../excel');
 
 const router = express.Router();
@@ -9,20 +9,51 @@ const router = express.Router();
 function boardContext() {
   const date = db.latestPriceDate();
   const rows = db.board(date);
-  return { date, rows, updatedAt: date ? db.lastUpdatedAt(date) : null, isToday: date === todayVN(), categories: db.categories() };
+  return {
+    date, rows, updatedAt: date ? db.lastUpdatedAt(date) : null, isToday: date === todayVN(), categories: db.categories(),
+    hasRetail: rows.some((r) => r.retail),
+    hasChange: rows.some((r) => r.prev !== null),
+  };
+}
+
+let credits = {};
+try { credits = require('../data/image-credits.json'); } catch { credits = {}; }
+const creditOf = (image) => (image && image.startsWith('/img/sp/') ? credits[image.slice(8)] || null : null);
+
+function groupByCategory(rows, categories, perCat) {
+  return categories.map((c) => {
+    const list = rows.filter((r) => r.category_id === c.id);
+    // ưu tiên mặt hàng tiêu biểu, rồi mặt hàng có ảnh
+    const sorted = [...list].sort((x, y) => (y.featured - x.featured) || ((y.image ? 1 : 0) - (x.image ? 1 : 0)));
+    return { ...c, total: list.length, items: perCat ? sorted.slice(0, perCat) : list, cover: (sorted.find((r) => r.image) || {}).image || '' };
+  }).filter((g) => g.total);
 }
 
 router.get('/', (req, res) => {
   const ctx = boardContext();
-  const withChange = ctx.rows.filter((r) => r.pct !== null && r.change !== 0);
-  const up = [...withChange].filter((r) => r.change > 0).sort((a, b) => b.pct - a.pct).slice(0, 5);
-  const down = [...withChange].filter((r) => r.change < 0).sort((a, b) => a.pct - b.pct).slice(0, 5);
-  // Hero: mặt hàng tiêu biểu mỗi danh mục
-  const featuredNames = ['Cải ngọt', 'Rau muống', 'Cà chua', 'Khoai tây Đà Lạt', 'Hành lá', 'Dưa leo', 'Cà rốt', 'Bắp cải trắng', 'Ớt hiểm'];
-  const featured = featuredNames.map((n) => ctx.rows.find((r) => r.name === n)).filter(Boolean);
-  const counts = {};
-  for (const r of ctx.rows) counts[r.category_slug] = (counts[r.category_slug] || 0) + 1;
-  res.render('home', { ...ctx, up, down, featured, counts, title: null });
+  let featured = ctx.rows.filter((r) => r.featured && r.wholesale);
+  if (featured.length < 8) featured = featured.concat(ctx.rows.filter((r) => !r.featured && r.image && r.wholesale)).slice(0, 8);
+  const groups = groupByCategory(ctx.rows, ctx.categories, 4);
+  // Slider: ảnh admin tải lên; nếu chưa có thì dùng ảnh các nhóm hàng
+  let slides = db.slides().map((s) => ({ ...s, wide: `${s.image}-l.webp`, tall: `${s.image}-p.webp` }));
+  if (!slides.length) {
+    const text = {
+      'rau-la': ['Rau xanh lấy mỗi đêm tại chợ đầu mối Thủ Đức', 'Nhặt theo từng đơn, giao tận bếp trước 7 giờ sáng'],
+      'cu-qua': ['Củ quả Đà Lạt và miền Tây, đơn giá cập nhật mỗi ngày', 'Hơn 260 mặt hàng cho nhà hàng, bếp ăn và gia đình'],
+      'trai-cay': ['Trái cây tươi cho quán, tiệc và gia đình', 'Xem đơn giá hôm nay, đặt hàng qua Zalo'],
+    };
+    slides = groups.filter((g) => text[g.slug] && g.cover).map((g) => ({
+      title: text[g.slug][0], subtitle: text[g.slug][1], link: '/bang-gia', wide: u_img(g.cover, 'm'), tall: u_img(g.cover, 'm'), fallback: true,
+    }));
+  }
+  const up = ctx.rows.filter((r) => r.change > 0).length;
+  const down = ctx.rows.filter((r) => r.change < 0).length;
+  res.render('home', { ...ctx, featured, groups, slides, priceRows: featured.slice(0, 8), up, down, title: null });
+});
+
+router.get('/san-pham', (req, res) => {
+  const ctx = boardContext();
+  res.render('products', { ...ctx, groups: groupByCategory(ctx.rows, ctx.categories, 0), title: 'Sản phẩm' });
 });
 
 router.get('/bang-gia', (req, res) => {
@@ -54,7 +85,16 @@ router.get('/bang-gia/:slug', (req, res, next) => {
     avg30: Math.round(last30.reduce((a, b) => a + b, 0) / last30.length),
   } : null;
   const related = db.board(date).filter((r) => r.category_id === p.category_id && r.id !== p.id).slice(0, 6);
-  res.render('product', { p, row, hist, stats, related, date, title: `Giá ${p.name.toLowerCase()} hôm nay` });
+  res.render('product', { p, row, hist, stats, related, date, credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay` });
+});
+
+router.get('/nguon-anh', (req, res) => {
+  const used = new Map();
+  for (const r of db.board(db.latestPriceDate())) {
+    const c = creditOf(r.image);
+    if (c) { if (!used.has(r.image)) used.set(r.image, { ...c, image: r.image, names: [] }); used.get(r.image).names.push(r.name); }
+  }
+  res.render('credits', { title: 'Nguồn ảnh minh họa', list: [...used.values()] });
 });
 
 router.get('/gioi-thieu', (req, res) => res.render('about', { title: 'Về Hưng Thịnh' }));
@@ -85,7 +125,7 @@ router.get('/robots.txt', (req, res) => {
 router.get('/sitemap.xml', (req, res) => {
   const base = res.locals.baseUrl;
   const today = todayVN();
-  const urls = ['/', '/bang-gia', '/gioi-thieu', '/lien-he', ...db.board().map((r) => `/bang-gia/${r.slug}`)];
+  const urls = ['/', '/san-pham', '/bang-gia', '/gioi-thieu', '/lien-he', '/nguon-anh', ...db.board().map((r) => `/bang-gia/${r.slug}`)];
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${base}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq></url>`).join('')}</urlset>`);
 });
 

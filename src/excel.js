@@ -2,7 +2,7 @@
 const ExcelJS = require('exceljs');
 const { fmtDate, parseMoney } = require('./util');
 
-const HEADERS = ['Mã', 'Tên mặt hàng', 'Danh mục', 'Đơn vị', 'Giá sỉ (đ)', 'Giá lẻ (đ)'];
+const HEADERS = ['Mã', 'Tên mặt hàng', 'Danh mục', 'Đơn vị', 'Đơn giá (đ)', 'Giá lẻ (đ)'];
 
 function styleHeader(row) {
   row.font = { bold: true, color: { argb: 'FFFFFFFF' } };
@@ -38,8 +38,8 @@ function templateWorkbook(rows, date) {
   ws.views = [{ state: 'frozen', ySplit: 1 }];
   const note = wb.addWorksheet('Huong dan');
   note.addRow([`Giá trong file được lấy từ ngày ${fmtDate(date)}.`]);
-  note.addRow(['Chỉ sửa cột "Giá sỉ (đ)" và "Giá lẻ (đ)". Giữ nguyên cột "Mã" để hệ thống nhận đúng mặt hàng.']);
-  note.addRow(['Để trống giá sỉ nếu hôm nay không bán mặt hàng đó. Có thể gõ 18000 hoặc 18.000.']);
+  note.addRow(['Chỉ sửa cột "Đơn giá (đ)" (và "Giá lẻ (đ)" nếu có). Giữ nguyên cột "Mã" để hệ thống nhận đúng mặt hàng.']);
+  note.addRow(['Để trống đơn giá nếu hôm nay không bán mặt hàng đó. Có thể gõ 18000 hoặc 18.000.']);
   note.getColumn(1).width = 100;
   return wb;
 }
@@ -106,12 +106,12 @@ async function parsePriceFile(buffer, filename) {
       const t = norm(v);
       if (/^mã/.test(t) || t === 'code') map.code = col;
       else if (/tên/.test(t)) map.name = col;
-      else if (/giá\s*sỉ|^giá$|giá bán|wholesale/.test(t)) map.wholesale = col;
+      else if (/giá\s*sỉ|^giá$|giá bán|đơn giá|wholesale/.test(t)) map.wholesale = col;
       else if (/giá\s*lẻ|retail/.test(t)) map.retail = col;
     });
     if ((map.code !== undefined || map.name !== undefined) && map.wholesale !== undefined) { headerIdx = i; cols = map; }
   }
-  if (headerIdx < 0) throw new Error('Không tìm thấy dòng tiêu đề. File cần có cột "Mã" (hoặc "Tên mặt hàng") và cột "Giá sỉ".');
+  if (headerIdx < 0) throw new Error('Không tìm thấy dòng tiêu đề. File cần có cột "Mã" (hoặc "Tên hàng") và cột "Đơn giá".');
   const out = [];
   for (let i = headerIdx + 1; i < grid.length; i++) {
     const r = grid[i] || [];

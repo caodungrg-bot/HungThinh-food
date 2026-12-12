@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%- include('partials/banner', { heading: 'Nguồn ảnh minh họa', trail: [['Nguồn ảnh']] }) %>
+<section class="wrap page-head">
+  <p class="page-sub">Ảnh sản phẩm trên website là ảnh minh họa, lấy từ Wikimedia Commons theo giấy phép tự do (Creative Commons hoặc phạm vi công cộng). Ảnh đã được cắt và nén lại cho vừa khung. Cảm ơn các tác giả dưới đây.</p>
+</section>
+<section class="wrap">
+  <ul class="credit-list">
+  <% list.forEach(function (c) { %>
+    <li>
+      <img src="<%= u.img(c.image, 's') %>" alt="" width="120" height="90" loading="lazy">
+      <div>
+        <b><%= c.names.slice(0, 4).join(', ') %><%= c.names.length > 4 ? ', ...' : '' %></b>
+        <span><a href="<%= c.page %>" target="_blank" rel="noopener"><%= c.title.replace(/^File:/, '') %></a></span>
+        <span class="muted">Tác giả: <%= c.artist || 'không ghi' %>. Giấy phép: <% if (c.licenseUrl) { %><a href="<%= c.licenseUrl %>" target="_blank" rel="noopener"><%= c.license %></a><% } else { %><%= c.license %><% } %></span>
+      </div>
+    </li>
+  <% }) %>
+  </ul>
+  <% if (!list.length) { %><p class="empty-state">Chưa có ảnh từ nguồn bên ngoài.</p><% } %>
+</section>
+<%- include('partials/footer') %>

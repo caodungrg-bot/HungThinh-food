@@ -1,0 +1,6 @@
+<section class="page-banner">
+  <div class="wrap">
+    <h1><%= heading %></h1>
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><% (typeof trail !== 'undefined' ? trail : []).forEach(function (t) { %><span aria-hidden="true">/</span><% if (t[1]) { %><a href="<%= t[1] %>"><%= t[0] %></a><% } else { %><span aria-current="page"><%= t[0] %></span><% } %><% }) %></nav>
+  </div>
+</section>

@@ -1,15 +1,16 @@
 <%- include('_head') %>
 <div class="a-head">
-  <div><h1>Mặt hàng</h1><p class="muted"><%= rows.filter(r => r.active).length %> đang bán, <%= rows.filter(r => !r.active).length %> đang ẩn.</p></div>
+  <div><h1>Mặt hàng</h1><p class="muted"><%= rows.filter(r => r.active).length %> đang bán, <%= rows.filter(r => !r.active).length %> đang ẩn, <%= rows.filter(r => !r.image).length %> chưa có ảnh.</p></div>
   <a class="btn" href="/admin/mat-hang/moi">Thêm mặt hàng</a>
 </div>
 <div class="toolbar"><input type="search" placeholder="Lọc nhanh theo tên hoặc mã" data-filter="#mtable" aria-label="Lọc"></div>
 <table class="a-table" id="mtable">
-  <thead><tr><th>Mã</th><th>Tên</th><th>Danh mục</th><th>Đơn vị</th><th>Nguồn hàng</th><th class="num">Giá sỉ gần nhất</th><th>Hiển thị</th><th></th></tr></thead>
+  <thead><tr><th>Ảnh</th><th>Mã</th><th>Tên</th><th>Danh mục</th><th>Đơn vị</th><th>Nguồn hàng</th><th class="num">Đơn giá gần nhất</th><th>Hiển thị</th><th></th></tr></thead>
   <tbody>
   <% rows.forEach(function (r) { %>
     <tr data-name="<%= r.name %> <%= r.code %>" class="<%= r.active ? '' : 'off' %>">
-      <td class="muted"><%= r.code %></td><td><b><%= r.name %></b></td><td><%= r.category_name %></td><td><%= r.unit %></td><td><%= r.origin %></td>
+      <td><% if (r.image) { %><img class="a-thumb" src="<%= u.img(r.image, 's') %>" alt="" loading="lazy"><% } else { %><span class="a-thumb none">–</span><% } %></td>
+      <td class="muted"><%= r.code %></td><td><b><%= r.name %></b><% if (r.featured) { %> <span class="tag ok">Tiêu biểu</span><% } %></td><td><%= r.category_name %></td><td><%= r.unit %></td><td><%= r.origin %></td>
       <td class="num"><%= u.fmtMoney(r.wholesale) %></td>
       <td><%= r.active ? 'Đang bán' : 'Ẩn' %></td>
       <td><a href="/admin/mat-hang/<%= r.id %>">Sửa</a></td>

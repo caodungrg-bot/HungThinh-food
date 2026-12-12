@@ -91,3 +91,13 @@ form.inline { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; m
   #ptable th, #ptable td { padding: .45rem .4rem; }
   .money { width: 5.6rem; font-size: 16px; }
 }
+.a-thumb { width: 48px; height: 36px; object-fit: cover; border-radius: 5px; display: block; background: var(--paper); }
+.a-thumb.none { display: grid; place-items: center; color: var(--muted); }
+.photo-field { display: grid; grid-template-columns: 240px 1fr; gap: 1.25rem; align-items: start; }
+.photo-preview { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--paper); display: grid; place-items: center; color: var(--muted); border: 1px dashed var(--line); }
+.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .photo-field { grid-template-columns: 1fr; } }
+.slide-edit { display: grid; grid-template-columns: 320px 1fr; gap: 1.25rem; }
+.slide-thumb { width: 100%; aspect-ratio: 1920 / 760; object-fit: cover; border-radius: 8px; }
+.slide-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1rem; }
+@media (max-width: 760px) { .slide-edit, .slide-fields { grid-template-columns: 1fr; } }

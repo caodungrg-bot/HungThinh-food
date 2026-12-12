@@ -56,3 +56,16 @@
     window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
   }
 })();
+// Xem trước ảnh trước khi lưu
+(function () {
+  var inp = document.querySelector('[data-photo]');
+  if (!inp) return;
+  inp.addEventListener('change', function () {
+    var f = inp.files && inp.files[0];
+    var img = document.querySelector('[data-preview]');
+    var empty = document.querySelector('[data-preview-empty]');
+    if (!f || !img) return;
+    img.src = URL.createObjectURL(f); img.hidden = false;
+    if (empty) empty.hidden = true;
+  });
+})();

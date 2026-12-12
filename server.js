@@ -17,7 +17,7 @@ const compression = require('compression');
 const helmet = require('helmet');
 const { seed } = require('./src/seed');
 const util = require('./src/util');
-const { getSettings } = require('./src/db');
+const { getSettings, UPLOAD_DIR } = require('./src/db');
 
 seed(); // tạo dữ liệu mẫu nếu cơ sở dữ liệu còn trống
 
@@ -34,7 +34,7 @@ app.use(helmet({
       defaultSrc: ["'self'"],
       styleSrc: ["'self'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-      imgSrc: ["'self'", 'data:'],
+      imgSrc: ["'self'", 'data:', 'blob:'],
       frameSrc: ['https://www.google.com', 'https://maps.google.com'],
       scriptSrc: ["'self'"],
       formAction: ["'self'"],
@@ -47,6 +47,7 @@ app.use(compression());
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: PROD ? '7d' : 0 }));
+app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: PROD ? '30d' : 0 }));
 
 app.use((req, res, next) => {
   res.locals.u = util;

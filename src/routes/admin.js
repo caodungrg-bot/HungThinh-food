@@ -6,6 +6,8 @@ const db = require('../db');
 const auth = require('../auth');
 const { todayVN, isISODate, parseMoney, slugify, addDays } = require('../util');
 const { templateWorkbook, parsePriceFile, norm } = require('../excel');
+const path = require('node:path');
+const images = require('../images');
 
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
@@ -91,8 +93,12 @@ router.post('/nhap-excel', upload.single('file'), async (req, res) => {
   const byCode = new Map(products.map((p) => [norm(p.code), p]));
   const byName = new Map(products.map((p) => [norm(p.name), p]));
   const current = new Map(db.board(db.latestPriceDate(date), { includeInactive: true }).map((r) => [r.id, r]));
+  const usedIds = new Set();
   const rows = parsed.map((r) => {
-    const p = byCode.get(norm(r.code)) || byName.get(norm(r.name));
+    let p = byCode.get(norm(r.code)) || byName.get(norm(r.name));
+    // tên trùng trong file báo giá (vd. 2 dòng "Cần tây") -> dòng sau khớp "... (loại khác)"
+    if (p && !r.code && usedIds.has(p.id)) p = byName.get(norm(r.name + ' (loại khác)')) || p;
+    if (p) usedIds.add(p.id);
     const cur = p ? current.get(p.id) : null;
     // file không có cột giá lẻ -> giữ giá lẻ đang có
     return { ...r, retail: r.retail === undefined ? cur?.retail ?? null : r.retail, product: p || null, old: cur?.wholesale ?? null };
@@ -127,6 +133,7 @@ function productForm(body) {
     origin: String(body.origin || '').trim().slice(0, 60),
     note: String(body.note || '').trim().slice(0, 300),
     active: body.active ? 1 : 0,
+    featured: body.featured ? 1 : 0,
     sort: parseInt(body.sort, 10) || 0,
   };
 }
@@ -142,20 +149,40 @@ router.get('/mat-hang/:id', (req, res, next) => {
   res.render('admin/product-form', { title: 'Sửa mặt hàng', p, categories: db.categories(), error: null });
 });
 
-router.post('/mat-hang', (req, res) => {
+const imgUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 8 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => cb(null, /^image\/(jpeg|png|webp|avif|heic|heif)$/.test(file.mimetype)),
+});
+
+router.post('/mat-hang', imgUpload.single('photo'), async (req, res) => {
   const f = productForm(req.body);
   const id = req.body.id ? Number(req.body.id) : null;
-  const fail = (error) => res.status(400).render('admin/product-form', { title: id ? 'Sửa mặt hàng' : 'Thêm mặt hàng', p: { ...f, id }, categories: db.categories(), error });
+  const old = id ? db.db.prepare('SELECT image FROM products WHERE id = ?').get(id) : null;
+  const fail = (error) => res.status(400).render('admin/product-form', { title: id ? 'Sửa mặt hàng' : 'Thêm mặt hàng', p: { ...f, id, image: old ? old.image : '' }, categories: db.categories(), error });
   if (!f.name || !f.code || !f.category_id) return fail('Hãy nhập tên, mã và chọn danh mục.');
+
+  // Ảnh: giữ ảnh cũ, xóa, hoặc thay bằng ảnh tải lên
+  let image = old ? old.image : '';
+  if (req.body.remove_image) image = '';
+  if (req.file) {
+    const name = `${slugify(f.code)}-${Date.now().toString(36)}`;
+    try { await images.makeVariants(req.file.buffer, path.join(db.UPLOAD_DIR, name)); }
+    catch (e) { return fail('Không xử lý được ảnh: ' + (e.message || 'file không hợp lệ') + '. Hãy dùng ảnh JPG hoặc PNG.'); }
+    image = `/uploads/${name}`;
+  }
+  if (old && old.image && old.image !== image && old.image.startsWith('/uploads/')) {
+    images.removeVariants(path.join(db.UPLOAD_DIR, path.basename(old.image)));
+  }
   try {
     if (id) {
-      db.db.prepare('UPDATE products SET name=?, code=?, category_id=?, unit=?, origin=?, note=?, active=?, sort=? WHERE id=?')
-        .run(f.name, f.code, f.category_id, f.unit, f.origin, f.note, f.active, f.sort, id);
+      db.db.prepare('UPDATE products SET name=?, code=?, category_id=?, unit=?, origin=?, note=?, active=?, featured=?, sort=?, image=? WHERE id=?')
+        .run(f.name, f.code, f.category_id, f.unit, f.origin, f.note, f.active, f.featured, f.sort, image, id);
     } else {
       let slug = slugify(f.name); let i = 2;
       while (db.db.prepare('SELECT 1 FROM products WHERE slug = ?').get(slug)) slug = `${slugify(f.name)}-${i++}`;
-      db.db.prepare('INSERT INTO products(code, slug, name, category_id, unit, origin, note, active, sort) VALUES (?,?,?,?,?,?,?,?,?)')
-        .run(f.code, slug, f.name, f.category_id, f.unit, f.origin, f.note, f.active, f.sort);
+      db.db.prepare('INSERT INTO products(code, slug, name, category_id, unit, origin, note, active, featured, sort, image) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+        .run(f.code, slug, f.name, f.category_id, f.unit, f.origin, f.note, f.active, f.featured, f.sort, image);
     }
   } catch (e) {
     if (/UNIQUE/.test(e.message)) return fail(`Mã "${f.code}" đã được dùng cho mặt hàng khác.`);
@@ -175,6 +202,36 @@ router.post('/tin-nhan/:id', (req, res) => {
   if (req.body.action === 'delete') db.db.prepare('DELETE FROM messages WHERE id = ?').run(id);
   else db.db.prepare('UPDATE messages SET is_read = 1 - is_read WHERE id = ?').run(id);
   res.redirect('/admin/tin-nhan');
+});
+
+// ---------- Ảnh slider đầu trang ----------
+router.get('/slider', (req, res) => res.render('admin/slides', { title: 'Ảnh đầu trang', slides: db.slides(), error: null }));
+
+router.post('/slider', imgUpload.single('photo'), async (req, res) => {
+  const fail = (error) => res.status(400).render('admin/slides', { title: 'Ảnh đầu trang', slides: db.slides(), error });
+  const id = req.body.id ? Number(req.body.id) : null;
+  const clean = (v, n) => String(v || '').trim().slice(0, n);
+  const link = clean(req.body.link, 200);
+  if (link && !/^(\/|https?:\/\/)/.test(link)) return fail('Đường dẫn nút phải bắt đầu bằng / hoặc http(s)://');
+  const sort = parseInt(req.body.sort, 10) || 0;
+  if (req.body.action === 'delete' && id) {
+    const old = db.db.prepare('SELECT image FROM slides WHERE id = ?').get(id);
+    if (old) images.removeSlide(path.join(db.UPLOAD_DIR, path.basename(old.image)));
+    db.db.prepare('DELETE FROM slides WHERE id = ?').run(id);
+    return res.redirect('/admin/slider?ok=' + encodeURIComponent('Đã xóa ảnh.'));
+  }
+  let image = id ? (db.db.prepare('SELECT image FROM slides WHERE id = ?').get(id) || {}).image : '';
+  if (req.file) {
+    const name = `slide-${Date.now().toString(36)}`;
+    try { await images.makeSlide(req.file.buffer, path.join(db.UPLOAD_DIR, name)); }
+    catch (e) { return fail('Không xử lý được ảnh: ' + (e.message || 'file không hợp lệ')); }
+    if (image) images.removeSlide(path.join(db.UPLOAD_DIR, path.basename(image)));
+    image = `/uploads/${name}`;
+  }
+  if (!image) return fail('Hãy chọn ảnh (nên dùng ảnh ngang, rộng từ 1600 px).');
+  if (id) db.db.prepare('UPDATE slides SET image=?, title=?, subtitle=?, link=?, sort=? WHERE id=?').run(image, clean(req.body.title, 120), clean(req.body.subtitle, 240), link, sort, id);
+  else db.db.prepare('INSERT INTO slides(image, title, subtitle, link, sort) VALUES (?,?,?,?,?)').run(image, clean(req.body.title, 120), clean(req.body.subtitle, 240), link, sort);
+  res.redirect('/admin/slider?ok=' + encodeURIComponent('Đã lưu ảnh đầu trang.'));
 });
 
 // ---------- Cài đặt & sao lưu ----------
