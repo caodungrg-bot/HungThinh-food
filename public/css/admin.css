@@ -10,8 +10,8 @@ h1 { font-size: 1.75rem; } h2 { font-size: 1.15rem; }
 .logo { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink); }
 .logo-mark { width: 34px; height: 34px; }
 .logo-word { display: flex; flex-direction: column; line-height: 1; }
-.logo-word b { font: 800 1.1rem/1 'Bricolage Grotesque', sans-serif; font-variation-settings: 'wdth' 82; }
-.logo-word small { font-size: .62rem; letter-spacing: .3em; color: var(--blue); font-weight: 700; margin-top: 2px; }
+.logo-word b { font: 700 1rem/1 'Noto Serif', Georgia, serif; text-transform: uppercase; letter-spacing: .03em; color: #17472F; }
+.logo-word small { font: 700 .62rem/1 'Noto Serif', Georgia, serif; letter-spacing: .3em; color: #17472F; margin-top: 3px; }
 .logo em { font-style: normal; color: var(--muted); font-size: .85rem; border-left: 1px solid var(--line); padding-left: .55rem; }
 .a-top { display: flex; align-items: center; gap: 1.5rem; padding: .7rem 1.5rem; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .a-nav { display: flex; gap: .2rem; flex-wrap: wrap; }

@@ -77,7 +77,7 @@ const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const DEFAULT_SETTINGS = {
-  company: 'Công ty TNHH Hưng Thịnh Food',
+  company: 'Công ty TNHH TM Hưng Thịnh Food',
   phone: '0972 843 293',
   zalo: '0972843293',
   email: 'lienhe@hungthinhfood.vn',

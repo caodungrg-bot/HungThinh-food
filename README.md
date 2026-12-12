@@ -154,7 +154,7 @@ Sau đó cấu hình Nginx proxy tới `http://127.0.0.1:3000` và cài SSL bằ
 - **Màu, phông chữ**: biến CSS ở đầu `public/css/site.css` (xanh lá `#1E7A3C`, xanh đậm `#0F4424`, vàng `#F5B800`; xanh là giá giảm, đỏ là giá tăng). Phông Be Vietnam Pro cho chữ thường, Dancing Script cho tiêu đề viết tay.
 - **Mặt hàng tiêu biểu trên trang chủ**: mảng `featuredNames` trong `src/routes/public.js`.
 - **Nội dung trang chủ, giới thiệu**: `views/home.ejs`, `views/about.ejs`.
-- **Logo**: `views/partials/logo.ejs` và `public/img/favicon.svg`.
+- **Logo**: `views/partials/logo.ejs`, ảnh `public/img/logo-mark.png` (bản xanh), `logo-mark-white.png` (bản trắng cho chân trang), `favicon.png`.
 
 ## Ghi chú kỹ thuật
 

@@ -2,7 +2,7 @@
 <footer class="site-footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <a class="logo logo-invert" href="/"><%- include('logo') %></a>
+      <a class="logo logo-invert" href="/"><%- include('logo', { invert: true }) %></a>
       <h2><%= site.company %></h2>
       <p><%= site.address %></p>
       <p>Điện thoại, Zalo: <a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a></p>
