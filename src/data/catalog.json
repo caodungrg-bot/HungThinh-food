@@ -18,24 +18,8 @@
    "Rau thơm, lá & gia vị"
   ],
   [
-   "hat-kho",
-   "Hạt, đồ khô & chế biến"
-  ],
-  [
    "trai-cay",
    "Trái cây"
-  ],
-  [
-   "hoa",
-   "Hoa tươi"
-  ],
-  [
-   "trung",
-   "Trứng"
-  ],
-  [
-   "dau-hu-bun",
-   "Đậu hũ, bún, bánh"
   ]
  ],
  "items": [
@@ -436,40 +420,13 @@
    "code": "HT044"
   },
   {
-   "name": "Đậu phộng sống còn vỏ",
-   "unit": "kg",
-   "price": 45000,
-   "category": "hat-kho",
-   "query": "peanuts in shell",
-   "image": "peanuts-in-shell",
-   "code": "HT045"
-  },
-  {
-   "name": "Đậu phộng rang tươi",
-   "unit": "kg",
-   "price": 55000,
-   "category": "hat-kho",
-   "query": "roasted peanuts",
-   "image": "roasted-peanuts",
-   "code": "HT046"
-  },
-  {
-   "name": "Đậu phộng rang chín",
-   "unit": "kg",
-   "price": 59000,
-   "category": "hat-kho",
-   "query": "roasted peanuts",
-   "image": "roasted-peanuts",
-   "code": "HT047"
-  },
-  {
    "name": "Đậu ve Nhật",
    "unit": "kg",
    "price": 48000,
    "category": "cu-qua",
    "query": "green beans",
    "image": "green-beans",
-   "code": "HT048"
+   "code": "HT045"
   },
   {
    "name": "Đậu bắp loại 1",
@@ -478,7 +435,7 @@
    "category": "cu-qua",
    "query": "okra",
    "image": "okra",
-   "code": "HT049"
+   "code": "HT046"
   },
   {
    "name": "Đậu đũa loại 1",
@@ -487,7 +444,7 @@
    "category": "cu-qua",
    "query": "yardlong beans",
    "image": "yardlong-beans",
-   "code": "HT050"
+   "code": "HT047"
   },
   {
    "name": "Đọt bí",
@@ -496,7 +453,7 @@
    "category": "rau-la",
    "query": "pumpkin tendrils vegetable",
    "image": "pumpkin-tendrils-vegetable",
-   "code": "HT051"
+   "code": "HT048"
   },
   {
    "name": "Đọt lang",
@@ -505,7 +462,7 @@
    "category": "rau-la",
    "query": "sweet potato leaves",
    "image": "sweet-potato-leaves",
-   "code": "HT052"
+   "code": "HT049"
   },
   {
    "name": "Đậu ve loại 1",
@@ -514,7 +471,7 @@
    "category": "cu-qua",
    "query": "green beans",
    "image": "green-beans",
-   "code": "HT053"
+   "code": "HT050"
   },
   {
    "name": "Rau muống có lá",
@@ -523,7 +480,7 @@
    "category": "rau-la",
    "query": "water spinach",
    "image": "water-spinach",
-   "code": "HT054"
+   "code": "HT051"
   },
   {
    "name": "Rau muống cọng",
@@ -532,7 +489,7 @@
    "category": "rau-la",
    "query": "water spinach",
    "image": "water-spinach",
-   "code": "HT055"
+   "code": "HT052"
   },
   {
    "name": "Rau muống hạt",
@@ -541,7 +498,7 @@
    "category": "rau-la",
    "query": "water spinach",
    "image": "water-spinach",
-   "code": "HT056"
+   "code": "HT053"
   },
   {
    "name": "Rau dấp cá",
@@ -550,7 +507,7 @@
    "category": "gia-vi",
    "query": "Houttuynia cordata",
    "image": "houttuynia-cordata",
-   "code": "HT057"
+   "code": "HT054"
   },
   {
    "name": "Rau thơm",
@@ -559,7 +516,7 @@
    "category": "gia-vi",
    "query": "Vietnamese herbs",
    "image": "vietnamese-herbs",
-   "code": "HT058"
+   "code": "HT055"
   },
   {
    "name": "Rau rừng Gia Lai",
@@ -568,7 +525,7 @@
    "category": "rau-la",
    "query": "leafy greens market",
    "image": "leafy-greens-market",
-   "code": "HT059"
+   "code": "HT056"
   },
   {
    "name": "Rau má",
@@ -577,7 +534,7 @@
    "category": "rau-la",
    "query": "Centella asiatica",
    "image": "centella-asiatica",
-   "code": "HT060"
+   "code": "HT057"
   },
   {
    "name": "Rau tần ô loại 1",
@@ -586,7 +543,7 @@
    "category": "rau-la",
    "query": "shungiku",
    "image": "shungiku",
-   "code": "HT061"
+   "code": "HT058"
   },
   {
    "name": "Rau ngót Đà Lạt loại 1",
@@ -595,7 +552,7 @@
    "category": "rau-la",
    "query": "Sauropus androgynus",
    "image": "sauropus-androgynus",
-   "code": "HT062"
+   "code": "HT059"
   },
   {
    "name": "Rau dày",
@@ -604,7 +561,7 @@
    "category": "rau-la",
    "query": "Corchorus olitorius",
    "image": "corchorus-olitorius",
-   "code": "HT063"
+   "code": "HT060"
   },
   {
    "name": "Rau đắng",
@@ -613,7 +570,7 @@
    "category": "rau-la",
    "query": "Glinus oppositifolius",
    "image": "glinus-oppositifolius",
-   "code": "HT064"
+   "code": "HT061"
   },
   {
    "name": "Rau dền Đà Lạt loại 1",
@@ -622,7 +579,7 @@
    "category": "rau-la",
    "query": "amaranth leaves",
    "image": "amaranth-leaves",
-   "code": "HT065"
+   "code": "HT062"
   },
   {
    "name": "Rau cải con",
@@ -631,7 +588,7 @@
    "category": "rau-la",
    "query": "mustard greens vegetable",
    "image": "mustard-greens-vegetable",
-   "code": "HT066"
+   "code": "HT063"
   },
   {
    "name": "Rau nhúc",
@@ -640,7 +597,7 @@
    "category": "rau-la",
    "query": "Neptunia oleracea",
    "image": "neptunia-oleracea",
-   "code": "HT067"
+   "code": "HT064"
   },
   {
    "name": "Rau tía tô",
@@ -649,7 +606,7 @@
    "category": "gia-vi",
    "query": "Perilla frutescens",
    "image": "perilla-frutescens",
-   "code": "HT068"
+   "code": "HT065"
   },
   {
    "name": "Hành tím Phan Rang",
@@ -658,7 +615,7 @@
    "category": "gia-vi",
    "query": "shallots bulbs",
    "image": "shallots-bulbs",
-   "code": "HT069"
+   "code": "HT066"
   },
   {
    "name": "Hành tím Ấn Độ",
@@ -667,7 +624,7 @@
    "category": "gia-vi",
    "query": "shallots bulbs",
    "image": "shallots-bulbs",
-   "code": "HT070"
+   "code": "HT067"
   },
   {
    "name": "Hành tây tím (ĐL)",
@@ -676,7 +633,7 @@
    "category": "cu-qua",
    "query": "red onions",
    "image": "red-onions",
-   "code": "HT071"
+   "code": "HT068"
   },
   {
    "name": "Hành tây tím (Hà Nội)",
@@ -685,7 +642,7 @@
    "category": "cu-qua",
    "query": "red onions",
    "image": "red-onions",
-   "code": "HT072"
+   "code": "HT069"
   },
   {
    "name": "Hành tây trắng Quốc",
@@ -694,7 +651,7 @@
    "category": "cu-qua",
    "query": "onions",
    "image": "onions",
-   "code": "HT073"
+   "code": "HT070"
   },
   {
    "name": "Hành lá không rễ",
@@ -703,7 +660,7 @@
    "category": "gia-vi",
    "query": "scallions",
    "image": "scallions",
-   "code": "HT074"
+   "code": "HT071"
   },
   {
    "name": "Hành paro có lá",
@@ -712,7 +669,7 @@
    "category": "gia-vi",
    "query": "leek vegetable",
    "image": "leek-vegetable",
-   "code": "HT075"
+   "code": "HT072"
   },
   {
    "name": "Hành baro không lá",
@@ -721,7 +678,7 @@
    "category": "gia-vi",
    "query": "leek vegetable",
    "image": "leek-vegetable",
-   "code": "HT076"
+   "code": "HT073"
   },
   {
    "name": "Hẹ lá loại 1",
@@ -730,7 +687,7 @@
    "category": "gia-vi",
    "query": "garlic chives",
    "image": "garlic-chives",
-   "code": "HT077"
+   "code": "HT074"
   },
   {
    "name": "Húng quế",
@@ -739,7 +696,7 @@
    "category": "gia-vi",
    "query": "Thai basil",
    "image": "thai-basil",
-   "code": "HT078"
+   "code": "HT075"
   },
   {
    "name": "Thì là",
@@ -748,7 +705,7 @@
    "category": "gia-vi",
    "query": "dill",
    "image": "dill",
-   "code": "HT079"
+   "code": "HT076"
   },
   {
    "name": "Húng lủi",
@@ -757,7 +714,7 @@
    "category": "gia-vi",
    "query": "mint leaves",
    "image": "mint-leaves",
-   "code": "HT080"
+   "code": "HT077"
   },
   {
    "name": "Khế xanh",
@@ -766,7 +723,7 @@
    "category": "cu-qua",
    "query": "carambola",
    "image": "carambola",
-   "code": "HT081"
+   "code": "HT078"
   },
   {
    "name": "Khoai mỡ",
@@ -775,7 +732,7 @@
    "category": "cu-qua",
    "query": "Dioscorea alata",
    "image": "dioscorea-alata",
-   "code": "HT082"
+   "code": "HT079"
   },
   {
    "name": "Khoai tây Đà Lạt loại 1",
@@ -784,7 +741,7 @@
    "category": "cu-qua",
    "query": "potatoes",
    "image": "potatoes",
-   "code": "HT083"
+   "code": "HT080"
   },
   {
    "name": "Khoai tây Đà Lạt loại 2",
@@ -793,7 +750,7 @@
    "category": "cu-qua",
    "query": "potatoes",
    "image": "potatoes",
-   "code": "HT084"
+   "code": "HT081"
   },
   {
    "name": "Khoai lang VN",
@@ -802,7 +759,7 @@
    "category": "cu-qua",
    "query": "sweet potatoes",
    "image": "sweet-potatoes",
-   "code": "HT085"
+   "code": "HT082"
   },
   {
    "name": "Khoai môn cao",
@@ -811,7 +768,7 @@
    "category": "cu-qua",
    "query": "taro root",
    "image": "taro-root",
-   "code": "HT086"
+   "code": "HT083"
   },
   {
    "name": "Khoai sọ",
@@ -820,7 +777,7 @@
    "category": "cu-qua",
    "query": "eddoe",
    "image": "eddoe",
-   "code": "HT087"
+   "code": "HT084"
   },
   {
    "name": "Khoai lang Nhật",
@@ -829,7 +786,7 @@
    "category": "cu-qua",
    "query": "Japanese sweet potato",
    "image": "japanese-sweet-potato",
-   "code": "HT088"
+   "code": "HT085"
   },
   {
    "name": "Khổ qua loại 1",
@@ -838,7 +795,7 @@
    "category": "cu-qua",
    "query": "bitter melon",
    "image": "bitter-melon",
-   "code": "HT089"
+   "code": "HT086"
   },
   {
    "name": "Ngò rí",
@@ -847,7 +804,7 @@
    "category": "gia-vi",
    "query": "coriander leaves",
    "image": "coriander-leaves",
-   "code": "HT090"
+   "code": "HT087"
   },
   {
    "name": "Nấm đùi gà baby",
@@ -856,7 +813,7 @@
    "category": "nam",
    "query": "king oyster mushroom",
    "image": "king-oyster-mushroom",
-   "code": "HT091"
+   "code": "HT088"
   },
   {
    "name": "Nấm đùi gà baby",
@@ -865,7 +822,7 @@
    "category": "nam",
    "query": "king oyster mushroom",
    "image": "king-oyster-mushroom",
-   "code": "HT092"
+   "code": "HT089"
   },
   {
    "name": "Nấm bào ngư nâu",
@@ -874,7 +831,7 @@
    "category": "nam",
    "query": "oyster mushrooms",
    "image": "oyster-mushrooms",
-   "code": "HT093"
+   "code": "HT090"
   },
   {
    "name": "Nấm bào ngư trắng",
@@ -883,7 +840,7 @@
    "category": "nam",
    "query": "oyster mushrooms",
    "image": "oyster-mushrooms",
-   "code": "HT094"
+   "code": "HT091"
   },
   {
    "name": "Nấm linh chi nâu",
@@ -892,7 +849,7 @@
    "category": "nam",
    "query": "brown beech mushrooms",
    "image": "brown-beech-mushrooms",
-   "code": "HT095"
+   "code": "HT092"
   },
   {
    "name": "Nấm linh chi trắng",
@@ -901,7 +858,7 @@
    "category": "nam",
    "query": "white beech mushrooms",
    "image": "white-beech-mushrooms",
-   "code": "HT096"
+   "code": "HT093"
   },
   {
    "name": "Nấm kim châm",
@@ -910,7 +867,7 @@
    "category": "nam",
    "query": "enoki mushrooms",
    "image": "enoki-mushrooms",
-   "code": "HT097"
+   "code": "HT094"
   },
   {
    "name": "Nấm đông cô",
@@ -919,7 +876,7 @@
    "category": "nam",
    "query": "shiitake mushrooms",
    "image": "shiitake-mushrooms",
-   "code": "HT098"
+   "code": "HT095"
   },
   {
    "name": "Nấm đông cô khô",
@@ -928,7 +885,7 @@
    "category": "nam",
    "query": "dried shiitake",
    "image": "dried-shiitake",
-   "code": "HT099"
+   "code": "HT096"
   },
   {
    "name": "Nấm bạch tuyết",
@@ -937,7 +894,7 @@
    "category": "nam",
    "query": "white beech mushrooms",
    "image": "white-beech-mushrooms",
-   "code": "HT100"
+   "code": "HT097"
   },
   {
    "name": "Nấm đùi gà",
@@ -946,7 +903,7 @@
    "category": "nam",
    "query": "king oyster mushroom",
    "image": "king-oyster-mushroom",
-   "code": "HT101"
+   "code": "HT098"
   },
   {
    "name": "Nấm hương khô",
@@ -955,7 +912,7 @@
    "category": "nam",
    "query": "dried shiitake",
    "image": "dried-shiitake",
-   "code": "HT102"
+   "code": "HT099"
   },
   {
    "name": "Ngò om",
@@ -964,7 +921,7 @@
    "category": "gia-vi",
    "query": "Limnophila aromatica",
    "image": "limnophila-aromatica",
-   "code": "HT103"
+   "code": "HT100"
   },
   {
    "name": "Ngò gai",
@@ -973,7 +930,7 @@
    "category": "gia-vi",
    "query": "Eryngium foetidum",
    "image": "eryngium-foetidum",
-   "code": "HT104"
+   "code": "HT101"
   },
   {
    "name": "Ngò tây",
@@ -982,7 +939,7 @@
    "category": "gia-vi",
    "query": "parsley",
    "image": "parsley",
-   "code": "HT105"
+   "code": "HT102"
   },
   {
    "name": "Ớt hiểm đỏ",
@@ -991,7 +948,7 @@
    "category": "gia-vi",
    "query": "bird eye chili",
    "image": "bird-eye-chili",
-   "code": "HT106"
+   "code": "HT103"
   },
   {
    "name": "Ớt hiểm xanh",
@@ -1000,7 +957,7 @@
    "category": "gia-vi",
    "query": "green chili peppers",
    "image": "green-chili-peppers",
-   "code": "HT107"
+   "code": "HT104"
   },
   {
    "name": "Ớt sừng đỏ + xanh",
@@ -1009,7 +966,7 @@
    "category": "gia-vi",
    "query": "red chili peppers",
    "image": "red-chili-peppers",
-   "code": "HT108"
+   "code": "HT105"
   },
   {
    "name": "Ớt chuông xanh",
@@ -1018,7 +975,7 @@
    "category": "cu-qua",
    "query": "green bell peppers",
    "image": "green-bell-peppers",
-   "code": "HT109"
+   "code": "HT106"
   },
   {
    "name": "Ớt ba chỉ",
@@ -1027,7 +984,7 @@
    "category": "gia-vi",
    "query": "red chili peppers",
    "image": "red-chili-peppers",
-   "code": "HT110"
+   "code": "HT107"
   },
   {
    "name": "Ớt chuông đỏ + vàng",
@@ -1036,7 +993,7 @@
    "category": "cu-qua",
    "query": "bell peppers",
    "image": "bell-peppers",
-   "code": "HT111"
+   "code": "HT108"
   },
   {
    "name": "Tỏi củ",
@@ -1045,7 +1002,7 @@
    "category": "gia-vi",
    "query": "garlic bulbs",
    "image": "garlic-bulbs",
-   "code": "HT112"
+   "code": "HT109"
   },
   {
    "name": "Tỏi xay + lột",
@@ -1054,25 +1011,7 @@
    "category": "gia-vi",
    "query": "peeled garlic",
    "image": "peeled-garlic",
-   "code": "HT113"
-  },
-  {
-   "name": "Tiêu đen hạt",
-   "unit": "kg",
-   "price": 230000,
-   "category": "hat-kho",
-   "query": "black peppercorns",
-   "image": "black-peppercorns",
-   "code": "HT114"
-  },
-  {
-   "name": "Tiêu đen xay",
-   "unit": "kg",
-   "price": 230000,
-   "category": "hat-kho",
-   "query": "ground black pepper",
-   "image": "ground-black-pepper",
-   "code": "HT115"
+   "code": "HT110"
   },
   {
    "name": "Tắc",
@@ -1081,25 +1020,7 @@
    "category": "gia-vi",
    "query": "calamansi",
    "image": "calamansi",
-   "code": "HT116"
-  },
-  {
-   "name": "Tiêu trắng",
-   "unit": "kg",
-   "price": 240000,
-   "category": "hat-kho",
-   "query": "white peppercorns",
-   "image": "white-peppercorns",
-   "code": "HT117"
-  },
-  {
-   "name": "Tiêu trắng xay",
-   "unit": "kg",
-   "price": 240000,
-   "category": "hat-kho",
-   "query": "white peppercorns",
-   "image": "white-peppercorns",
-   "code": "HT118"
+   "code": "HT111"
   },
   {
    "name": "Sả cây",
@@ -1108,7 +1029,7 @@
    "category": "gia-vi",
    "query": "lemongrass",
    "image": "lemongrass",
-   "code": "HT119"
+   "code": "HT112"
   },
   {
    "name": "Xà lách lolo xanh loại 1",
@@ -1117,7 +1038,7 @@
    "category": "rau-la",
    "query": "green leaf lettuce",
    "image": "green-leaf-lettuce",
-   "code": "HT120"
+   "code": "HT113"
   },
   {
    "name": "Salad xanh loại 2",
@@ -1126,7 +1047,7 @@
    "category": "rau-la",
    "query": "lettuce",
    "image": "lettuce",
-   "code": "HT121"
+   "code": "HT114"
   },
   {
    "name": "Xà lách lolo tím",
@@ -1135,7 +1056,7 @@
    "category": "rau-la",
    "query": "lollo rosso",
    "image": "lollo-rosso",
-   "code": "HT122"
+   "code": "HT115"
   },
   {
    "name": "Xà lách rocket",
@@ -1144,7 +1065,7 @@
    "category": "rau-la",
    "query": "arugula",
    "image": "arugula",
-   "code": "HT123"
+   "code": "HT116"
   },
   {
    "name": "Xà lách romaine",
@@ -1153,7 +1074,7 @@
    "category": "rau-la",
    "query": "romaine lettuce",
    "image": "romaine-lettuce",
-   "code": "HT124"
+   "code": "HT117"
   },
   {
    "name": "Xà lách búp mỹ",
@@ -1162,7 +1083,7 @@
    "category": "rau-la",
    "query": "iceberg lettuce",
    "image": "iceberg-lettuce",
-   "code": "HT125"
+   "code": "HT118"
   },
   {
    "name": "Xu hào loại Đà Lạt loại 1",
@@ -1171,7 +1092,7 @@
    "category": "cu-qua",
    "query": "kohlrabi",
    "image": "kohlrabi",
-   "code": "HT126"
+   "code": "HT119"
   },
   {
    "name": "Xu xu loại 1",
@@ -1180,16 +1101,7 @@
    "category": "cu-qua",
    "query": "chayote",
    "image": "chayote",
-   "code": "HT127"
-  },
-  {
-   "name": "Mè trắng",
-   "unit": "kg",
-   "price": 85000,
-   "category": "hat-kho",
-   "query": "sesame seeds",
-   "image": "sesame-seeds",
-   "code": "HT128"
+   "code": "HT120"
   },
   {
    "name": "Măng vàng luộc",
@@ -1198,16 +1110,7 @@
    "category": "cu-qua",
    "query": "bamboo shoots",
    "image": "bamboo-shoots",
-   "code": "HT129"
-  },
-  {
-   "name": "Măng chua",
-   "unit": "kg",
-   "price": 29000,
-   "category": "hat-kho",
-   "query": "pickled bamboo shoots",
-   "image": "pickled-bamboo-shoots",
-   "code": "HT130"
+   "code": "HT121"
   },
   {
    "name": "Măng tây cò",
@@ -1216,7 +1119,7 @@
    "category": "cu-qua",
    "query": "asparagus",
    "image": "asparagus",
-   "code": "HT131"
+   "code": "HT122"
   },
   {
    "name": "Măng tây loại 1",
@@ -1225,7 +1128,7 @@
    "category": "cu-qua",
    "query": "green asparagus",
    "image": "green-asparagus",
-   "code": "HT132"
+   "code": "HT123"
   },
   {
    "name": "Mồng tơi Đà Lạt loại 1",
@@ -1234,16 +1137,7 @@
    "category": "rau-la",
    "query": "Basella alba",
    "image": "basella-alba",
-   "code": "HT133"
-  },
-  {
-   "name": "Me muối",
-   "unit": "kg",
-   "price": 24000,
-   "category": "hat-kho",
-   "query": "tamarind",
-   "image": "tamarind",
-   "code": "HT134"
+   "code": "HT124"
   },
   {
    "name": "Mướp hương Đà Lạt",
@@ -1252,7 +1146,7 @@
    "category": "cu-qua",
    "query": "luffa",
    "image": "luffa",
-   "code": "HT135"
+   "code": "HT125"
   },
   {
    "name": "Lá lốt",
@@ -1261,7 +1155,7 @@
    "category": "gia-vi",
    "query": "Piper sarmentosum",
    "image": "piper-sarmentosum",
-   "code": "HT136"
+   "code": "HT126"
   },
   {
    "name": "Lá sung",
@@ -1270,7 +1164,7 @@
    "category": "gia-vi",
    "query": "Ficus racemosa leaves",
    "image": "ficus-racemosa-leaves",
-   "code": "HT137"
+   "code": "HT127"
   },
   {
    "name": "Lá me",
@@ -1279,7 +1173,7 @@
    "category": "gia-vi",
    "query": "tamarind leaves",
    "image": "tamarind-leaves",
-   "code": "HT138"
+   "code": "HT128"
   },
   {
    "name": "Lá chuối",
@@ -1288,7 +1182,7 @@
    "category": "gia-vi",
    "query": "banana leaves",
    "image": "banana-leaves",
-   "code": "HT139"
+   "code": "HT129"
   },
   {
    "name": "Lá chanh Thái",
@@ -1297,7 +1191,7 @@
    "category": "gia-vi",
    "query": "kaffir lime leaves",
    "image": "kaffir-lime-leaves",
-   "code": "HT140"
+   "code": "HT130"
   },
   {
    "name": "Lá oba",
@@ -1306,7 +1200,7 @@
    "category": "gia-vi",
    "query": "shiso leaves",
    "image": "shiso-leaves",
-   "code": "HT141"
+   "code": "HT131"
   },
   {
    "name": "Hoa viola",
@@ -1315,7 +1209,7 @@
    "category": "gia-vi",
    "query": "viola flowers",
    "image": "viola-flowers",
-   "code": "HT142"
+   "code": "HT132"
   },
   {
    "name": "Lá sorel",
@@ -1324,7 +1218,7 @@
    "category": "gia-vi",
    "query": "sorrel leaves",
    "image": "sorrel-leaves",
-   "code": "HT143"
+   "code": "HT133"
   },
   {
    "name": "Lá dứa",
@@ -1333,7 +1227,7 @@
    "category": "gia-vi",
    "query": "pandan leaves",
    "image": "pandan-leaves",
-   "code": "HT144"
+   "code": "HT134"
   },
   {
    "name": "Lá tre Nhật 100 lá/bịch",
@@ -1342,7 +1236,7 @@
    "category": "gia-vi",
    "query": "bamboo leaves",
    "image": "bamboo-leaves",
-   "code": "HT145"
+   "code": "HT135"
   },
   {
    "name": "Lá chanh",
@@ -1351,7 +1245,7 @@
    "category": "gia-vi",
    "query": "kaffir lime leaves",
    "image": "kaffir-lime-leaves",
-   "code": "HT146"
+   "code": "HT136"
   },
   {
    "name": "Giá VN",
@@ -1360,25 +1254,7 @@
    "category": "rau-la",
    "query": "mung bean sprouts",
    "image": "mung-bean-sprouts",
-   "code": "HT147"
-  },
-  {
-   "name": "Bông kim châm",
-   "unit": "kg",
-   "price": 85000,
-   "category": "hat-kho",
-   "query": "dried daylily flowers",
-   "image": "dried-daylily-flowers",
-   "code": "HT148"
-  },
-  {
-   "name": "Dừa nạo",
-   "unit": "kg",
-   "price": 65000,
-   "category": "hat-kho",
-   "query": "grated coconut",
-   "image": "grated-coconut",
-   "code": "HT149"
+   "code": "HT137"
   },
   {
    "name": "Hoa thiên lý",
@@ -1387,7 +1263,7 @@
    "category": "rau-la",
    "query": "Telosma cordata",
    "image": "telosma-cordata",
-   "code": "HT150"
+   "code": "HT138"
   },
   {
    "name": "Khoai từ",
@@ -1396,7 +1272,7 @@
    "category": "cu-qua",
    "query": "Dioscorea esculenta",
    "image": "dioscorea-esculenta",
-   "code": "HT151"
+   "code": "HT139"
   },
   {
    "name": "Nấm mèo khô",
@@ -1405,7 +1281,7 @@
    "category": "nam",
    "query": "wood ear mushroom",
    "image": "wood-ear-mushroom",
-   "code": "HT152"
+   "code": "HT140"
   },
   {
    "name": "Cần tây (loại khác)",
@@ -1414,7 +1290,7 @@
    "category": "rau-la",
    "query": "celery",
    "image": "celery",
-   "code": "HT153"
+   "code": "HT141"
   },
   {
    "name": "Bí đỏ non",
@@ -1423,7 +1299,7 @@
    "category": "cu-qua",
    "query": "young pumpkin",
    "image": "young-pumpkin",
-   "code": "HT154"
+   "code": "HT142"
   },
   {
    "name": "Rong nho",
@@ -1432,7 +1308,7 @@
    "category": "rau-la",
    "query": "Caulerpa lentillifera",
    "image": "caulerpa-lentillifera",
-   "code": "HT155"
+   "code": "HT143"
   },
   {
    "name": "Đậu hòa lan",
@@ -1441,16 +1317,7 @@
    "category": "cu-qua",
    "query": "snow peas",
    "image": "snow-peas",
-   "code": "HT156"
-  },
-  {
-   "name": "Cà pháo ngâm chua",
-   "unit": "kg",
-   "price": 27000,
-   "category": "hat-kho",
-   "query": "pickled eggplant",
-   "image": "pickled-eggplant",
-   "code": "HT157"
+   "code": "HT144"
   },
   {
    "name": "Cải ngồng",
@@ -1459,7 +1326,7 @@
    "category": "rau-la",
    "query": "choy sum",
    "image": "choy-sum",
-   "code": "HT158"
+   "code": "HT145"
   },
   {
    "name": "Củ dền",
@@ -1468,7 +1335,7 @@
    "category": "cu-qua",
    "query": "beetroot",
    "image": "beetroot",
-   "code": "HT159"
+   "code": "HT146"
   },
   {
    "name": "Củ nén",
@@ -1477,7 +1344,7 @@
    "category": "gia-vi",
    "query": "shallots bulbs",
    "image": "shallots-bulbs",
-   "code": "HT160"
+   "code": "HT147"
   },
   {
    "name": "Củ sắn",
@@ -1486,7 +1353,7 @@
    "category": "cu-qua",
    "query": "jicama",
    "image": "jicama",
-   "code": "HT161"
+   "code": "HT148"
   },
   {
    "name": "Giá sống",
@@ -1495,7 +1362,7 @@
    "category": "rau-la",
    "query": "mung bean sprouts",
    "image": "mung-bean-sprouts",
-   "code": "HT162"
+   "code": "HT149"
   },
   {
    "name": "Khoai lang tím",
@@ -1504,7 +1371,7 @@
    "category": "cu-qua",
    "query": "purple sweet potato",
    "image": "purple-sweet-potato",
-   "code": "HT163"
+   "code": "HT150"
   },
   {
    "name": "Muống bào",
@@ -1513,7 +1380,7 @@
    "category": "rau-la",
    "query": "water spinach",
    "image": "water-spinach",
-   "code": "HT164"
+   "code": "HT151"
   },
   {
    "name": "Nấm hải sản",
@@ -1522,7 +1389,7 @@
    "category": "nam",
    "query": "brown beech mushrooms",
    "image": "brown-beech-mushrooms",
-   "code": "HT165"
+   "code": "HT152"
   },
   {
    "name": "Nấm rơm",
@@ -1531,7 +1398,7 @@
    "category": "nam",
    "query": "straw mushrooms",
    "image": "straw-mushrooms",
-   "code": "HT166"
+   "code": "HT153"
   },
   {
    "name": "Nghệ tươi",
@@ -1540,7 +1407,7 @@
    "category": "gia-vi",
    "query": "turmeric root",
    "image": "turmeric-root",
-   "code": "HT167"
+   "code": "HT154"
   },
   {
    "name": "Nha đam tươi",
@@ -1549,16 +1416,7 @@
    "category": "cu-qua",
    "query": "aloe vera leaves",
    "image": "aloe-vera-leaves",
-   "code": "HT168"
-  },
-  {
-   "name": "Nước dừa xiêm",
-   "unit": "lít",
-   "price": 48000,
-   "category": "hat-kho",
-   "query": "green coconut",
-   "image": "green-coconut",
-   "code": "HT169"
+   "code": "HT155"
   },
   {
    "name": "Ớt xiêm xanh",
@@ -1567,7 +1425,7 @@
    "category": "gia-vi",
    "query": "green chili peppers",
    "image": "green-chili-peppers",
-   "code": "HT170"
+   "code": "HT156"
   },
   {
    "name": "Rau má (loại khác)",
@@ -1576,7 +1434,7 @@
    "category": "rau-la",
    "query": "Centella asiatica",
    "image": "centella-asiatica",
-   "code": "HT171"
+   "code": "HT157"
   },
   {
    "name": "Rau sống các loại",
@@ -1585,7 +1443,7 @@
    "category": "rau-la",
    "query": "Vietnamese herbs",
    "image": "vietnamese-herbs",
-   "code": "HT172"
+   "code": "HT158"
   },
   {
    "name": "Rau thơm thập cẩm",
@@ -1594,7 +1452,7 @@
    "category": "gia-vi",
    "query": "Vietnamese herbs",
    "image": "vietnamese-herbs",
-   "code": "HT173"
+   "code": "HT159"
   },
   {
    "name": "Sả xay",
@@ -1603,7 +1461,7 @@
    "category": "gia-vi",
    "query": "lemongrass",
    "image": "lemongrass",
-   "code": "HT174"
+   "code": "HT160"
   },
   {
    "name": "Tần ô",
@@ -1612,16 +1470,7 @@
    "category": "rau-la",
    "query": "shungiku",
    "image": "shungiku",
-   "code": "HT175"
-  },
-  {
-   "name": "Tiêu xanh",
-   "unit": "kg",
-   "price": 135000,
-   "category": "hat-kho",
-   "query": "Piper nigrum fruits",
-   "image": "piper-nigrum-fruits",
-   "code": "HT176"
+   "code": "HT161"
   },
   {
    "name": "Xà lách thủy tinh",
@@ -1630,7 +1479,7 @@
    "category": "rau-la",
    "query": "butterhead lettuce",
    "image": "butterhead-lettuce",
-   "code": "HT177"
+   "code": "HT162"
   },
   {
    "name": "Ổi nữ hoàng",
@@ -1639,7 +1488,7 @@
    "category": "trai-cay",
    "query": "guava",
    "image": "guava",
-   "code": "HT178"
+   "code": "HT163"
   },
   {
    "name": "Ổi Đài Loan",
@@ -1648,7 +1497,7 @@
    "category": "trai-cay",
    "query": "guava",
    "image": "guava",
-   "code": "HT179"
+   "code": "HT164"
   },
   {
    "name": "Xoài keo xanh",
@@ -1657,7 +1506,7 @@
    "category": "trai-cay",
    "query": "unripe mangoes",
    "image": "unripe-mangoes",
-   "code": "HT180"
+   "code": "HT165"
   },
   {
    "name": "Xoài cát Hòa Lộc",
@@ -1666,7 +1515,7 @@
    "category": "trai-cay",
    "query": "mango",
    "image": "mango",
-   "code": "HT181"
+   "code": "HT166"
   },
   {
    "name": "Xoài cát Hòa Lộc loại 2",
@@ -1675,7 +1524,7 @@
    "category": "trai-cay",
    "query": "mango",
    "image": "mango",
-   "code": "HT182"
+   "code": "HT167"
   },
   {
    "name": "Xoài cát chu",
@@ -1684,7 +1533,7 @@
    "category": "trai-cay",
    "query": "mango",
    "image": "mango",
-   "code": "HT183"
+   "code": "HT168"
   },
   {
    "name": "Bưởi da xanh",
@@ -1693,7 +1542,7 @@
    "category": "trai-cay",
    "query": "pomelo",
    "image": "pomelo",
-   "code": "HT184"
+   "code": "HT169"
   },
   {
    "name": "Bưởi da xanh có cành loại 1",
@@ -1702,7 +1551,7 @@
    "category": "trai-cay",
    "query": "pomelo",
    "image": "pomelo",
-   "code": "HT185"
+   "code": "HT170"
   },
   {
    "name": "Dưa lưới",
@@ -1711,7 +1560,7 @@
    "category": "trai-cay",
    "query": "cantaloupe",
    "image": "cantaloupe",
-   "code": "HT186"
+   "code": "HT171"
   },
   {
    "name": "Dưa lưới hoàng kim",
@@ -1720,7 +1569,7 @@
    "category": "trai-cay",
    "query": "golden melon",
    "image": "golden-melon",
-   "code": "HT187"
+   "code": "HT172"
   },
   {
    "name": "Nhãn Thái",
@@ -1729,7 +1578,7 @@
    "category": "trai-cay",
    "query": "longan",
    "image": "longan",
-   "code": "HT188"
+   "code": "HT173"
   },
   {
    "name": "Cam sành loại 1",
@@ -1738,7 +1587,7 @@
    "category": "trai-cay",
    "query": "Citrus nobilis",
    "image": "citrus-nobilis",
-   "code": "HT189"
+   "code": "HT174"
   },
   {
    "name": "Cam sành loại 2",
@@ -1747,7 +1596,7 @@
    "category": "trai-cay",
    "query": "Citrus nobilis",
    "image": "citrus-nobilis",
-   "code": "HT190"
+   "code": "HT175"
   },
   {
    "name": "Dâu tây",
@@ -1756,7 +1605,7 @@
    "category": "trai-cay",
    "query": "strawberries",
    "image": "strawberries",
-   "code": "HT191"
+   "code": "HT176"
   },
   {
    "name": "Táo đỏ Trung Quốc",
@@ -1765,7 +1614,7 @@
    "category": "trai-cay",
    "query": "red apples",
    "image": "red-apples",
-   "code": "HT192"
+   "code": "HT177"
   },
   {
    "name": "Táo đỏ Gala loại 1",
@@ -1774,7 +1623,7 @@
    "category": "trai-cay",
    "query": "gala apples",
    "image": "gala-apples",
-   "code": "HT193"
+   "code": "HT178"
   },
   {
    "name": "Táo Envy loại 1",
@@ -1783,7 +1632,7 @@
    "category": "trai-cay",
    "query": "red apples",
    "image": "red-apples",
-   "code": "HT194"
+   "code": "HT179"
   },
   {
    "name": "Thơm trái nhỏ 0,8kg",
@@ -1792,7 +1641,7 @@
    "category": "trai-cay",
    "query": "pineapple",
    "image": "pineapple",
-   "code": "HT195"
+   "code": "HT180"
   },
   {
    "name": "Thơm trái lớn 1,2kg",
@@ -1801,7 +1650,7 @@
    "category": "trai-cay",
    "query": "pineapple",
    "image": "pineapple",
-   "code": "HT196"
+   "code": "HT181"
   },
   {
    "name": "Lê Hàn Quốc",
@@ -1810,7 +1659,7 @@
    "category": "trai-cay",
    "query": "Asian pear",
    "image": "asian-pear",
-   "code": "HT197"
+   "code": "HT182"
   },
   {
    "name": "Lê đường",
@@ -1819,7 +1668,7 @@
    "category": "trai-cay",
    "query": "pears",
    "image": "pears",
-   "code": "HT198"
+   "code": "HT183"
   },
   {
    "name": "Bơ sáp loại 1",
@@ -1828,7 +1677,7 @@
    "category": "trai-cay",
    "query": "avocado",
    "image": "avocado",
-   "code": "HT199"
+   "code": "HT184"
   },
   {
    "name": "Bơ sáp loại 2",
@@ -1837,7 +1686,7 @@
    "category": "trai-cay",
    "query": "avocado",
    "image": "avocado",
-   "code": "HT200"
+   "code": "HT185"
   },
   {
    "name": "Thanh long đỏ",
@@ -1846,7 +1695,7 @@
    "category": "trai-cay",
    "query": "red dragon fruit",
    "image": "red-dragon-fruit",
-   "code": "HT201"
+   "code": "HT186"
   },
   {
    "name": "Thanh long trắng",
@@ -1855,7 +1704,7 @@
    "category": "trai-cay",
    "query": "dragon fruit",
    "image": "dragon-fruit",
-   "code": "HT202"
+   "code": "HT187"
   },
   {
    "name": "Chanh dây",
@@ -1864,7 +1713,7 @@
    "category": "trai-cay",
    "query": "passion fruit",
    "image": "passion-fruit",
-   "code": "HT203"
+   "code": "HT188"
   },
   {
    "name": "Cam vàng",
@@ -1873,7 +1722,7 @@
    "category": "trai-cay",
    "query": "oranges",
    "image": "oranges",
-   "code": "HT204"
+   "code": "HT189"
   },
   {
    "name": "Nho Mỹ xanh",
@@ -1882,7 +1731,7 @@
    "category": "trai-cay",
    "query": "green grapes",
    "image": "green-grapes",
-   "code": "HT205"
+   "code": "HT190"
   },
   {
    "name": "Nho Mỹ đỏ",
@@ -1891,7 +1740,7 @@
    "category": "trai-cay",
    "query": "red grapes",
    "image": "red-grapes",
-   "code": "HT206"
+   "code": "HT191"
   },
   {
    "name": "Nho đen",
@@ -1900,7 +1749,7 @@
    "category": "trai-cay",
    "query": "black grapes",
    "image": "black-grapes",
-   "code": "HT207"
+   "code": "HT192"
   },
   {
    "name": "Cóc non",
@@ -1909,7 +1758,7 @@
    "category": "trai-cay",
    "query": "Spondias dulcis",
    "image": "spondias-dulcis",
-   "code": "HT208"
+   "code": "HT193"
   },
   {
    "name": "Chuối cau",
@@ -1918,7 +1767,7 @@
    "category": "trai-cay",
    "query": "lady finger bananas",
    "image": "lady-finger-bananas",
-   "code": "HT209"
+   "code": "HT194"
   },
   {
    "name": "Chuối sứ",
@@ -1927,7 +1776,7 @@
    "category": "trai-cay",
    "query": "Saba banana",
    "image": "saba-banana",
-   "code": "HT210"
+   "code": "HT195"
   },
   {
    "name": "Chuối già",
@@ -1936,7 +1785,7 @@
    "category": "trai-cay",
    "query": "bananas",
    "image": "bananas",
-   "code": "HT211"
+   "code": "HT196"
   },
   {
    "name": "Đu đủ chín",
@@ -1945,7 +1794,7 @@
    "category": "trai-cay",
    "query": "papaya",
    "image": "papaya",
-   "code": "HT212"
+   "code": "HT197"
   },
   {
    "name": "Đu đủ xanh",
@@ -1954,7 +1803,7 @@
    "category": "trai-cay",
    "query": "green papaya",
    "image": "green-papaya",
-   "code": "HT213"
+   "code": "HT198"
   },
   {
    "name": "Chuối xanh",
@@ -1963,7 +1812,7 @@
    "category": "trai-cay",
    "query": "green bananas",
    "image": "green-bananas",
-   "code": "HT214"
+   "code": "HT199"
   },
   {
    "name": "Khế chua",
@@ -1972,7 +1821,7 @@
    "category": "trai-cay",
    "query": "carambola",
    "image": "carambola",
-   "code": "HT215"
+   "code": "HT200"
   },
   {
    "name": "Mãng cầu gai",
@@ -1981,52 +1830,7 @@
    "category": "trai-cay",
    "query": "soursop",
    "image": "soursop",
-   "code": "HT216"
-  },
-  {
-   "name": "Hoa cúc",
-   "unit": "bó",
-   "price": 43000,
-   "category": "hoa",
-   "query": "chrysanthemum flowers",
-   "image": "chrysanthemum-flowers",
-   "code": "HT217"
-  },
-  {
-   "name": "Hoa hồng đỏ",
-   "unit": "cây",
-   "price": 13000,
-   "category": "hoa",
-   "query": "red roses",
-   "image": "red-roses",
-   "code": "HT218"
-  },
-  {
-   "name": "Hoa hồng vàng",
-   "unit": "cây",
-   "price": 13000,
-   "category": "hoa",
-   "query": "yellow roses",
-   "image": "yellow-roses",
-   "code": "HT219"
-  },
-  {
-   "name": "Hoa lan hồ điệp",
-   "unit": "bó",
-   "price": 75000,
-   "category": "hoa",
-   "query": "phalaenopsis orchid",
-   "image": "phalaenopsis-orchid",
-   "code": "HT220"
-  },
-  {
-   "name": "Hoa ly",
-   "unit": "bó",
-   "price": 165000,
-   "category": "hoa",
-   "query": "lilium flowers",
-   "image": "lilium-flowers",
-   "code": "HT221"
+   "code": "HT201"
   },
   {
    "name": "Dưa hấu",
@@ -2035,7 +1839,7 @@
    "category": "trai-cay",
    "query": "watermelon",
    "image": "watermelon",
-   "code": "HT222"
+   "code": "HT202"
   },
   {
    "name": "Hồng giòn",
@@ -2044,7 +1848,7 @@
    "category": "trai-cay",
    "query": "persimmon",
    "image": "persimmon",
-   "code": "HT223"
+   "code": "HT203"
   },
   {
    "name": "Kiwi",
@@ -2053,7 +1857,7 @@
    "category": "trai-cay",
    "query": "kiwifruit",
    "image": "kiwifruit",
-   "code": "HT224"
+   "code": "HT204"
   },
   {
    "name": "Quýt",
@@ -2062,7 +1866,7 @@
    "category": "trai-cay",
    "query": "mandarin oranges",
    "image": "mandarin-oranges",
-   "code": "HT225"
+   "code": "HT205"
   },
   {
    "name": "Táo xanh VN",
@@ -2071,385 +1875,7 @@
    "category": "trai-cay",
    "query": "Ziziphus mauritiana fruit",
    "image": "ziziphus-mauritiana-fruit",
-   "code": "HT226"
-  },
-  {
-   "name": "Trứng vịt",
-   "unit": "quả",
-   "price": 4500,
-   "category": "trung",
-   "query": "duck eggs",
-   "image": "duck-eggs",
-   "code": "HT227"
-  },
-  {
-   "name": "Trứng gà",
-   "unit": "vỉ",
-   "price": 32000,
-   "category": "trung",
-   "query": "chicken eggs",
-   "image": "chicken-eggs",
-   "code": "HT228"
-  },
-  {
-   "name": "Trứng gà loại 2",
-   "unit": "trứng",
-   "price": 3200,
-   "category": "trung",
-   "query": "chicken eggs",
-   "image": "chicken-eggs",
-   "code": "HT229"
-  },
-  {
-   "name": "Trứng gà ta",
-   "unit": "vỉ",
-   "price": 35000,
-   "category": "trung",
-   "query": "brown eggs",
-   "image": "brown-eggs",
-   "code": "HT230"
-  },
-  {
-   "name": "Trứng cút",
-   "unit": "vỉ",
-   "price": 24000,
-   "category": "trung",
-   "query": "quail eggs",
-   "image": "quail-eggs",
-   "code": "HT231"
-  },
-  {
-   "name": "Trứng vịt muối",
-   "unit": "quả",
-   "price": 8000,
-   "category": "trung",
-   "query": "salted duck eggs",
-   "image": "salted-duck-eggs",
-   "code": "HT232"
-  },
-  {
-   "name": "Đậu hũ trắng cây",
-   "unit": "cây",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "tofu",
-   "image": "tofu",
-   "code": "HT233"
-  },
-  {
-   "name": "Đậu hũ non hộp (Ichiban)",
-   "unit": "miếng",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "silken tofu",
-   "image": "silken-tofu",
-   "code": "HT234"
-  },
-  {
-   "name": "Đậu hũ non (vị nguyên)",
-   "unit": "kg",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "silken tofu",
-   "image": "silken-tofu",
-   "code": "HT235"
-  },
-  {
-   "name": "Đậu hũ Hiyako",
-   "unit": "hộp",
-   "price": 35000,
-   "category": "dau-hu-bun",
-   "query": "silken tofu",
-   "image": "silken-tofu",
-   "code": "HT236"
-  },
-  {
-   "name": "Đậu hũ trứng",
-   "unit": "cây",
-   "price": 15000,
-   "category": "dau-hu-bun",
-   "query": "egg tofu",
-   "image": "egg-tofu",
-   "code": "HT237"
-  },
-  {
-   "name": "Đậu hũ trắng",
-   "unit": "miếng",
-   "price": 4000,
-   "category": "dau-hu-bun",
-   "query": "tofu",
-   "image": "tofu",
-   "code": "HT238"
-  },
-  {
-   "name": "Đậu hũ chiên vàng",
-   "unit": "kg",
-   "price": 4000,
-   "category": "dau-hu-bun",
-   "query": "fried tofu",
-   "image": "fried-tofu",
-   "code": "HT239"
-  },
-  {
-   "name": "Bánh hỏi",
-   "unit": "cây",
-   "price": 18000,
-   "category": "dau-hu-bun",
-   "query": "banh hoi",
-   "image": "banh-hoi",
-   "code": "HT240"
-  },
-  {
-   "name": "Bún tươi",
-   "unit": "kg",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "rice vermicelli",
-   "image": "rice-vermicelli",
-   "code": "HT241"
-  },
-  {
-   "name": "Bánh phở",
-   "unit": "kg",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "rice noodles",
-   "image": "rice-noodles",
-   "code": "HT242"
-  },
-  {
-   "name": "Bánh phở xào",
-   "unit": "kg",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "rice noodles",
-   "image": "rice-noodles",
-   "code": "HT243"
-  },
-  {
-   "name": "Bánh canh",
-   "unit": "kg",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "banh canh",
-   "image": "banh-canh",
-   "code": "HT244"
-  },
-  {
-   "name": "Bánh canh bột gạo",
-   "unit": "kg",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "banh canh",
-   "image": "banh-canh",
-   "code": "HT245"
-  },
-  {
-   "name": "Bánh đa nướng",
-   "unit": "bịch",
-   "price": 14000,
-   "category": "dau-hu-bun",
-   "query": "rice crackers",
-   "image": "rice-crackers",
-   "code": "HT246"
-  },
-  {
-   "name": "Bánh mì",
-   "unit": "ổ",
-   "price": 4000,
-   "category": "dau-hu-bun",
-   "query": "Vietnamese baguette",
-   "image": "vietnamese-baguette",
-   "code": "HT247"
-  },
-  {
-   "name": "Bánh phồng tôm",
-   "unit": "bịch",
-   "price": 14000,
-   "category": "dau-hu-bun",
-   "query": "prawn crackers",
-   "image": "prawn-crackers",
-   "code": "HT248"
-  },
-  {
-   "name": "Bún bò",
-   "unit": "kg",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "rice vermicelli",
-   "image": "rice-vermicelli",
-   "code": "HT249"
-  },
-  {
-   "name": "Bún gạo",
-   "unit": "kg",
-   "price": 32000,
-   "category": "dau-hu-bun",
-   "query": "dried rice vermicelli",
-   "image": "dried-rice-vermicelli",
-   "code": "HT250"
-  },
-  {
-   "name": "Bún tàu",
-   "unit": "kg",
-   "price": 38000,
-   "category": "dau-hu-bun",
-   "query": "glass noodles",
-   "image": "glass-noodles",
-   "code": "HT251"
-  },
-  {
-   "name": "Cá viên",
-   "unit": "bịch",
-   "price": 32000,
-   "category": "dau-hu-bun",
-   "query": "fish balls",
-   "image": "fish-balls",
-   "code": "HT252"
-  },
-  {
-   "name": "Chả cá Nha Trang",
-   "unit": "kg",
-   "price": 135000,
-   "category": "dau-hu-bun",
-   "query": "fish cake",
-   "image": "fish-cake",
-   "code": "HT253"
-  },
-  {
-   "name": "Cơm mẻ",
-   "unit": "lít",
-   "price": 25000,
-   "category": "dau-hu-bun",
-   "query": "fermented rice",
-   "image": "fermented-rice",
-   "code": "HT254"
-  },
-  {
-   "name": "Gà lát chay (200gr)",
-   "unit": "bịch",
-   "price": 47000,
-   "category": "dau-hu-bun",
-   "query": "mock meat",
-   "image": "mock-meat",
-   "code": "HT255"
-  },
-  {
-   "name": "Giò sống",
-   "unit": "kg",
-   "price": 135000,
-   "category": "dau-hu-bun",
-   "query": "pork paste",
-   "image": "pork-paste",
-   "code": "HT256"
-  },
-  {
-   "name": "Hủ tiếu mềm (người Hoa)",
-   "unit": "kg",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "rice noodles",
-   "image": "rice-noodles",
-   "code": "HT257"
-  },
-  {
-   "name": "Hủ tiếu Nam Vang",
-   "unit": "kg",
-   "price": 35000,
-   "category": "dau-hu-bun",
-   "query": "hu tieu noodles",
-   "image": "hu-tieu-noodles",
-   "code": "HT258"
-  },
-  {
-   "name": "Khoai tây đông lạnh",
-   "unit": "bịch 1kg",
-   "price": 85000,
-   "category": "dau-hu-bun",
-   "query": "french fries frozen",
-   "image": "french-fries-frozen",
-   "code": "HT259"
-  },
-  {
-   "name": "Lá hoành thánh",
-   "unit": "kg",
-   "price": 35000,
-   "category": "dau-hu-bun",
-   "query": "wonton wrappers",
-   "image": "wonton-wrappers",
-   "code": "HT260"
-  },
-  {
-   "name": "Mì kí",
-   "unit": "kg",
-   "price": 38000,
-   "category": "dau-hu-bun",
-   "query": "egg noodles",
-   "image": "egg-noodles",
-   "code": "HT261"
-  },
-  {
-   "name": "Mì Quảng vàng tươi",
-   "unit": "kg",
-   "price": 16000,
-   "category": "dau-hu-bun",
-   "query": "mi quang noodles",
-   "image": "mi-quang-noodles",
-   "code": "HT262"
-  },
-  {
-   "name": "Mì trứng",
-   "unit": "bịch",
-   "price": 38000,
-   "category": "dau-hu-bun",
-   "query": "egg noodles",
-   "image": "egg-noodles",
-   "code": "HT263"
-  },
-  {
-   "name": "Mì tươi",
-   "unit": "kg",
-   "price": 35000,
-   "category": "dau-hu-bun",
-   "query": "egg noodles",
-   "image": "egg-noodles",
-   "code": "HT264"
-  },
-  {
-   "name": "Miến dong (500gr/bịch)",
-   "unit": "bịch",
-   "price": 46000,
-   "category": "dau-hu-bun",
-   "query": "glass noodles",
-   "image": "glass-noodles",
-   "code": "HT265"
-  },
-  {
-   "name": "Sườn non chay (1000gr/bịch)",
-   "unit": "bịch",
-   "price": 185000,
-   "category": "dau-hu-bun",
-   "query": "mock meat",
-   "image": "mock-meat",
-   "code": "HT266"
-  },
-  {
-   "name": "Bột sương sáo",
-   "unit": "bịch",
-   "price": 20000,
-   "category": "dau-hu-bun",
-   "query": "grass jelly",
-   "image": "grass-jelly",
-   "code": "HT267"
-  },
-  {
-   "name": "Hạt é",
-   "unit": "kg",
-   "price": 125000,
-   "category": "dau-hu-bun",
-   "query": "basil seeds",
-   "image": "basil-seeds",
-   "code": "HT268"
+   "code": "HT206"
   }
  ]
 }

@@ -7,11 +7,7 @@ const CATEGORIES = [
   ['cu-qua', 'Củ & quả'],
   ['nam', 'Nấm'],
   ['gia-vi', 'Rau thơm, lá & gia vị'],
-  ['hat-kho', 'Hạt, đồ khô & chế biến'],
   ['trai-cay', 'Trái cây'],
-  ['hoa', 'Hoa tươi'],
-  ['trung', 'Trứng'],
-  ['dau-hu-bun', 'Đậu hũ, bún, bánh'],
 ];
 
 const MAP = {

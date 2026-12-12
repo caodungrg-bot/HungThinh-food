@@ -118,13 +118,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Aloe_vera,_stemless_rosette_of_thick,_toothed,_succulent_leaves_(SaatPilot).jpg"
  },
- "green-coconut": {
-  "title": "File:Coconut Drink, Pangandaran.JPG",
-  "artist": "Crisco 1492",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Coconut_Drink,_Pangandaran.JPG"
- },
  "butterhead-lettuce": {
   "title": "File:Romaine lettuce.jpg",
   "artist": "Rainer Zenz",
@@ -341,20 +334,6 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ryerson_Market_cucumbers_on_sale.jpg"
- },
- "peanuts-in-shell": {
-  "title": "File:Peanuts (Arachis hypogaea) - in shell, shell cracked open, shelled, peeled.jpg",
-  "artist": "Ivar Leidus",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg"
- },
- "roasted-peanuts": {
-  "title": "File:Roasted Peanuts with shell.jpg",
-  "artist": "Sanjay Acharya",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Roasted_Peanuts_with_shell.jpg"
  },
  "green-beans": {
   "title": "File:Four Different Varieties of Green Beans (Phaseolus vulgaris).jpg",
@@ -636,33 +615,12 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Peeled_garlic_cloves%F0%9F%A7%84.jpg"
  },
- "black-peppercorns": {
-  "title": "File:Black peppercorns gn.jpg",
-  "artist": "Gnangcomapp",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Black_peppercorns_gn.jpg"
- },
- "ground-black-pepper": {
-  "title": "File:Ground black pepper.jpg",
-  "artist": "Eliška Jindříšková",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ground_black_pepper.jpg"
- },
  "calamansi": {
   "title": "File:Citrofortunella microcarpa 3zz.jpg",
   "artist": "Photo by David J. Stang",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Citrofortunella_microcarpa_3zz.jpg"
- },
- "white-peppercorns": {
-  "title": "File:White peppercorns.jpg",
-  "artist": "Fumikas Sagisavas",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:White_peppercorns.jpg"
  },
  "lemongrass": {
   "title": "File:Bumbu Rawon.jpg",
@@ -720,26 +678,12 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Sechium_edule_dsc07767.jpg"
  },
- "sesame-seeds": {
-  "title": "File:Sa white sesame seeds.jpg",
-  "artist": "Sanjay ach",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Sa_white_sesame_seeds.jpg"
- },
  "bamboo-shoots": {
   "title": "File:Bamboo Shoots Pickle.jpg",
   "artist": "Gaurav Dhwaj Khadka",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bamboo_Shoots_Pickle.jpg"
- },
- "pickled-bamboo-shoots": {
-  "title": "File:PICKLED AND BURGER PATTIES FROM GIANT BAMBOO SHOOTS PANGASINAN.jpg",
-  "artist": "Elmer Centeno Guevarra",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:PICKLED_AND_BURGER_PATTIES_FROM_GIANT_BAMBOO_SHOOTS_PANGASINAN.jpg"
  },
  "asparagus": {
   "title": "File:Asparagus soup (spargelsuppe).jpg",
@@ -761,13 +705,6 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Basella_alba_leaves_27052014.jpg"
- },
- "tamarind": {
-  "title": "File:Tamarind fruits (Tamarindus indica 'Si Thong').jpg",
-  "artist": "Ivar Leidus",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tamarind_fruits_(Tamarindus_indica_%27Si_Thong%27).jpg"
  },
  "luffa": {
   "title": "File:Luffa aegyptiaca (5).jpg",
@@ -852,13 +789,6 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts,_close-up.jpg"
- },
- "grated-coconut": {
-  "title": "File:Coconut Cookies (4801683503).jpg",
-  "artist": "Miia Ranta from Finland",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Coconut_Cookies_(4801683503).jpg"
  },
  "telosma-cordata": {
   "title": "File:Telosma cordata.jpg",
@@ -1084,34 +1014,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Annona_muricata_1.jpg"
  },
- "chrysanthemum-flowers": {
-  "title": "File:Chrysanthemum flowers, specifically a variety known for its bi-color blooms with striped pink and white petals.jpg",
-  "artist": "Shagil Muzhappilangad",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chrysanthemum_flowers,_specifically_a_variety_known_for_its_bi-color_blooms_with_striped_pink_and_white_petals.jpg"
- },
- "red-roses": {
-  "title": "File:Red rose with black background.jpg",
-  "artist": "Laitche",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Red_rose_with_black_background.jpg"
- },
- "phalaenopsis-orchid": {
-  "title": "File:Phalaenopsis cultivar (Moth orchid).jpg",
-  "artist": "Serigalakampus",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Phalaenopsis_cultivar_(Moth_orchid).jpg"
- },
- "lilium-flowers": {
-  "title": "File:Lily Lilium 'Citronella' Flower.jpg",
-  "artist": "Photo by and (c)2007 Derek Ramsey (Ram-Man). Co-attribution must be given to the Chanticleer Garden. Both parties have s",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Lily_Lilium_%27Citronella%27_Flower.jpg"
- },
  "watermelon": {
   "title": "File:Taiwan 2009 Tainan City Organic Farm Watermelon FRD 7962.jpg",
   "artist": "Fred Hsu (Wikipedia:User:Fred Hsu on en.wikipedia)",
@@ -1146,202 +1048,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ziziphus_mauritiana_jujube_fruit.jpg"
- },
- "duck-eggs": {
-  "title": "File:Chicken Egg without Eggshell 5859.jpg",
-  "artist": "Biswarup Ganguly",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Egg_without_Eggshell_5859.jpg"
- },
- "chicken-eggs": {
-  "title": "File:Chicken Egg without Eggshell 5859.jpg",
-  "artist": "Biswarup Ganguly",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Egg_without_Eggshell_5859.jpg"
- },
- "brown-eggs": {
-  "title": "File:Eggs in basket 2020 G1.jpg",
-  "artist": "George Chernilevsky",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Eggs_in_basket_2020_G1.jpg"
- },
- "quail-eggs": {
-  "title": "File:Eggs in basket 2020 G1.jpg",
-  "artist": "George Chernilevsky",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Eggs_in_basket_2020_G1.jpg"
- },
- "salted-duck-eggs": {
-  "title": "File:Roasted salted duck eggs (1).jpg",
-  "artist": "Fumikas Sagisavas",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Roasted_salted_duck_eggs_(1).jpg"
- },
- "tofu": {
-  "title": "File:Billyfoodmabodofu3.jpg",
-  "artist": "Archon6812",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Billyfoodmabodofu3.jpg"
- },
- "silken-tofu": {
-  "title": "File:Billyfoodmabodofu3.jpg",
-  "artist": "Archon6812",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Billyfoodmabodofu3.jpg"
- },
- "egg-tofu": {
-  "title": "File:Fried Egg Tofu (53000846832).jpg",
-  "artist": "Choo Yut Shing from Singapore, Singapore",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Fried_Egg_Tofu_(53000846832).jpg"
- },
- "fried-tofu": {
-  "title": "File:Tahu Goreng.jpg",
-  "artist": "Supardisahabu",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tahu_Goreng.jpg"
- },
- "banh-hoi": {
-  "title": "File:Banh hoi.jpg",
-  "artist": "Memberofc1",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Banh_hoi.jpg"
- },
- "rice-vermicelli": {
-  "title": "File:Whole-grain rice vermicelli noodles (Thai).jpg",
-  "artist": "Susan Slater",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Whole-grain_rice_vermicelli_noodles_(Thai).jpg"
- },
- "rice-noodles": {
-  "title": "File:Thick rice noodles cooked in small pot in Kunming (20210323074612).jpg",
-  "artist": "N509FZ",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Thick_rice_noodles_cooked_in_small_pot_in_Kunming_(20210323074612).jpg"
- },
- "rice-crackers": {
-  "title": "File:Cheddar cheese and Japanese rice crackers with black sesame and soy sauce - Massachusetts.jpg",
-  "artist": "Daderot",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Cheddar_cheese_and_Japanese_rice_crackers_with_black_sesame_and_soy_sauce_-_Massachusetts.jpg"
- },
- "vietnamese-baguette": {
-  "title": "File:Special Baguette (Bánh mì) - Banh Mi Ancient Saigon 2024-12-20.jpg",
-  "artist": "Andy Li",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Special_Baguette_(B%C3%A1nh_m%C3%AC)_-_Banh_Mi_Ancient_Saigon_2024-12-20.jpg"
- },
- "prawn-crackers": {
-  "title": "File:Prawn crackers (3).jpg",
-  "artist": "Fumikas Sagisavas",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Prawn_crackers_(3).jpg"
- },
- "dried-rice-vermicelli": {
-  "title": "File:Rice vermicelli.jpg",
-  "artist": "Popo le Chien",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rice_vermicelli.jpg"
- },
- "glass-noodles": {
-  "title": "File:Canna noodles (Canna edulis).JPG",
-  "artist": "Michael Hermann",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Canna_noodles_(Canna_edulis).JPG"
- },
- "fish-balls": {
-  "title": "File:Fish balls and Chinese fried fish sausages with sauce.jpg",
-  "artist": "Vee Satayamas",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Fish_balls_and_Chinese_fried_fish_sausages_with_sauce.jpg"
- },
- "fish-cake": {
-  "title": "File:Having fish cake in Hove Park.jpg",
-  "artist": "Andy Li",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Having_fish_cake_in_Hove_Park.jpg"
- },
- "mock-meat": {
-  "title": "File:Vegetarian mock meat (braised mock meat).JPG",
-  "artist": "Mk2010",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Vegetarian_mock_meat_(braised_mock_meat).JPG"
- },
- "pork-paste": {
-  "title": "File:Steamed Pork Belly with Shrimp Paste.jpg",
-  "artist": "Ceeseven",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Steamed_Pork_Belly_with_Shrimp_Paste.jpg"
- },
- "hu-tieu-noodles": {
-  "title": "File:Hu-Tieu-Kho-2008.jpg",
-  "artist": "Kham Tran - www.khamtran.com",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Hu-Tieu-Kho-2008.jpg"
- },
- "french-fries-frozen": {
-  "title": "File:Frozen French Fries 1.jpg",
-  "artist": "LimoWreck",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Frozen_French_Fries_1.jpg"
- },
- "wonton-wrappers": {
-  "title": "File:Wonton.jpg",
-  "artist": "Rocky Masum",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Wonton.jpg"
- },
- "egg-noodles": {
-  "title": "File:Egg Noodles 2.jpg",
-  "artist": "Gaurav Dhwaj Khadka",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Egg_Noodles_2.jpg"
- },
- "mi-quang-noodles": {
-  "title": "File:Mi Quang at Ngoc Mai (with noodles uncovered).jpg",
-  "artist": "Gary Stevens",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mi_Quang_at_Ngoc_Mai_(with_noodles_uncovered).jpg"
- },
- "grass-jelly": {
-  "title": "File:GrassJellyBlocks.jpg",
-  "artist": "Sjschen",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:GrassJellyBlocks.jpg"
- },
- "basil-seeds": {
-  "title": "File:Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg",
-  "artist": "Steffen Bauer (www.saatpilot.de)",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ocimum_tenuiflorum_(holy_basil,_tulsi),_seeds_(SaatPilot).jpg"
  },
  "mustard-greens-vegetable": {
   "title": "File:Gai Choi Mustard Greens - J K Asian Grocery (5050526668).jpg",
@@ -1378,13 +1084,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Fleur_de_poireau_de_pr%C3%A8s.jpg"
  },
- "piper-nigrum-fruits": {
-  "title": "File:Piper nigrum - Fruits frais - Penja, Cameroun.jpg",
-  "artist": "Didier Descouens",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Piper_nigrum_-_Fruits_frais_-_Penja,_Cameroun.jpg"
- },
  "unripe-mangoes": {
   "title": "File:An unripe mango in jaffna.JPG",
   "artist": "Aathavan jaffna",
@@ -1398,19 +1097,5 @@
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Eruca_sativa_1_IP0206101.jpg"
- },
- "banh-canh": {
-  "title": "File:Banh-Canh-Noodle-Soup.jpg",
-  "artist": "Kham Tran - www.khamtran.com",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Banh-Canh-Noodle-Soup.jpg"
- },
- "fermented-rice": {
-  "title": "File:FERMENTED RICE APPETIZER IN PANGASINAN.jpg",
-  "artist": "Elmer Centeno Guevarra",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:FERMENTED_RICE_APPETIZER_IN_PANGASINAN.jpg"
  }
 }

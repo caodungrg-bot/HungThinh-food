@@ -30,10 +30,8 @@ function rowsOf(ws) {
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.readFile(file);
   const sheets = wb.worksheets;
-  // Sheet "Tổng hợp" chưa có nhóm Đậu hũ bánh bún -> gộp thêm sheet đó
+  // Chỉ lấy sheet "Tổng hợp". Nhóm Đậu hũ, bún, bánh (sheet riêng) đã bỏ theo yêu cầu.
   const all = [...rowsOf(sheets[0])];
-  const tofu = sheets.find((s) => /đậu hũ/i.test(s.name));
-  if (tofu) for (const r of rowsOf(tofu)) if (!all.some((a) => a.name === r.name && a.unit === r.unit)) all.push(r);
 
   const missing = [];
   const seen = new Map();
@@ -41,6 +39,7 @@ function rowsOf(ws) {
   all.forEach((r) => {
     const m = MAP[r.name];
     if (!m) { missing.push(r.name); return; }
+    if (!CATEGORIES.some(([slug]) => slug === m[0])) return; // nhóm đã bỏ
     let name = r.name.replace(/\bLOẠI\b/g, 'loại');
     const k = `${name}|${r.unit}`;
     if (seen.has(k)) name = `${name} (loại khác)`;

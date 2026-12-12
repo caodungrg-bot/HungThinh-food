@@ -39,7 +39,7 @@ router.get('/', (req, res) => {
   if (!slides.length) {
     const text = {
       'rau-la': ['Rau xanh lấy mỗi đêm tại chợ đầu mối Thủ Đức', 'Nhặt theo từng đơn, giao tận bếp trước 7 giờ sáng'],
-      'cu-qua': ['Củ quả Đà Lạt và miền Tây, đơn giá cập nhật mỗi ngày', 'Hơn 260 mặt hàng cho nhà hàng, bếp ăn và gia đình'],
+      'cu-qua': ['Củ quả Đà Lạt và miền Tây, đơn giá cập nhật mỗi ngày', `Hơn ${Math.floor(ctx.rows.length / 10) * 10} mặt hàng cho nhà hàng, bếp ăn và gia đình`],
       'trai-cay': ['Trái cây tươi cho quán, tiệc và gia đình', 'Xem đơn giá hôm nay, đặt hàng qua Zalo'],
     };
     slides = groups.filter((g) => text[g.slug] && g.cover).map((g) => ({
