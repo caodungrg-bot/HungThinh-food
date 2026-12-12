@@ -78,8 +78,8 @@ fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const DEFAULT_SETTINGS = {
   company: 'Công ty TNHH Hưng Thịnh Food',
-  phone: '0900 000 000',
-  zalo: '0900000000',
+  phone: '0972 843 293',
+  zalo: '0972843293',
   email: 'lienhe@hungthinhfood.vn',
   address: 'Sạp A-00, Chợ đầu mối nông sản Thủ Đức, 141 Quốc lộ 1A, P. Tam Bình, TP. Hồ Chí Minh',
   hours: 'Nhận đơn 7:00 – 22:00, giao hàng 3:00 – 7:00 sáng hằng ngày',

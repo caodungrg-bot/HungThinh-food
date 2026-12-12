@@ -19,7 +19,7 @@ Website nông sản lấy từ chợ đầu mối Thủ Đức, có **bảng gi�
 | API | `/api/prices`, `/api/products/<ten>/history` | Dữ liệu giá dạng JSON |
 | Quản trị | `/admin` | Nhập giá theo ngày, nhập Excel, mặt hàng, ảnh đầu trang (slider), khách liên hệ, thông tin cửa hàng, sao lưu |
 
-Lần chạy đầu tiên, hệ thống tự nạp **206 mặt hàng thật** từ sheet "Tổng hợp" của file báo giá (đã chuyển sẵn vào `src/data/catalog.json`), chia 5 nhóm: rau ăn lá, củ quả, nấm, rau thơm và gia vị, trái cây. Không gồm trứng, hoa tươi, hạt và đồ khô, đậu hũ, bún, bánh; đơn giá ghi cho ngày chạy đầu tiên. Thông tin liên hệ (số `0900 000 000`, địa chỉ sạp) là giả định, sửa trong **/admin → Cửa hàng**.
+Lần chạy đầu tiên, hệ thống tự nạp **206 mặt hàng thật** từ sheet "Tổng hợp" của file báo giá (đã chuyển sẵn vào `src/data/catalog.json`), chia 5 nhóm: rau ăn lá, củ quả, nấm, rau thơm và gia vị, trái cây. Không gồm trứng, hoa tươi, hạt và đồ khô, đậu hũ, bún, bánh; đơn giá ghi cho ngày chạy đầu tiên. Số điện thoại và Zalo là `0972 843 293`; địa chỉ sạp, email còn là giả định, sửa trong **/admin → Cửa hàng**.
 
 ### Ảnh mặt hàng
 
