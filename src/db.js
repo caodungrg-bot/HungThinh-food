@@ -80,11 +80,11 @@ const DEFAULT_SETTINGS = {
   company: 'Công ty TNHH TM Hưng Thịnh Food',
   phone: '0972 843 293',
   zalo: '0972843293',
-  email: 'lienhe@hungthinhfood.vn',
-  address: 'Sạp A-00, Chợ đầu mối nông sản Thủ Đức, 141 Quốc lộ 1A, P. Tam Bình, TP. Hồ Chí Minh',
+  email: 'congtyhungthinhfood@gmail.com',
+  address: 'Số 141, Quốc Lộ 1A, Phường Tam Bình, Thành Phố Hồ Chí Minh',
   hours: 'Nhận đơn 7:00 – 22:00, giao hàng 3:00 – 7:00 sáng hằng ngày',
   wholesale_note: 'Đơn giá tham khảo theo báo giá của Hưng Thịnh Food, có thể thay đổi theo giá chợ. Liên hệ để có giá theo số lượng và điều kiện công nợ.',
-  map_query: 'Chợ đầu mối nông sản Thủ Đức',
+  map_query: 'Số 141 Quốc Lộ 1A, Phường Tam Bình, Thành Phố Hồ Chí Minh',
 };
 
 function getSettings() {
