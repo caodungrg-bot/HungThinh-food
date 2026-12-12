@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="wrap page-head notfound">
+  <h1><%= typeof error !== 'undefined' ? 'Hệ thống đang gặp lỗi' : 'Không có trang này' %></h1>
+  <p class="page-sub"><%= typeof error !== 'undefined' ? 'Hãy tải lại trang sau ít phút, hoặc gọi trực tiếp để đặt hàng.' : 'Đường dẫn có thể đã đổi. Bảng giá hôm nay vẫn ở đây:' %></p>
+  <p><a class="btn btn-primary" href="/bang-gia">Xem bảng giá</a></p>
+</section>
+<%- include('partials/footer') %>

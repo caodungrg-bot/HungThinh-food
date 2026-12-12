@@ -1,0 +1,48 @@
+<%- include('_head') %>
+<div class="a-head">
+  <div>
+    <h1>Giá ngày <%= u.fmtDate(date, { weekday: true }) %></h1>
+    <p class="muted">Đã có giá <b><%= filled %></b>/<%= rows.length %> mặt hàng cho ngày này. Ô trống được điền sẵn giá phiên gần nhất, bấm Lưu để chốt. Xóa trắng giá sỉ nếu hôm nay không bán mặt hàng đó.</p>
+  </div>
+  <form class="date-pick" method="get" action="/admin">
+    <a class="btn-lite" href="/admin?ngay=<%= addDays(date, -1) %>" aria-label="Ngày trước">‹</a>
+    <input type="date" name="ngay" value="<%= date %>" max="<%= addDays(today, 1) %>" data-autosubmit>
+    <a class="btn-lite" href="/admin?ngay=<%= addDays(date, 1) %>" aria-label="Ngày sau">›</a>
+    <% if (date !== today) { %><a class="btn-lite" href="/admin">Hôm nay</a><% } %>
+  </form>
+</div>
+
+<form method="post" action="/admin/gia" class="price-form" id="price-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="date" value="<%= date %>">
+  <div class="toolbar">
+    <input type="search" placeholder="Lọc nhanh theo tên" data-filter="#ptable" aria-label="Lọc theo tên">
+    <span class="muted" data-dirty-count></span>
+    <button class="btn" type="submit">Lưu giá ngày <%= u.fmtDate(date, { year: false }) %></button>
+  </div>
+  <table class="a-table" id="ptable">
+    <thead><tr><th>Mã</th><th>Mặt hàng</th><th>Đơn vị</th><th class="num">Phiên trước</th><th class="num">Giá sỉ (đ)</th><th class="num">Giá lẻ (đ)</th><th>Trạng thái</th></tr></thead>
+    <tbody>
+    <% rows.forEach(function (r) { const isSet = r.price_date === date; const prevW = isSet ? r.prev : r.wholesale; %>
+      <tr data-name="<%= r.name %> <%= r.code %>">
+        <td class="muted"><%= r.code %><input type="hidden" name="id" value="<%= r.id %>"></td>
+        <td><b><%= r.name %></b> <small class="muted"><%= r.category_name %></small></td>
+        <td class="muted"><%= r.unit %></td>
+        <td class="num muted"><%= prevW ? u.fmtMoney(prevW) : '–' %></td>
+        <td class="num"><input class="money" name="wholesale" inputmode="numeric" value="<%= r.wholesale ? u.fmtMoney(r.wholesale) : '' %>" data-prev="<%= prevW || '' %>" aria-label="Giá sỉ <%= r.name %>"></td>
+        <td class="num"><input class="money" name="retail" inputmode="numeric" value="<%= r.retail ? u.fmtMoney(r.retail) : '' %>" aria-label="Giá lẻ <%= r.name %>"></td>
+        <td><% if (isSet) { %><span class="tag ok">Đã chốt</span><% } else { %><span class="tag">Chưa chốt</span><% } %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <div class="toolbar bottom"><button class="btn" type="submit">Lưu giá ngày <%= u.fmtDate(date, { year: false }) %></button></div>
+</form>
+
+<section class="a-card">
+  <h2>Các ngày gần đây</h2>
+  <ul class="dates">
+    <% dates.forEach(function (d) { %><li><a href="/admin?ngay=<%= d.date %>"><%= u.fmtDate(d.date, { weekday: true }) %></a> <span class="muted"><%= d.n %> mặt hàng, lưu lúc <%= u.fmtTime(d.u) %></span></li><% }) %>
+  </ul>
+</section>
+<%- include('_foot') %>

@@ -1,0 +1,45 @@
+<%- include('_head') %>
+<div class="a-head">
+  <div>
+    <h1>Nhập giá từ Excel</h1>
+    <p class="muted">Tải file mẫu (đã có sẵn danh sách mặt hàng và giá gần nhất), sửa cột giá rồi tải lên. Bạn sẽ xem trước trước khi lưu.</p>
+  </div>
+  <a class="btn btn-ghost" href="/admin/file-mau.xlsx">Tải file mẫu</a>
+</div>
+<% if (error) { %><p class="notice err" role="alert"><%= error %></p><% } %>
+
+<% if (!preview) { %>
+<form class="a-card upload" method="post" action="/admin/nhap-excel?_csrf=<%= csrf %>" enctype="multipart/form-data">
+  <label>Áp dụng cho ngày<input type="date" name="date" value="<%= today %>" required></label>
+  <label class="drop">File Excel (.xlsx) hoặc CSV<input type="file" name="file" accept=".xlsx,.csv" required></label>
+  <p class="muted">Cột bắt buộc: <b>Mã</b> hoặc <b>Tên mặt hàng</b>, và <b>Giá sỉ</b>. Cột <b>Giá lẻ</b> không bắt buộc.</p>
+  <button class="btn" type="submit">Đọc file và xem trước</button>
+</form>
+<% } else { %>
+<section class="a-card">
+  <h2>Xem trước: <%= preview.filename %></h2>
+  <p>Sẽ lưu <b><%= preview.ok %></b> mặt hàng cho ngày <b><%= u.fmtDate(preview.date) %></b>.
+    <% const bad = preview.rows.filter(r => !r.product || !r.wholesale).length; if (bad) { %> <%= bad %> dòng bị bỏ qua (tô đỏ bên dưới).<% } %></p>
+  <form method="post" action="/admin/nhap-excel/xac-nhan" class="inline">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="token" value="<%= preview.token %>">
+    <button class="btn" type="submit" <%= preview.ok ? '' : 'disabled' %>>Lưu <%= preview.ok %> giá</button>
+    <a class="btn-lite" href="/admin/nhap-excel">Chọn file khác</a>
+  </form>
+  <table class="a-table">
+    <thead><tr><th>Dòng</th><th>Mã</th><th>Tên trong file</th><th>Khớp với</th><th class="num">Giá cũ</th><th class="num">Giá sỉ mới</th><th class="num">Giá lẻ</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+    <% preview.rows.forEach(function (r) { const ok = r.product && r.wholesale; const diff = ok && r.old ? (r.wholesale - r.old) / r.old : 0; %>
+      <tr class="<%= ok ? '' : 'bad' %>">
+        <td class="muted"><%= r.row %></td><td><%= r.code %></td><td><%= r.name %></td>
+        <td><%= r.product ? r.product.name : '' %></td>
+        <td class="num muted"><%= u.fmtMoney(r.old) %></td>
+        <td class="num"><b><%= u.fmtMoney(r.wholesale) %></b></td>
+        <td class="num"><%= u.fmtMoney(r.retail) %></td>
+        <td><%= !r.product ? 'Không tìm thấy mặt hàng' : !r.wholesale ? 'Thiếu giá sỉ' : Math.abs(diff) > 0.3 ? 'Chênh ' + Math.round(diff * 100) + '%, kiểm tra lại' : '' %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
+<% } %>
+<%- include('_foot') %>

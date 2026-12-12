@@ -1,0 +1,193 @@
+'use strict';
+const crypto = require('node:crypto');
+const express = require('express');
+const multer = require('multer');
+const db = require('../db');
+const auth = require('../auth');
+const { todayVN, isISODate, parseMoney, slugify, addDays } = require('../util');
+const { templateWorkbook, parsePriceFile, norm } = require('../excel');
+
+const router = express.Router();
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
+
+router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); res.locals.path = req.path; res.locals.flash = null; res.locals.unread = 0; next(); });
+
+// ---------- Đăng nhập ----------
+router.get('/dang-nhap', (req, res) => {
+  if (auth.sessionOf(req)) return res.redirect('/admin');
+  res.render('admin/login', { error: null, next: safeNext(req.query.next) });
+});
+
+router.post('/dang-nhap', auth.loginLimiter, (req, res) => {
+  const next = safeNext(req.body.next);
+  if (!auth.checkPassword(req.body.password)) {
+    req.loginFail();
+    return res.status(401).render('admin/login', { error: 'Mật khẩu chưa đúng.', next });
+  }
+  req.loginOk();
+  auth.login(res, req.secure);
+  res.redirect(next);
+});
+
+function safeNext(n) { return typeof n === 'string' && /^\/admin(\/|$|\?)/.test(n) ? n : '/admin'; }
+
+router.use(auth.requireAdmin);
+
+router.post('/dang-xuat', (req, res) => { auth.logout(res); res.redirect('/admin/dang-nhap'); });
+
+router.use((req, res, next) => {
+  res.locals.unread = db.db.prepare('SELECT COUNT(*) AS n FROM messages WHERE is_read = 0').get().n;
+  res.locals.flash = req.query.ok || null;
+  next();
+});
+
+// ---------- Nhập giá theo ngày ----------
+router.get('/', (req, res) => {
+  const date = isISODate(req.query.ngay) ? req.query.ngay : todayVN();
+  const rows = db.board(date, { includeInactive: false });
+  const dates = db.db.prepare('SELECT date, COUNT(*) AS n, MAX(updated_at) AS u FROM prices GROUP BY date ORDER BY date DESC LIMIT 10').all();
+  const filled = rows.filter((r) => r.price_date === date).length;
+  res.render('admin/prices', { title: 'Giá hôm nay', date, rows, dates, filled, today: todayVN(), addDays });
+});
+
+router.post('/gia', (req, res) => {
+  const date = isISODate(req.body.date) ? req.body.date : todayVN();
+  const ids = [].concat(req.body.id || []);
+  const ws = [].concat(req.body.wholesale || []);
+  const rs = [].concat(req.body.retail || []);
+  const items = ids.map((id, i) => ({ product_id: Number(id), wholesale: parseMoney(ws[i]), retail: parseMoney(rs[i]) }))
+    .filter((it) => Number.isInteger(it.product_id));
+  const n = db.savePrices(date, items);
+  res.redirect(`/admin?ngay=${date}&ok=${encodeURIComponent(`Đã lưu giá ${n} mặt hàng cho ngày ${date.split('-').reverse().join('/')}.`)}`);
+});
+
+// ---------- Import Excel ----------
+const pending = new Map(); // token -> {date, items, exp}
+
+router.get('/nhap-excel', (req, res) => {
+  res.render('admin/import', { title: 'Nhập giá từ Excel', today: todayVN(), preview: null, error: null });
+});
+
+router.get('/file-mau.xlsx', async (req, res, next) => {
+  try {
+    const date = db.latestPriceDate();
+    const wb = templateWorkbook(db.board(date), date);
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', `attachment; filename="mau-nhap-gia-${todayVN()}.xlsx"`);
+    await wb.xlsx.write(res); res.end();
+  } catch (e) { next(e); }
+});
+
+router.post('/nhap-excel', upload.single('file'), async (req, res) => {
+  // multer chạy trước nên kiểm tra CSRF lại ở đây (body có sau khi multer đọc)
+  const date = isISODate(req.body.date) ? req.body.date : todayVN();
+  const render = (extra) => res.render('admin/import', { title: 'Nhập giá từ Excel', today: todayVN(), preview: null, error: null, ...extra });
+  if (!req.file) return render({ error: 'Hãy chọn file Excel (.xlsx) hoặc CSV.' });
+  let parsed;
+  try { parsed = await parsePriceFile(req.file.buffer, req.file.originalname); }
+  catch (e) { return render({ error: e.message || 'Không đọc được file.' }); }
+
+  const products = db.db.prepare('SELECT id, code, name, unit FROM products').all();
+  const byCode = new Map(products.map((p) => [norm(p.code), p]));
+  const byName = new Map(products.map((p) => [norm(p.name), p]));
+  const current = new Map(db.board(db.latestPriceDate(date), { includeInactive: true }).map((r) => [r.id, r]));
+  const rows = parsed.map((r) => {
+    const p = byCode.get(norm(r.code)) || byName.get(norm(r.name));
+    const cur = p ? current.get(p.id) : null;
+    // file không có cột giá lẻ -> giữ giá lẻ đang có
+    return { ...r, retail: r.retail === undefined ? cur?.retail ?? null : r.retail, product: p || null, old: cur?.wholesale ?? null };
+  });
+  const ok = rows.filter((r) => r.product && r.wholesale);
+  const token = crypto.randomBytes(12).toString('hex');
+  pending.set(token, { date, items: ok.map((r) => ({ product_id: r.product.id, wholesale: r.wholesale, retail: r.retail })), exp: Date.now() + 30 * 60 * 1000 });
+  for (const [k, v] of pending) if (v.exp < Date.now()) pending.delete(k);
+  render({ preview: { rows, ok: ok.length, token, date, filename: req.file.originalname } });
+});
+
+router.post('/nhap-excel/xac-nhan', (req, res) => {
+  const job = pending.get(String(req.body.token || ''));
+  if (!job || job.exp < Date.now()) return res.redirect('/admin/nhap-excel?ok=' + encodeURIComponent('Bản xem trước đã hết hạn, hãy tải file lên lại.'));
+  pending.delete(req.body.token);
+  const n = db.savePrices(job.date, job.items);
+  res.redirect(`/admin?ngay=${job.date}&ok=${encodeURIComponent(`Đã nhập giá ${n} mặt hàng từ Excel.`)}`);
+});
+
+// ---------- Mặt hàng ----------
+router.get('/mat-hang', (req, res) => {
+  const rows = db.board(db.latestPriceDate(), { includeInactive: true });
+  res.render('admin/products', { title: 'Mặt hàng', rows, categories: db.categories() });
+});
+
+function productForm(body) {
+  return {
+    name: String(body.name || '').trim().slice(0, 100),
+    code: String(body.code || '').trim().toUpperCase().slice(0, 20),
+    category_id: Number(body.category_id),
+    unit: String(body.unit || 'kg').trim().slice(0, 30) || 'kg',
+    origin: String(body.origin || '').trim().slice(0, 60),
+    note: String(body.note || '').trim().slice(0, 300),
+    active: body.active ? 1 : 0,
+    sort: parseInt(body.sort, 10) || 0,
+  };
+}
+
+router.get('/mat-hang/moi', (req, res) => {
+  const next = db.db.prepare('SELECT COUNT(*) + 1 AS n FROM products').get().n;
+  res.render('admin/product-form', { title: 'Thêm mặt hàng', p: { code: 'HT' + String(next).padStart(3, '0'), unit: 'kg', active: 1, sort: next }, categories: db.categories(), error: null });
+});
+
+router.get('/mat-hang/:id', (req, res, next) => {
+  const p = db.db.prepare('SELECT * FROM products WHERE id = ?').get(Number(req.params.id));
+  if (!p) return next();
+  res.render('admin/product-form', { title: 'Sửa mặt hàng', p, categories: db.categories(), error: null });
+});
+
+router.post('/mat-hang', (req, res) => {
+  const f = productForm(req.body);
+  const id = req.body.id ? Number(req.body.id) : null;
+  const fail = (error) => res.status(400).render('admin/product-form', { title: id ? 'Sửa mặt hàng' : 'Thêm mặt hàng', p: { ...f, id }, categories: db.categories(), error });
+  if (!f.name || !f.code || !f.category_id) return fail('Hãy nhập tên, mã và chọn danh mục.');
+  try {
+    if (id) {
+      db.db.prepare('UPDATE products SET name=?, code=?, category_id=?, unit=?, origin=?, note=?, active=?, sort=? WHERE id=?')
+        .run(f.name, f.code, f.category_id, f.unit, f.origin, f.note, f.active, f.sort, id);
+    } else {
+      let slug = slugify(f.name); let i = 2;
+      while (db.db.prepare('SELECT 1 FROM products WHERE slug = ?').get(slug)) slug = `${slugify(f.name)}-${i++}`;
+      db.db.prepare('INSERT INTO products(code, slug, name, category_id, unit, origin, note, active, sort) VALUES (?,?,?,?,?,?,?,?,?)')
+        .run(f.code, slug, f.name, f.category_id, f.unit, f.origin, f.note, f.active, f.sort);
+    }
+  } catch (e) {
+    if (/UNIQUE/.test(e.message)) return fail(`Mã "${f.code}" đã được dùng cho mặt hàng khác.`);
+    throw e;
+  }
+  res.redirect('/admin/mat-hang?ok=' + encodeURIComponent(`Đã lưu "${f.name}".`));
+});
+
+// ---------- Tin nhắn ----------
+router.get('/tin-nhan', (req, res) => {
+  const rows = db.db.prepare('SELECT * FROM messages ORDER BY created_at DESC LIMIT 300').all();
+  res.render('admin/messages', { title: 'Khách liên hệ', rows });
+});
+
+router.post('/tin-nhan/:id', (req, res) => {
+  const id = Number(req.params.id);
+  if (req.body.action === 'delete') db.db.prepare('DELETE FROM messages WHERE id = ?').run(id);
+  else db.db.prepare('UPDATE messages SET is_read = 1 - is_read WHERE id = ?').run(id);
+  res.redirect('/admin/tin-nhan');
+});
+
+// ---------- Cài đặt & sao lưu ----------
+router.get('/cai-dat', (req, res) => res.render('admin/settings', { title: 'Thông tin cửa hàng' }));
+
+router.post('/cai-dat', (req, res) => {
+  db.saveSettings(req.body);
+  res.redirect('/admin/cai-dat?ok=' + encodeURIComponent('Đã lưu thông tin cửa hàng.'));
+});
+
+router.get('/sao-luu', (req, res) => {
+  db.db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+  res.download(db.DB_FILE, `hungthinh-sao-luu-${todayVN()}.db`);
+});
+
+module.exports = router;

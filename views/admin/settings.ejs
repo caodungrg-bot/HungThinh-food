@@ -1,0 +1,19 @@
+<%- include('_head') %>
+<div class="a-head"><div><h1>Thông tin cửa hàng</h1><p class="muted">Hiển thị ở đầu trang, chân trang và trang Liên hệ.</p></div></div>
+<form class="a-card a-form" method="post" action="/admin/cai-dat">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Số điện thoại hiển thị<input name="phone" value="<%= site.phone %>"></label>
+  <label>Số Zalo (chỉ chữ số)<input name="zalo" value="<%= site.zalo %>" inputmode="numeric"></label>
+  <label>Email<input name="email" type="email" value="<%= site.email %>"></label>
+  <label>Từ khóa bản đồ Google<input name="map_query" value="<%= site.map_query %>"></label>
+  <label class="wide">Địa chỉ<input name="address" value="<%= site.address %>"></label>
+  <label class="wide">Giờ làm việc<input name="hours" value="<%= site.hours %>"></label>
+  <label class="wide">Ghi chú giá sỉ (hiện trên bảng giá)<textarea name="wholesale_note" rows="3"><%= site.wholesale_note %></textarea></label>
+  <div class="wide actions"><button class="btn" type="submit">Lưu thông tin</button></div>
+</form>
+<section class="a-card">
+  <h2>Sao lưu dữ liệu</h2>
+  <p class="muted">Tải về toàn bộ cơ sở dữ liệu (giá, mặt hàng, liên hệ). Nên tải mỗi tuần và trước khi deploy lại.</p>
+  <a class="btn btn-ghost" href="/admin/sao-luu">Tải bản sao lưu (.db)</a>
+</section>
+<%- include('_foot') %>

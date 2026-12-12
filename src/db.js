@@ -1,0 +1,177 @@
+'use strict';
+const path = require('node:path');
+const fs = require('node:fs');
+const { DatabaseSync } = require('node:sqlite');
+const { todayVN } = require('./util');
+
+const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, '..', 'data'));
+fs.mkdirSync(DATA_DIR, { recursive: true });
+const DB_FILE = path.join(DATA_DIR, 'hungthinh.db');
+
+const db = new DatabaseSync(DB_FILE);
+db.exec(`
+PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS categories (
+  id INTEGER PRIMARY KEY,
+  slug TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  sort INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id INTEGER PRIMARY KEY,
+  code TEXT UNIQUE NOT NULL,
+  slug TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  category_id INTEGER NOT NULL REFERENCES categories(id),
+  unit TEXT NOT NULL DEFAULT 'kg',
+  origin TEXT NOT NULL DEFAULT '',
+  note TEXT NOT NULL DEFAULT '',
+  active INTEGER NOT NULL DEFAULT 1,
+  sort INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS prices (
+  product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  date TEXT NOT NULL,
+  wholesale INTEGER NOT NULL,
+  retail INTEGER,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (product_id, date)
+);
+CREATE INDEX IF NOT EXISTS idx_prices_date ON prices(date);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL,
+  is_read INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+`);
+
+const DEFAULT_SETTINGS = {
+  phone: '0900 000 000',
+  zalo: '0900000000',
+  email: 'lienhe@hungthinhfood.vn',
+  address: 'Sạp A-00, Chợ đầu mối nông sản Thủ Đức, 141 Quốc lộ 1A, P. Tam Bình, TP. Hồ Chí Minh',
+  hours: 'Nhận đơn 7:00 – 22:00, giao hàng 3:00 – 7:00 sáng hằng ngày',
+  wholesale_note: 'Giá sỉ áp dụng cho đơn từ 10 kg mỗi mặt hàng hoặc đơn từ 1.000.000 đ. Giá có thể thay đổi trong ngày theo giá chợ.',
+  map_query: 'Chợ đầu mối nông sản Thủ Đức',
+};
+
+function getSettings() {
+  const rows = db.prepare('SELECT key, value FROM settings').all();
+  const s = { ...DEFAULT_SETTINGS };
+  for (const r of rows) s[r.key] = r.value;
+  return s;
+}
+
+function saveSettings(obj) {
+  const st = db.prepare('INSERT INTO settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
+  tx(() => { for (const k of Object.keys(DEFAULT_SETTINGS)) if (k in obj) st.run(k, String(obj[k] ?? '').trim()); });
+}
+
+function tx(fn) {
+  db.exec('BEGIN');
+  try { const r = fn(); db.exec('COMMIT'); return r; }
+  catch (e) { db.exec('ROLLBACK'); throw e; }
+}
+
+function categories() {
+  return db.prepare('SELECT * FROM categories ORDER BY sort, id').all();
+}
+
+/** Ngày gần nhất (<= hôm nay) có giá. */
+function latestPriceDate(onOrBefore = todayVN()) {
+  const r = db.prepare('SELECT MAX(date) AS d FROM prices WHERE date <= ?').get(onOrBefore);
+  return r && r.d ? r.d : null;
+}
+
+/**
+ * Bảng giá tại một ngày: với mỗi sản phẩm đang bán lấy giá gần nhất <= date,
+ * và giá liền trước đó để tính biến động.
+ */
+function board(date = latestPriceDate(), { includeInactive = false } = {}) {
+  const products = db.prepare(`
+    SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.sort AS category_sort
+    FROM products p JOIN categories c ON c.id = p.category_id
+    ${includeInactive ? '' : 'WHERE p.active = 1'}
+    ORDER BY c.sort, p.sort, p.name`).all();
+  if (!date) return products.map((p) => ({ ...p, wholesale: null, retail: null, prev: null, change: null, pct: null, price_date: null }));
+
+  const rows = db.prepare(`
+    SELECT product_id, date, wholesale, retail, updated_at FROM (
+      SELECT pr.*, ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY date DESC) AS rn
+      FROM prices pr WHERE date <= ?
+    ) WHERE rn <= 2 ORDER BY product_id, date DESC`).all(date);
+  const map = new Map();
+  for (const r of rows) {
+    if (!map.has(r.product_id)) map.set(r.product_id, []);
+    map.get(r.product_id).push(r);
+  }
+  return products.map((p) => {
+    const [cur, prev] = map.get(p.id) || [];
+    const change = cur && prev ? cur.wholesale - prev.wholesale : null;
+    return {
+      ...p,
+      wholesale: cur ? cur.wholesale : null,
+      retail: cur ? cur.retail : null,
+      price_date: cur ? cur.date : null,
+      updated_at: cur ? cur.updated_at : null,
+      prev: prev ? prev.wholesale : null,
+      change,
+      pct: change !== null && prev.wholesale ? (change / prev.wholesale) * 100 : null,
+    };
+  });
+}
+
+function lastUpdatedAt(date) {
+  const r = db.prepare('SELECT MAX(updated_at) AS u FROM prices WHERE date = ?').get(date);
+  return r ? r.u : null;
+}
+
+function productBySlug(slug) {
+  return db.prepare(`SELECT p.*, c.name AS category_name, c.slug AS category_slug
+    FROM products p JOIN categories c ON c.id = p.category_id WHERE p.slug = ?`).get(slug);
+}
+
+function history(productId, days = 90) {
+  return db.prepare(`SELECT date, wholesale, retail FROM prices
+    WHERE product_id = ? AND date >= date((SELECT MAX(date) FROM prices WHERE product_id = ?), ?)
+    ORDER BY date`).all(productId, productId, `-${Math.max(1, days) - 1} days`);
+}
+
+const upsertPriceStmt = () => db.prepare(`INSERT INTO prices(product_id, date, wholesale, retail, updated_at)
+  VALUES (?, ?, ?, ?, ?)
+  ON CONFLICT(product_id, date) DO UPDATE SET wholesale = excluded.wholesale, retail = excluded.retail, updated_at = excluded.updated_at`);
+
+/** items: [{product_id, wholesale, retail}] */
+function savePrices(date, items) {
+  const st = upsertPriceStmt();
+  const del = db.prepare('DELETE FROM prices WHERE product_id = ? AND date = ?');
+  const now = new Date().toISOString();
+  let saved = 0;
+  tx(() => {
+    for (const it of items) {
+      if (it.wholesale === null || it.wholesale === undefined) { del.run(it.product_id, date); continue; }
+      st.run(it.product_id, date, it.wholesale, it.retail ?? null, now);
+      saved++;
+    }
+  });
+  return saved;
+}
+
+module.exports = {
+  db, DB_FILE, DATA_DIR, tx, categories, getSettings, saveSettings, DEFAULT_SETTINGS,
+  latestPriceDate, board, lastUpdatedAt, productBySlug, history, savePrices, upsertPriceStmt,
+};

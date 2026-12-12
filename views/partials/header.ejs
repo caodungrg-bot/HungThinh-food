@@ -1,0 +1,17 @@
+<body>
+<a class="skip" href="#main">Bỏ qua, tới nội dung</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="/" aria-label="HUNG THINH FOOD, trang chủ"><%- include('logo') %></a>
+    <nav class="nav" aria-label="Chính">
+      <a href="/bang-gia" <%- path.startsWith('/bang-gia') ? 'aria-current="page"' : '' %>>Bảng giá</a>
+      <a href="/gioi-thieu" <%- path === '/gioi-thieu' ? 'aria-current="page"' : '' %>>Về chúng tôi</a>
+      <a href="/lien-he" <%- path === '/lien-he' ? 'aria-current="page"' : '' %>>Liên hệ</a>
+    </nav>
+    <a class="btn btn-call" href="tel:<%= site.phone.replace(/\s/g, '') %>">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span><%= site.phone %></span>
+    </a>
+  </div>
+</header>
+<main id="main">

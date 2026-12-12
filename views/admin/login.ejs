@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Đăng nhập quản trị | Hưng Thịnh</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap&subset=vietnamese">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-page">
+<form class="login" method="post" action="/admin/dang-nhap">
+  <a class="logo" href="/"><%- include('../partials/logo') %></a>
+  <h1>Đăng nhập quản trị</h1>
+  <% if (error) { %><p class="notice err" role="alert"><%= error %></p><% } %>
+  <input type="hidden" name="next" value="<%= next %>">
+  <label>Mật khẩu<input type="password" name="password" required autofocus autocomplete="current-password"></label>
+  <button class="btn" type="submit">Đăng nhập</button>
+  <p class="hint">Mật khẩu đặt trong biến môi trường <code>ADMIN_PASSWORD</code>.</p>
+</form>
+</body>
+</html>

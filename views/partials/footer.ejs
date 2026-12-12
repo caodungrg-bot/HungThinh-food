@@ -1,0 +1,33 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="logo logo-invert" href="/"><%- include('logo') %></a>
+      <p>Nông sản lấy tại chợ đầu mối Thủ Đức mỗi đêm, giao tận bếp trước 7 giờ sáng.</p>
+    </div>
+    <div>
+      <h2>Cửa hàng</h2>
+      <p><%= site.address %></p>
+      <p><%= site.hours %></p>
+    </div>
+    <div>
+      <h2>Liên hệ</h2>
+      <p><a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a></p>
+      <p><a href="https://zalo.me/<%= site.zalo %>" rel="noopener" target="_blank">Zalo <%= site.zalo %></a></p>
+      <p><a href="mailto:<%= site.email %>"><%= site.email %></a></p>
+    </div>
+    <div>
+      <h2>Trang</h2>
+      <p><a href="/bang-gia">Bảng giá hôm nay</a></p>
+      <p><a href="/bang-gia.xlsx">Tải bảng giá Excel</a></p>
+      <p><a href="/gioi-thieu">Về chúng tôi</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-base">© <%= new Date().getFullYear() %> HUNG THINH FOOD. Giá trên website mang tính tham khảo, giá chốt theo xác nhận khi đặt hàng.</div>
+</footer>
+<div class="quickbar" aria-label="Liên hệ nhanh">
+  <a href="tel:<%= site.phone.replace(/\s/g, '') %>">Gọi ngay</a>
+  <a href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener" class="zalo">Nhắn Zalo</a>
+</div>
+</body>
+</html>

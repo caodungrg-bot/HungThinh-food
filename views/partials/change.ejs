@@ -1,0 +1,4 @@
+<% if (r.change === null) { %><span class="chg chg-none">Chưa có</span><%
+} else if (r.change === 0) { %><span class="chg chg-flat" title="Giữ giá so với phiên trước">Giữ giá</span><%
+} else if (r.change > 0) { %><span class="chg chg-up" title="Tăng <%= u.fmtMoney(r.change) %> đ so với phiên trước"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1l4 6H1z"/></svg><span class="sr">Tăng </span><%= u.fmtMoney(r.change) %></span><%
+} else { %><span class="chg chg-down" title="Giảm <%= u.fmtMoney(-r.change) %> đ so với phiên trước"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 9L1 3h8z"/></svg><span class="sr">Giảm </span><%= u.fmtMoney(-r.change) %></span><% } %>

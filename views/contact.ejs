@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="wrap page-head">
+  <h1>Liên hệ đặt hàng</h1>
+  <p class="page-sub">Gọi hoặc nhắn Zalo là nhanh nhất. Nếu bận, để lại số điện thoại, chúng tôi gọi lại trong giờ làm việc.</p>
+</section>
+<section class="wrap contact-grid">
+  <div class="contact-info">
+    <a class="big-phone dark" href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a>
+    <p><a class="btn btn-primary" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Nhắn Zalo <%= site.zalo %></a></p>
+    <dl>
+      <dt>Địa chỉ</dt><dd><%= site.address %></dd>
+      <dt>Giờ làm việc</dt><dd><%= site.hours %></dd>
+      <dt>Email</dt><dd><a href="mailto:<%= site.email %>"><%= site.email %></a></dd>
+    </dl>
+    <iframe class="map" title="Bản đồ <%= site.map_query %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=<%= encodeURIComponent(site.map_query) %>&output=embed"></iframe>
+  </div>
+  <form class="form" id="form" method="post" action="/lien-he" novalidate>
+    <h2>Để lại thông tin</h2>
+    <% if (sent) { %><p class="notice ok" role="status">Đã gửi. Chúng tôi sẽ gọi lại cho bạn trong giờ làm việc.</p><% } %>
+    <% if (error) { %><p class="notice err" role="alert"><%= error %></p><% } %>
+    <label>Họ tên hoặc tên quán<input name="name" required maxlength="120" value="<%= form.name || '' %>" autocomplete="name"></label>
+    <label>Số điện thoại<input name="phone" required inputmode="tel" maxlength="30" value="<%= form.phone || '' %>" autocomplete="tel"></label>
+    <label>Bạn là
+      <select name="kind">
+        <% ['Nhà hàng, quán ăn', 'Bếp ăn công nghiệp, trường học', 'Đại lý, cửa hàng', 'Gia đình, mua lẻ'].forEach(function (k) { %>
+          <option <%= form.kind === k ? 'selected' : '' %>><%= k %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Cần mua gì, số lượng bao nhiêu<textarea name="body" rows="5" maxlength="3000" placeholder="Ví dụ: mỗi sáng 20 kg cải ngọt, 10 kg cà chua, giao quận 7"><%= form.body || '' %></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="btn btn-primary" type="submit">Gửi thông tin</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

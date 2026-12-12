@@ -1,0 +1,137 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>Giá rau củ chợ đầu mối Thủ Đức, cập nhật mỗi sáng.</h1>
+      <p class="lead">Hưng Thịnh nhặt hàng tại chợ đầu mối Thủ Đức mỗi đêm và giao tận bếp trước 7 giờ sáng cho nhà hàng, bếp ăn và gia đình ở TP.HCM.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/bang-gia">Xem bảng giá đủ <%= rows.length %> mặt hàng</a>
+        <a class="btn btn-ghost" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Nhắn Zalo đặt hàng</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>4:30</strong> giá được chốt và đưa lên bảng</li>
+        <li><strong>7:00</strong> hàng tới bếp, đơn đặt trước 22:00</li>
+        <li><strong>Sỉ &amp; lẻ</strong> một bảng giá cho cả hai</li>
+      </ul>
+    </div>
+
+    <div class="board" aria-labelledby="board-title">
+      <div class="board-stamp">
+        <span><%= date ? u.fmtDate(date, { weekday: true, year: false }).split(',')[0] : '' %></span>
+        <b><%= date ? u.fmtDate(date, { year: false }) : '--/--' %></b>
+      </div>
+      <h2 id="board-title" class="board-title">Giá sỉ sáng nay</h2>
+      <p class="board-meta">
+        <% if (updatedAt) { %>Cập nhật <%= u.fmtTime(updatedAt) %><% if (!isToday) { %>, ngày <%= u.fmtDate(date) %><% } %><% } %>, đơn vị đồng
+      </p>
+      <table class="board-table">
+        <thead><tr><th scope="col">Mặt hàng</th><th scope="col" class="num">Giá</th><th scope="col" class="num">So hôm qua</th></tr></thead>
+        <tbody>
+        <% featured.forEach(function (r) { %>
+          <tr>
+            <th scope="row"><a href="/bang-gia/<%= r.slug %>"><%= r.name %></a> <small>/<%= r.unit %></small></th>
+            <td class="num price"><%= u.fmtMoney(r.wholesale) %></td>
+            <td class="num"><%- include('partials/change', { r }) %></td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+      <a class="board-more" href="/bang-gia">Mở bảng giá đầy đủ</a>
+    </div>
+  </div>
+</section>
+
+<section class="movers wrap" aria-labelledby="movers-title">
+  <div class="section-head">
+    <h2 id="movers-title">Biến động trong phiên <%= date ? u.fmtDate(date, { year: false }) : '' %></h2>
+    <p>So với phiên liền trước. Giá rau lá thường nhảy mạnh khi mưa nhiều hoặc hàng Đà Lạt về ít.</p>
+  </div>
+  <div class="movers-grid">
+    <div class="mover-col mover-up">
+      <h3>Tăng giá</h3>
+      <% if (!up.length) { %><p class="empty">Không có mặt hàng tăng giá.</p><% } %>
+      <ol>
+      <% up.forEach(function (r) { %>
+        <li><a href="/bang-gia/<%= r.slug %>"><span><%= r.name %></span><span class="num"><%= u.fmtMoney(r.wholesale) %> đ/<%= r.unit %></span><span class="pct">+<%= r.pct.toFixed(1).replace('.', ',') %>%</span></a></li>
+      <% }) %>
+      </ol>
+    </div>
+    <div class="mover-col mover-down">
+      <h3>Giảm giá</h3>
+      <% if (!down.length) { %><p class="empty">Không có mặt hàng giảm giá.</p><% } %>
+      <ol>
+      <% down.forEach(function (r) { %>
+        <li><a href="/bang-gia/<%= r.slug %>"><span><%= r.name %></span><span class="num"><%= u.fmtMoney(r.wholesale) %> đ/<%= r.unit %></span><span class="pct"><%= r.pct.toFixed(1).replace('.', ',') %>%</span></a></li>
+      <% }) %>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="cats wrap" aria-labelledby="cats-title">
+  <h2 id="cats-title" class="visually-hidden">Danh mục hàng</h2>
+  <ul class="cat-strip">
+  <% categories.forEach(function (c) { %>
+    <li><a href="/bang-gia?danh-muc=<%= c.slug %>">
+      <%- include('partials/caticon', { slug: c.slug }) %>
+      <span class="cat-name"><%= c.name %></span>
+      <span class="cat-count"><%= counts[c.slug] || 0 %> mặt hàng</span>
+    </a></li>
+  <% }) %>
+  </ul>
+</section>
+
+<section class="night" aria-labelledby="night-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="night-title">Một đêm của đơn hàng</h2>
+      <p>Chợ đầu mối Thủ Đức hoạt động mạnh nhất từ nửa đêm tới sáng. Đơn của bạn đi qua năm mốc này.</p>
+    </div>
+    <ol class="timeline">
+      <li><time>22:00</time><h3>Chốt đơn</h3><p>Nhận đơn qua điện thoại, Zalo hoặc form. Khách quen có thể gửi đơn lặp lại theo tuần.</p></li>
+      <li><time>1:00</time><h3>Xe hàng về chợ</h3><p>Rau Đà Lạt, trái cây miền Tây và hàng Củ Chi, Hóc Môn đổ về các vựa.</p></li>
+      <li><time>3:00</time><h3>Nhặt và cân hàng</h3><p>Chọn tận tay từng sọt, loại bỏ hàng dập, cân đủ ký trước khi đóng thùng.</p></li>
+      <li><time>4:30</time><h3>Cập nhật giá</h3><p>Giá chốt trong phiên được đưa lên website để bạn đối chiếu với hóa đơn.</p></li>
+      <li><time>5:00 – 7:00</time><h3>Giao tận bếp</h3><p>Giao bằng xe tải nhỏ và xe máy tới bếp trong nội thành, Thủ Đức, Bình Dương.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="audience wrap" aria-labelledby="aud-title">
+  <h2 id="aud-title" class="visually-hidden">Khách hàng</h2>
+  <div class="aud">
+    <h3>Nhà hàng, quán ăn, bếp ăn công nghiệp</h3>
+    <ul>
+      <li>Giá sỉ cho đơn từ 10 kg mỗi mặt hàng</li>
+      <li>Công nợ theo tuần với khách quen</li>
+      <li>Xuất hóa đơn, biên bản giao nhận mỗi chuyến</li>
+      <li>Sơ chế theo yêu cầu: nhặt, rửa, cắt khúc</li>
+    </ul>
+    <a class="btn btn-primary" href="/lien-he?loai=nha-hang#form">Gửi yêu cầu báo giá sỉ</a>
+  </div>
+  <div class="aud">
+    <h3>Gia đình và người mua lẻ</h3>
+    <ul>
+      <li>Giá lẻ niêm yết ngay trên bảng giá</li>
+      <li>Đơn từ 200.000 đ, giao tận nhà buổi sáng</li>
+      <li>Đổi hàng nếu rau dập, héo khi nhận</li>
+      <li>Thanh toán tiền mặt hoặc chuyển khoản khi nhận</li>
+    </ul>
+    <a class="btn btn-ghost" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Nhắn Zalo đặt hàng</a>
+  </div>
+</section>
+
+<section class="contact-band">
+  <div class="wrap contact-band-in">
+    <div>
+      <h2>Đặt hàng cho sáng mai</h2>
+      <p>Gọi hoặc nhắn trước 22:00, hàng tới bếp trước 7:00.</p>
+    </div>
+    <a class="big-phone" href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a>
+    <a class="btn btn-yellow" href="/lien-he">Để lại số, chúng tôi gọi lại</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

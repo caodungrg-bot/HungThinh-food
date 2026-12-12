@@ -1,0 +1,22 @@
+<%- include('_head') %>
+<div class="a-head"><div><h1>Khách liên hệ</h1><p class="muted">Thông tin khách để lại ở trang Liên hệ.</p></div></div>
+<% if (!rows.length) { %><p class="a-card muted">Chưa có khách nào để lại thông tin. Khi khách gửi form ở trang Liên hệ, thông tin sẽ hiện ở đây.</p><% } %>
+<ul class="msgs">
+<% rows.forEach(function (m) { %>
+  <li class="a-card <%= m.is_read ? 'read' : 'unread' %>">
+    <div class="msg-head">
+      <b><%= m.name %></b>
+      <a href="tel:<%= m.phone.replace(/[^\d+]/g, '') %>"><%= m.phone %></a>
+      <span class="tag"><%= m.kind %></span>
+      <span class="muted"><%= u.fmtTime(m.created_at) %>, <%= u.fmtDate(u.todayVN(new Date(m.created_at))) %></span>
+    </div>
+    <% if (m.body) { %><p><%= m.body %></p><% } %>
+    <form method="post" action="/admin/tin-nhan/<%= m.id %>" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn-lite" name="action" value="toggle"><%= m.is_read ? 'Đánh dấu chưa xử lý' : 'Đánh dấu đã gọi' %></button>
+      <button class="btn-lite danger" name="action" value="delete" data-confirm="Xóa liên hệ của <%= m.name %>?">Xóa</button>
+    </form>
+  </li>
+<% }) %>
+</ul>
+<%- include('_foot') %>

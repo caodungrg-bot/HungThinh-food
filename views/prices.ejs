@@ -1,0 +1,70 @@
+<%- include('partials/head', { description: 'Bảng giá sỉ và giá lẻ rau củ, trái cây chợ đầu mối Thủ Đức ngày ' + u.fmtDate(date) + '. Cập nhật mỗi sáng.' }) %>
+<%- include('partials/header') %>
+
+<section class="page-head wrap">
+  <h1>Bảng giá <%= u.fmtDate(date, { weekday: true }).replace(/^./, function (c) { return c.toLowerCase(); }) %></h1>
+  <p class="page-sub">
+    <% if (updatedAt) { %>Cập nhật lúc <%= u.fmtTime(updatedAt) %>. <% } %>
+    <% if (!isToday) { %>Giá hôm nay chưa chốt, đang hiển thị giá phiên gần nhất. <% } %>
+    <%= site.wholesale_note %>
+  </p>
+</section>
+
+<section class="wrap price-tools" aria-label="Lọc bảng giá">
+  <div class="search">
+    <label for="q" class="visually-hidden">Tìm mặt hàng</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Tìm mặt hàng, ví dụ: cải, khoai, Đà Lạt" value="<%= q %>" autocomplete="off">
+  </div>
+  <div class="chips" role="group" aria-label="Danh mục">
+    <button type="button" class="chip" data-cat="" aria-pressed="<%= !activeCat %>">Tất cả</button>
+    <% categories.forEach(function (c) { %>
+      <button type="button" class="chip" data-cat="<%= c.slug %>" aria-pressed="<%= activeCat === c.slug %>"><%= c.name %></button>
+    <% }) %>
+  </div>
+  <div class="tool-actions">
+    <label class="sort"><span>Sắp xếp</span>
+      <select id="sort">
+        <option value="cat">Theo danh mục</option>
+        <option value="name">Tên A–Z</option>
+        <option value="up">Tăng giá nhiều nhất</option>
+        <option value="down">Giảm giá nhiều nhất</option>
+        <option value="price">Giá thấp đến cao</option>
+      </select>
+    </label>
+    <a class="btn btn-small" href="/bang-gia.xlsx">Tải Excel</a>
+    <button class="btn btn-small btn-ghost" type="button" data-print>In bảng giá</button>
+  </div>
+</section>
+
+<section class="wrap">
+  <table class="price-table" id="price-table">
+    <thead>
+      <tr>
+        <th scope="col">Mặt hàng</th>
+        <th scope="col">Đơn vị</th>
+        <th scope="col" class="num">Giá sỉ</th>
+        <th scope="col" class="num">Giá lẻ</th>
+        <th scope="col" class="num">So phiên trước</th>
+      </tr>
+    </thead>
+    <% categories.forEach(function (c) { const list = rows.filter(r => r.category_id === c.id); if (!list.length) return; %>
+    <tbody data-group="<%= c.slug %>">
+      <tr class="group-row"><th colspan="5" scope="rowgroup"><%- include('partials/caticon', { slug: c.slug }) %><%= c.name %></th></tr>
+      <% list.forEach(function (r) { %>
+      <tr class="item" data-cat="<%= c.slug %>" data-name="<%= r.name %> <%= r.origin %>" data-price="<%= r.wholesale || 0 %>" data-pct="<%= r.pct === null ? 0 : r.pct.toFixed(3) %>" data-sort="<%= r.category_sort * 1000 + r.sort %>">
+        <th scope="row"><a href="/bang-gia/<%= r.slug %>"><%= r.name %></a><small><%= r.origin %></small></th>
+        <td class="unit"><%= r.unit %></td>
+        <td class="num price"><%= r.wholesale ? u.fmtMoney(r.wholesale) : '–' %></td>
+        <td class="num retail"><%= r.retail ? u.fmtMoney(r.retail) : '–' %></td>
+        <td class="num"><%- include('partials/change', { r }) %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+    <% }) %>
+  </table>
+  <p class="empty-state" id="empty" hidden>Không có mặt hàng nào khớp. Thử từ khóa ngắn hơn hoặc chọn "Tất cả" danh mục. Cần hàng không có trong bảng? <a href="/lien-he">Gửi yêu cầu</a>, chúng tôi tìm tại chợ cho bạn.</p>
+  <p class="table-note">Giá tính bằng đồng (VNĐ). Giá trên website để tham khảo, giá chốt theo xác nhận khi đặt hàng.</p>
+</section>
+
+<%- include('partials/footer') %>
