@@ -98,6 +98,7 @@ router.get('/nguon-anh', (req, res) => {
 });
 
 router.get('/gioi-thieu', (req, res) => res.render('about', { title: 'Về Hưng Thịnh' }));
+router.get('/van-chuyen', (req, res) => res.render('shipping', { title: 'Dịch vụ vận chuyển miễn phí' }));
 
 router.get('/lien-he', (req, res) => res.render('contact', { title: 'Liên hệ', sent: req.query.sent === '1', error: null, form: { kind: req.query.loai === 'nha-hang' ? 'Nhà hàng, quán ăn' : '' } }));
 
@@ -125,7 +126,7 @@ router.get('/robots.txt', (req, res) => {
 router.get('/sitemap.xml', (req, res) => {
   const base = res.locals.baseUrl;
   const today = todayVN();
-  const urls = ['/', '/san-pham', '/bang-gia', '/gioi-thieu', '/lien-he', '/nguon-anh', ...db.board().map((r) => `/bang-gia/${r.slug}`)];
+  const urls = ['/', '/san-pham', '/bang-gia', '/gioi-thieu', '/van-chuyen', '/lien-he', '/nguon-anh', ...db.board().map((r) => `/bang-gia/${r.slug}`)];
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${base}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq></url>`).join('')}</urlset>`);
 });
 

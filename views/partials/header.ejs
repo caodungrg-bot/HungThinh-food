@@ -18,12 +18,13 @@
     <a class="logo" href="/" aria-label="HUNG THINH FOOD, trang chủ"><%- include('logo') %></a>
     <nav class="nav nav-right" aria-label="Phụ">
       <a href="/bang-gia" <%- path.startsWith('/bang-gia') ? 'aria-current="page"' : '' %>>Bảng giá</a>
+      <a href="/van-chuyen" <%- path === '/van-chuyen' ? 'aria-current="page"' : '' %>>Vận chuyển</a>
       <a href="/lien-he" <%- path === '/lien-he' ? 'aria-current="page"' : '' %>>Liên hệ</a>
       <a class="nav-zalo" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Đặt hàng Zalo</a>
     </nav>
   </div>
   <nav class="mobile-nav" id="site-nav" aria-label="Menu" hidden>
-    <a href="/">Trang chủ</a><a href="/gioi-thieu">Giới thiệu</a><a href="/san-pham">Sản phẩm</a><a href="/bang-gia">Bảng giá hôm nay</a><a href="/lien-he">Liên hệ</a>
+    <a href="/">Trang chủ</a><a href="/gioi-thieu">Giới thiệu</a><a href="/san-pham">Sản phẩm</a><a href="/bang-gia">Bảng giá hôm nay</a><a href="/van-chuyen">Vận chuyển miễn phí</a><a href="/lien-he">Liên hệ</a>
   </nav>
 </header>
 <main id="main">

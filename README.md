@@ -15,6 +15,7 @@ Website nông sản lấy từ chợ đầu mối Thủ Đức, có **bảng gi�
 | Bảng giá | `/bang-gia` | Đủ mặt hàng có ảnh, dạng bảng hoặc dạng lưới ảnh, tìm không dấu, lọc danh mục, sắp xếp, in, tải Excel |
 | Nguồn ảnh | `/nguon-anh` | Tác giả, giấy phép của ảnh minh họa |
 | Mặt hàng | `/bang-gia/<ten>` | Ảnh, đơn giá, biểu đồ 30/90 ngày (khi có từ 2 ngày giá trở lên) |
+| Vận chuyển | `/van-chuyen` | Dịch vụ giao hàng miễn phí: xe chuyên dụng, đúng giờ, đúng số lượng, sơ đồ tuyến |
 | Giới thiệu, Liên hệ | `/gioi-thieu`, `/lien-he` | Form liên hệ (lưu vào trang quản trị), bản đồ, nút gọi/Zalo |
 | API | `/api/prices`, `/api/products/<ten>/history` | Dữ liệu giá dạng JSON |
 | Quản trị | `/admin` | Nhập giá theo ngày, nhập Excel, mặt hàng, ảnh đầu trang (slider), khách liên hệ, thông tin cửa hàng, sao lưu |
