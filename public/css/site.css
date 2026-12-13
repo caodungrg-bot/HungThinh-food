@@ -153,7 +153,7 @@ p { margin: 0 0 1em; }
 .why-col p { color: var(--muted); font-size: .94rem; margin: 0; }
 .why-center { aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 10px solid var(--leaf); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
 .why-center { display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #fff 0%, #F1F7EF 75%); }
-.why-center img { width: 62%; max-width: 256px; height: auto; object-fit: contain; }
+.why-center img { width: 74%; max-width: 400px; height: auto; object-fit: contain; }
 
 /* Sản phẩm theo nhóm */
 .featured-products { background: var(--leaf-2); padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--line); }
