@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh92",
+ "version": "gia-t1-2026-12-13-anh93",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -465,8 +465,8 @@
    "unit": "kg",
    "price": 22000,
    "category": "so-che",
-   "image": "ai-cu-cai-muoi",
-   "want": "ai-cu-cai-muoi",
+   "image": "up-cu-cai-muoi",
+   "want": "up-cu-cai-muoi",
    "note": "",
    "code": "GT043"
   },
