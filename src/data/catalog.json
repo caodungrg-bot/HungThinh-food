@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh102",
+ "version": "gia-t1-2026-12-13-anh103",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1695,8 +1695,8 @@
    "unit": "kg",
    "price": null,
    "category": "trai-cay",
-   "image": "ht-quyt",
-   "want": "ht-quyt",
+   "image": "up-quyt-thai",
+   "want": "up-quyt-thai",
    "note": "Báo trước 2 ngày",
    "code": "GT166"
   },
