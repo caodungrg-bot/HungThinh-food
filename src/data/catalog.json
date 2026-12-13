@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh98",
+ "version": "gia-t1-2026-12-13-anh99",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1645,8 +1645,8 @@
    "unit": "kg",
    "price": 42000,
    "category": "trai-cay",
-   "image": "ht-nhan",
-   "want": "ht-nhan",
+   "image": "up-nhan-thai",
+   "want": "up-nhan-thai",
    "note": "",
    "code": "GT161"
   },
