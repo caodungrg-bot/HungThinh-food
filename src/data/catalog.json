@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh8",
+ "version": "gia-t1-2026-12-13-anh9",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -825,8 +825,8 @@
    "unit": "kg",
    "price": 27000,
    "category": "gia-vi",
-   "image": "garlic-chives",
-   "want": "ai-he-la",
+   "image": "up-he-la",
+   "want": "up-he-la",
    "note": "",
    "code": "GT079"
   },
