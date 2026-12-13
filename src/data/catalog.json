@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh75",
+ "version": "gia-t1-2026-12-13-anh76",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -935,8 +935,8 @@
    "unit": "kg",
    "price": 28000,
    "category": "so-che",
-   "image": "bamboo-shoots",
-   "want": "ai-mang-chua",
+   "image": "up-mang-chua",
+   "want": "up-mang-chua",
    "note": "",
    "code": "GT090"
   },
