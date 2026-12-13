@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh13",
+ "version": "gia-t1-2026-12-13-anh14",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1165,7 +1165,7 @@
    "unit": "kg",
    "price": 39000,
    "category": "cu-qua",
-   "image": "ht-ot-chuong",
+   "image": "ai-ot-chuong-do",
    "want": "ai-ot-chuong-do",
    "note": "",
    "code": "GT113"
@@ -1175,7 +1175,7 @@
    "unit": "kg",
    "price": 37000,
    "category": "cu-qua",
-   "image": "green-bell-peppers",
+   "image": "ai-ot-chuong-xanh",
    "want": "ai-ot-chuong-xanh",
    "note": "",
    "code": "GT114"
@@ -1185,7 +1185,7 @@
    "unit": "kg",
    "price": 42000,
    "category": "cu-qua",
-   "image": "ht-ot-chuong",
+   "image": "ai-ot-chuong-vang",
    "want": "ai-ot-chuong-vang",
    "note": "",
    "code": "GT115"
