@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh10",
+ "version": "gia-t1-2026-12-13-anh11",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1075,8 +1075,8 @@
    "unit": "gói",
    "price": 13000,
    "category": "nam",
-   "image": "brown-beech-mushrooms",
-   "want": "ai-nam-hai-san",
+   "image": "up-nam-hai-san",
+   "want": "up-nam-hai-san",
    "note": "",
    "code": "GT104"
   },
