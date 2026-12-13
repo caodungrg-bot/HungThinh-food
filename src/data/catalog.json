@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh23",
+ "version": "gia-t1-2026-12-13-anh24",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -265,8 +265,8 @@
    "unit": "kg",
    "price": 38000,
    "category": "rau-la",
-   "image": "squash-blossoms",
-   "want": "ai-bong-bi",
+   "image": "up-bong-bi",
+   "want": "up-bong-bi",
    "note": "",
    "code": "GT023"
   },
