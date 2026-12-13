@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh7",
+ "version": "gia-t1-2026-12-13-anh8",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -745,8 +745,8 @@
    "unit": "kg",
    "price": 26000,
    "category": "gia-vi",
-   "image": "leek-vegetable",
-   "want": "ai-hanh-boro",
+   "image": "up-hanh-boro",
+   "want": "up-hanh-boro",
    "note": "",
    "code": "GT071"
   },
