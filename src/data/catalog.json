@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13",
+ "version": "gia-t1-2026-12-13-anh",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -225,7 +225,7 @@
    "unit": "kg",
    "price": 65000,
    "category": "rau-la",
-   "image": "",
+   "image": "ai-bong-so-dua",
    "want": "ai-bong-so-dua",
    "note": "",
    "code": "GT019"
@@ -235,7 +235,7 @@
    "unit": "kg",
    "price": 30000,
    "category": "rau-la",
-   "image": "",
+   "image": "ai-bong-sung",
    "want": "ai-bong-sung",
    "note": "",
    "code": "GT020"
@@ -255,7 +255,7 @@
    "unit": "kg",
    "price": 55000,
    "category": "rau-la",
-   "image": "",
+   "image": "ai-bong-dien-dien",
    "want": "ai-bong-dien-dien",
    "note": "",
    "code": "GT022"
@@ -315,7 +315,7 @@
    "unit": "kg",
    "price": 16500,
    "category": "cu-qua",
-   "image": "",
+   "image": "ai-ca-phao",
    "want": "ai-ca-phao",
    "note": "",
    "code": "GT028"
@@ -325,7 +325,7 @@
    "unit": "kg",
    "price": 48000,
    "category": "so-che",
-   "image": "",
+   "image": "ai-ca-phao-muoi",
    "want": "ai-ca-phao-muoi",
    "note": "Báo trước 3 ngày",
    "code": "GT029"
@@ -465,7 +465,7 @@
    "unit": "kg",
    "price": 22000,
    "category": "so-che",
-   "image": "",
+   "image": "ai-cu-cai-muoi",
    "want": "ai-cu-cai-muoi",
    "note": "",
    "code": "GT043"
@@ -475,7 +475,7 @@
    "unit": "kg",
    "price": 24000,
    "category": "so-che",
-   "image": "",
+   "image": "ai-cu-cai-muoi-xat",
    "want": "ai-cu-cai-muoi-xat",
    "note": "",
    "code": "GT044"
@@ -525,7 +525,7 @@
    "unit": "kg",
    "price": 58000,
    "category": "cu-qua",
-   "image": "",
+   "image": "ai-cu-hu-dua",
    "want": "ai-cu-hu-dua",
    "note": "",
    "code": "GT049"
@@ -575,7 +575,7 @@
    "unit": "kg",
    "price": 48000,
    "category": "cu-qua",
-   "image": "",
+   "image": "ai-cu-sen",
    "want": "ai-cu-sen",
    "note": "",
    "code": "GT054"
@@ -645,7 +645,7 @@
    "unit": "kg",
    "price": 37000,
    "category": "cu-qua",
-   "image": "",
+   "image": "ai-dau-rong",
    "want": "ai-dau-rong",
    "note": "",
    "code": "GT061"
@@ -695,7 +695,7 @@
    "unit": "kg",
    "price": 16500,
    "category": "so-che",
-   "image": "",
+   "image": "ai-dua-cai-chua",
    "want": "ai-dua-cai-chua",
    "note": "",
    "code": "GT066"
@@ -725,7 +725,7 @@
    "unit": "kg",
    "price": 47000,
    "category": "so-che",
-   "image": "",
+   "image": "ai-dua-nao",
    "want": "ai-dua-nao",
    "note": "",
    "code": "GT069"
@@ -765,7 +765,7 @@
    "unit": "kg",
    "price": 130000,
    "category": "so-che",
-   "image": "",
+   "image": "ai-hanh-phi",
    "want": "ai-hanh-phi",
    "note": "",
    "code": "GT073"
@@ -875,7 +875,7 @@
    "unit": "kg",
    "price": 15000,
    "category": "cu-qua",
-   "image": "",
+   "image": "ai-khoai-mi",
    "want": "ai-khoai-mi",
    "note": "",
    "code": "GT084"
@@ -925,7 +925,7 @@
    "unit": "kg",
    "price": 45000,
    "category": "gia-vi",
-   "image": "",
+   "image": "ai-la-giang",
    "want": "ai-la-giang",
    "note": "",
    "code": "GT089"
@@ -955,7 +955,7 @@
    "unit": "kg",
    "price": 30000,
    "category": "gia-vi",
-   "image": "",
+   "image": "ai-me-vang",
    "want": "ai-me-vang",
    "note": "",
    "code": "GT092"
@@ -1135,7 +1135,7 @@
    "unit": "kg",
    "price": 49000,
    "category": "so-che",
-   "image": "",
+   "image": "ai-ngo-sen-che",
    "want": "ai-ngo-sen-che",
    "note": "",
    "code": "GT110"
@@ -1145,7 +1145,7 @@
    "unit": "kg",
    "price": 45000,
    "category": "rau-la",
-   "image": "",
+   "image": "ai-ngo-sen",
    "want": "ai-ngo-sen",
    "note": "",
    "code": "GT111"
@@ -1215,7 +1215,7 @@
    "unit": "kg",
    "price": 52000,
    "category": "so-che",
-   "image": "",
+   "image": "ai-ot-xay",
    "want": "ai-ot-xay",
    "note": "",
    "code": "GT118"
@@ -1525,7 +1525,7 @@
    "unit": "kg",
    "price": 125000,
    "category": "gia-vi",
-   "image": "",
+   "image": "ai-tieu-xanh",
    "want": "ai-tieu-xanh",
    "note": "",
    "code": "GT149"
@@ -1535,7 +1535,7 @@
    "unit": "kg",
    "price": 205000,
    "category": "gia-vi",
-   "image": "",
+   "image": "ai-tieu-xay",
    "want": "ai-tieu-xay",
    "note": "",
    "code": "GT150"
@@ -1705,7 +1705,7 @@
    "unit": "kg",
    "price": 16500,
    "category": "trai-cay",
-   "image": "",
+   "image": "ai-xoai-xanh",
    "want": "ai-xoai-xanh",
    "note": "",
    "code": "GT167"
@@ -1725,7 +1725,7 @@
    "unit": "miếng",
    "price": 3000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-dau-hu-trang",
    "want": "ai-dau-hu-trang",
    "note": "",
    "code": "GT169"
@@ -1735,7 +1735,7 @@
    "unit": "kg",
    "price": 37000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-dau-hu-vien",
    "want": "ai-dau-hu-vien",
    "note": "",
    "code": "GT170"
@@ -1745,7 +1745,7 @@
    "unit": "cây",
    "price": 15000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-dau-hu-trung",
    "want": "ai-dau-hu-trung",
    "note": "",
    "code": "GT171"
@@ -1755,7 +1755,7 @@
    "unit": "cây",
    "price": 12000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-dau-hu-cay",
    "want": "ai-dau-hu-cay",
    "note": "",
    "code": "GT172"
@@ -1765,7 +1765,7 @@
    "unit": "kg",
    "price": 11000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-bun-tuoi",
    "want": "ai-bun-tuoi",
    "note": "",
    "code": "GT173"
@@ -1775,7 +1775,7 @@
    "unit": "kg",
    "price": 11500,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-banh-pho",
    "want": "ai-banh-pho",
    "note": "",
    "code": "GT174"
@@ -1785,7 +1785,7 @@
    "unit": "kg",
    "price": 11000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-bun-bo",
    "want": "ai-bun-bo",
    "note": "",
    "code": "GT175"
@@ -1795,7 +1795,7 @@
    "unit": "kg",
    "price": 12000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-mi-quang",
    "want": "ai-mi-quang",
    "note": "",
    "code": "GT176"
@@ -1805,7 +1805,7 @@
    "unit": "kg",
    "price": 22000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-banh-hoi",
    "want": "ai-banh-hoi",
    "note": "",
    "code": "GT177"
@@ -1815,7 +1815,7 @@
    "unit": "kg",
    "price": 14000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-banh-uot",
    "want": "ai-banh-uot",
    "note": "",
    "code": "GT178"
@@ -1825,7 +1825,7 @@
    "unit": "ổ",
    "price": 4000,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-banh-mi",
    "want": "ai-banh-mi",
    "note": "",
    "code": "GT179"
@@ -1835,7 +1835,7 @@
    "unit": "kg",
    "price": 11500,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-banh-canh-bot-loc",
    "want": "ai-banh-canh-bot-loc",
    "note": "",
    "code": "GT180"
@@ -1845,7 +1845,7 @@
    "unit": "kg",
    "price": 16500,
    "category": "dau-hu-bun",
-   "image": "",
+   "image": "ai-banh-canh-bot-gao",
    "want": "ai-banh-canh-bot-gao",
    "note": "",
    "code": "GT181"
@@ -1855,7 +1855,7 @@
    "unit": "trái",
    "price": 2800,
    "category": "trung",
-   "image": "",
+   "image": "ai-trung-ga",
    "want": "ai-trung-ga",
    "note": "",
    "code": "GT182"
@@ -1865,7 +1865,7 @@
    "unit": "trái",
    "price": 3000,
    "category": "trung",
-   "image": "",
+   "image": "ai-trung-vit",
    "want": "ai-trung-vit",
    "note": "",
    "code": "GT183"
@@ -1875,7 +1875,7 @@
    "unit": "trái",
    "price": 850,
    "category": "trung",
-   "image": "",
+   "image": "ai-trung-cut",
    "want": "ai-trung-cut",
    "note": "",
    "code": "GT184"
@@ -1885,7 +1885,7 @@
    "unit": "trái",
    "price": 5800,
    "category": "trung",
-   "image": "",
+   "image": "ai-trung-bach-thao",
    "want": "ai-trung-bach-thao",
    "note": "",
    "code": "GT185"
@@ -1895,7 +1895,7 @@
    "unit": "trái",
    "price": 5800,
    "category": "trung",
-   "image": "",
+   "image": "ai-trung-muoi",
    "want": "ai-trung-muoi",
    "note": "",
    "code": "GT186"
@@ -1905,7 +1905,7 @@
    "unit": "kg",
    "price": 14000,
    "category": "gao",
-   "image": "",
+   "image": "ai-gao-soc",
    "want": "ai-gao-soc",
    "note": "",
    "code": "GT187"
@@ -1915,7 +1915,7 @@
    "unit": "kg",
    "price": 15000,
    "category": "gao",
-   "image": "",
+   "image": "ai-gao-dai-thom",
    "want": "ai-gao-dai-thom",
    "note": "",
    "code": "GT188"
