@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh16",
+ "version": "gia-t1-2026-12-13-anh17",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -665,8 +665,8 @@
    "unit": "kg",
    "price": 9000,
    "category": "cu-qua",
-   "image": "green-papaya",
-   "want": "ai-du-du",
+   "image": "up-du-du",
+   "want": "up-du-du",
    "note": "",
    "code": "GT063"
   },
