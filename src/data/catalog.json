@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh100",
+ "version": "gia-t1-2026-12-13-anh101",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1675,8 +1675,8 @@
    "unit": "kg",
    "price": null,
    "category": "trai-cay",
-   "image": "ht2-thanh-long-trang",
-   "want": "ht2-thanh-long-trang",
+   "image": "up-thanh-long-trang",
+   "want": "up-thanh-long-trang",
    "note": "",
    "code": "GT164"
   },
