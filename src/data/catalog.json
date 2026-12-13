@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh104",
+ "version": "gia-t1-2026-12-13-anh105",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1565,8 +1565,8 @@
    "unit": "kg",
    "price": 41000,
    "category": "so-che",
-   "image": "peeled-garlic",
-   "want": "ai-toi-xay",
+   "image": "up-toi-xay",
+   "want": "up-toi-xay",
    "note": "",
    "code": "GT153"
   },
