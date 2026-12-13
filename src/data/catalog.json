@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh68",
+ "version": "gia-t1-2026-12-13-anh69",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -615,8 +615,8 @@
    "unit": "kg",
    "price": 23000,
    "category": "so-che",
-   "image": "yardlong-beans",
-   "want": "ai-dau-dua-cat",
+   "image": "up-dau-dua-cat",
+   "want": "up-dau-dua-cat",
    "note": "",
    "code": "GT058"
   },
