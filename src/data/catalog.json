@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh110",
+ "version": "gia-t1-2026-12-13-anh111",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -975,8 +975,8 @@
    "unit": "kg",
    "price": 13000,
    "category": "cu-qua",
-   "image": "ht-muop",
-   "want": "ht-muop",
+   "image": "up-muop",
+   "want": "up-muop",
    "note": "",
    "code": "GT094"
   },
