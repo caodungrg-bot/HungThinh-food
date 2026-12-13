@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh80",
+ "version": "gia-t1-2026-12-13-anh81",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1455,8 +1455,8 @@
    "unit": "kg",
    "price": 25000,
    "category": "so-che",
-   "image": "kohlrabi",
-   "want": "ai-su-hao-cat",
+   "image": "ai2-su-hao-cat",
+   "want": "ai2-su-hao-cat",
    "note": "",
    "code": "GT142"
   },
