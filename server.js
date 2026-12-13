@@ -28,6 +28,15 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
 
+// Mã phiên bản CSS/JS theo nội dung file, để trình duyệt tải bản mới sau mỗi lần cập nhật
+const crypto = require('node:crypto');
+function assetHash(...files) {
+  const h = crypto.createHash('md5');
+  for (const f of files) { try { h.update(fs.readFileSync(path.join(__dirname, 'public', f))); } catch (e) { /* bỏ qua */ } }
+  return h.digest('hex').slice(0, 10);
+}
+app.locals.assetV = assetHash('css/site.css', 'js/site.js');
+
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
