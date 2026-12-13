@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh3",
+ "version": "gia-t1-2026-12-13-anh4",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1345,8 +1345,8 @@
    "unit": "kg",
    "price": 23000,
    "category": "gia-vi",
-   "image": "limnophila-aromatica",
-   "want": "ai-rau-om",
+   "image": "up-rau-om",
+   "want": "up-rau-om",
    "note": "",
    "code": "GT131"
   },
