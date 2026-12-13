@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh122",
+ "version": "gia-t1-2026-12-13-anh123",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1065,8 +1065,8 @@
    "unit": "gói",
    "price": 25000,
    "category": "nam",
-   "image": "ht2-nam-dong-co",
-   "want": "ht2-nam-dong-co",
+   "image": "up-nam-dong-co",
+   "want": "up-nam-dong-co",
    "note": "",
    "code": "GT103"
   },
