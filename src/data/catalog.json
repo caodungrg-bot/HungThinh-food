@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh11",
+ "version": "gia-t1-2026-12-13-anh12",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1095,8 +1095,8 @@
    "unit": "kg",
    "price": 13500,
    "category": "nam",
-   "image": "ht2-nam-linh-chi-trang",
-   "want": "ht2-nam-linh-chi-trang",
+   "image": "up-nam-linh-chi-trang",
+   "want": "up-nam-linh-chi-trang",
    "note": "",
    "code": "GT106"
   },
