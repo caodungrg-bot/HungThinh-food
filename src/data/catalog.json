@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh",
+ "version": "gia-t1-2026-12-13-anh2",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -795,7 +795,7 @@
    "unit": "kg",
    "price": 35000,
    "category": "so-che",
-   "image": "ht-hanh-tim",
+   "image": "ai-hanh-tim-xay",
    "want": "ai-hanh-tim-xay",
    "note": "",
    "code": "GT076"
@@ -805,7 +805,7 @@
    "unit": "kg",
    "price": 32000,
    "category": "so-che",
-   "image": "ht-hanh-tim",
+   "image": "ai-hanh-tim-lot",
    "want": "ai-hanh-tim-lot",
    "note": "",
    "code": "GT077"
