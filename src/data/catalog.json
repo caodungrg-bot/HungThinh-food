@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh21",
+ "version": "gia-t1-2026-12-13-anh22",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -215,8 +215,8 @@
    "unit": "kg",
    "price": 75000,
    "category": "rau-la",
-   "image": "garlic-chives-flowers",
-   "want": "ai-bong-he",
+   "image": "up-bong-he",
+   "want": "up-bong-he",
    "note": "",
    "code": "GT018"
   },
