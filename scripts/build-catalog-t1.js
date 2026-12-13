@@ -103,7 +103,7 @@ const ROWS = [
   [97, 'Khổ qua nhồi, khổ qua bào lát xào', 'so-che', 'up-kho-qua-cat'],
   [98, 'Khoai lang bí ruột đỏ', 'cu-qua', 'up-khoai-lang-ruot-do'],
   [99, 'Khoai lang gọt vỏ cắt cục canh', 'so-che', 'up-khoai-lang-cat'],
-  [100, 'Khoai mì', 'cu-qua', 'ai-khoai-mi'],
+  [100, 'Khoai mì', 'cu-qua', 'up-khoai-mi'],
   [101, 'Khoai mỡ tím', 'cu-qua', 'up-khoai-mo'],
   [102, 'Khoai mỡ gọt vỏ, xay, cắt hạt lựu', 'so-che', 'up-khoai-mo-cat'],
   [103, 'Khoai tây', 'cu-qua', 'ht-khoai-tay'],
@@ -258,7 +258,7 @@ const cellText = (c) => {
     if (!cellText(r.getCell(2)).trim()) throw new Error(`Dòng ${row} trống`);
     return { name, unit, price, category, image: pickImage(image), want: image, note: note || '', code: 'GT' + String(i + 1).padStart(3, '0') };
   });
-  const out = { version: 'gia-t1-2026-12-13-anh109', source: path.basename(file), categories: CATEGORIES, items };
+  const out = { version: 'gia-t1-2026-12-13-anh110', source: path.basename(file), categories: CATEGORIES, items };
   fs.writeFileSync(path.join(__dirname, '..', 'src', 'data', 'catalog.json'), JSON.stringify(out, null, 1) + '\n');
   console.log(`Ảnh: ${items.filter((x) => x.image === x.want).length} đúng, ${items.filter((x) => x.image && x.image !== x.want).length} tạm, ${items.filter((x) => !x.image).length} chưa có`);
   console.log(`Đã ghi ${items.length} mặt hàng; không có giá: ${items.filter((x) => x.price == null).map((x) => x.name).join(', ') || 'không'}`);
