@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh36",
+ "version": "gia-t1-2026-12-13-anh37",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1245,8 +1245,8 @@
    "unit": "kg",
    "price": 15000,
    "category": "rau-la",
-   "image": "corchorus-olitorius",
-   "want": "ai-rau-day",
+   "image": "up-rau-day",
+   "want": "up-rau-day",
    "note": "",
    "code": "GT121"
   },
