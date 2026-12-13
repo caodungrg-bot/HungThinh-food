@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh31",
+ "version": "gia-t1-2026-12-13-anh32",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -405,8 +405,8 @@
    "unit": "kg",
    "price": 24000,
    "category": "rau-la",
-   "image": "oenanthe-javanica",
-   "want": "ai-can-nuoc",
+   "image": "up-can-nuoc",
+   "want": "up-can-nuoc",
    "note": "",
    "code": "GT037"
   },
