@@ -1,7 +1,7 @@
 'use strict';
 const express = require('express');
 const db = require('../db');
-const { todayVN, fmtDate, img: u_img } = require('../util');
+const { todayVN, fmtDate } = require('../util');
 const { priceWorkbook } = require('../excel');
 
 const router = express.Router();
@@ -42,8 +42,9 @@ router.get('/', (req, res) => {
       'cu-qua': ['Củ quả Đà Lạt và miền Tây, đơn giá cập nhật mỗi ngày', `Hơn ${Math.floor(ctx.rows.length / 10) * 10} mặt hàng cho nhà hàng, bếp ăn và gia đình`],
       'trai-cay': ['Trái cây tươi cho quán, tiệc và gia đình', 'Xem đơn giá hôm nay, đặt hàng qua Zalo'],
     };
-    slides = groups.filter((g) => text[g.slug] && g.cover).map((g) => ({
-      title: text[g.slug][0], subtitle: text[g.slug][1], link: '/bang-gia', wide: u_img(g.cover, 'm'), tall: u_img(g.cover, 'm'), fallback: true,
+    // ảnh banner riêng (public/img/hero), đủ nét cho màn hình rộng
+    slides = groups.filter((g) => text[g.slug]).map((g) => ({
+      title: text[g.slug][0], subtitle: text[g.slug][1], link: '/bang-gia', wide: `/img/hero/${g.slug}-l.webp`, tall: `/img/hero/${g.slug}-p.webp`, fallback: true,
     }));
   }
   const up = ctx.rows.filter((r) => r.change > 0).length;
