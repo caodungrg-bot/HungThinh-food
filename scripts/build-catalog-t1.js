@@ -177,7 +177,7 @@ const ROWS = [
   [171, 'Chuối già Nam Mỹ chín vàng (10–12 trái/kg)', 'trai-cay', 'ht-chuoi', 'Báo trước 3 ngày'],
   [172, 'Chuối cau (18–22 trái/kg)', 'trai-cay', 'ai-chuoi-cau', 'Báo trước 3 ngày'],
   [173, 'Cam vắt nước (5–6 trái/kg)', 'trai-cay', 'ht-cam'],
-  [174, 'Củ sắn non tráng miệng', 'trai-cay', 'ht-cu-san'],
+  [174, 'Củ sắn non tráng miệng', 'trai-cay', 'up-cu-san-non'],
   [175, 'Bưởi da xanh', 'trai-cay', 'up-buoi-da-xanh'],
   [176, 'Dưa lưới (từ 1 kg/trái)', 'trai-cay', 'ht-dua-luoi'],
   [177, 'Dưa hấu Long An chín đỏ (từ 1,8 kg/trái)', 'trai-cay', 'ht-dua-hau'],
@@ -258,7 +258,7 @@ const cellText = (c) => {
     if (!cellText(r.getCell(2)).trim()) throw new Error(`Dòng ${row} trống`);
     return { name, unit, price, category, image: pickImage(image), want: image, note: note || '', code: 'GT' + String(i + 1).padStart(3, '0') };
   });
-  const out = { version: 'gia-t1-2026-12-13-anh94', source: path.basename(file), categories: CATEGORIES, items };
+  const out = { version: 'gia-t1-2026-12-13-anh95', source: path.basename(file), categories: CATEGORIES, items };
   fs.writeFileSync(path.join(__dirname, '..', 'src', 'data', 'catalog.json'), JSON.stringify(out, null, 1) + '\n');
   console.log(`Ảnh: ${items.filter((x) => x.image === x.want).length} đúng, ${items.filter((x) => x.image && x.image !== x.want).length} tạm, ${items.filter((x) => !x.image).length} chưa có`);
   console.log(`Đã ghi ${items.length} mặt hàng; không có giá: ${items.filter((x) => x.price == null).map((x) => x.name).join(', ') || 'không'}`);
