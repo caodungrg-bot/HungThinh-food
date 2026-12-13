@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh96",
+ "version": "gia-t1-2026-12-13-anh97",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1665,8 +1665,8 @@
    "unit": "kg",
    "price": 20000,
    "category": "trai-cay",
-   "image": "ziziphus-mauritiana-fruit",
-   "want": "ai-tao-phan-rang",
+   "image": "up-tao-phan-rang",
+   "want": "up-tao-phan-rang",
    "note": "",
    "code": "GT163"
   },
