@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh57",
+ "version": "gia-t1-2026-12-13-anh58",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1405,8 +1405,8 @@
    "unit": "kg",
    "price": 12500,
    "category": "gia-vi",
-   "image": "ht2-sa-cay",
-   "want": "ht2-sa-cay",
+   "image": "up-sa-cay",
+   "want": "up-sa-cay",
    "note": "",
    "code": "GT137"
   },
