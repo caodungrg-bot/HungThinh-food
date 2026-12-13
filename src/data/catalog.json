@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh9",
+ "version": "gia-t1-2026-12-13-anh10",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -755,8 +755,8 @@
    "unit": "kg",
    "price": 42000,
    "category": "gia-vi",
-   "image": "scallions",
-   "want": "ai-hanh-la",
+   "image": "up-hanh-la",
+   "want": "up-hanh-la",
    "note": "",
    "code": "GT072"
   },
