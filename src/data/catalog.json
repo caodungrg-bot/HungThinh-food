@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh54",
+ "version": "gia-t1-2026-12-13-anh55",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1115,8 +1115,8 @@
    "unit": "kg",
    "price": 36000,
    "category": "gia-vi",
-   "image": "eryngium-foetidum",
-   "want": "ai-ngo-gai",
+   "image": "up-ngo-gai",
+   "want": "up-ngo-gai",
    "note": "",
    "code": "GT108"
   },
