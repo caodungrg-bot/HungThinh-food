@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh123",
+ "version": "gia-t1-2026-12-13-anh124",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1575,8 +1575,8 @@
    "unit": "kg",
    "price": 13500,
    "category": "trai-cay",
-   "image": "ht-chuoi",
-   "want": "ht-chuoi",
+   "image": "up-chuoi-gia",
+   "want": "up-chuoi-gia",
    "note": "Báo trước 3 ngày",
    "code": "GT154"
   },
