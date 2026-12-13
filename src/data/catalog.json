@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh53",
+ "version": "gia-t1-2026-12-13-anh54",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1195,8 +1195,8 @@
    "unit": "kg",
    "price": 58000,
    "category": "gia-vi",
-   "image": "ht-ot-hiem",
-   "want": "ht-ot-hiem",
+   "image": "up-ot-hiem",
+   "want": "up-ot-hiem",
    "note": "",
    "code": "GT116"
   },
