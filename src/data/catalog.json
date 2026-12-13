@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh29",
+ "version": "gia-t1-2026-12-13-anh30",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1305,8 +1305,8 @@
    "unit": "kg",
    "price": 25000,
    "category": "so-che",
-   "image": "ht-rau-muong",
-   "want": "ai-rau-muong-bao",
+   "image": "up-rau-muong-bao",
+   "want": "up-rau-muong-bao",
    "note": "",
    "code": "GT127"
   },
