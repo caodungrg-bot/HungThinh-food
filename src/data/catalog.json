@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh59",
+ "version": "gia-t1-2026-12-13-anh60",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -95,8 +95,8 @@
    "unit": "kg",
    "price": 29000,
    "category": "so-che",
-   "image": "ai-bap-chuoi-bao",
-   "want": "ai-bap-chuoi-bao",
+   "image": "ai2-bap-chuoi-bao",
+   "want": "ai2-bap-chuoi-bao",
    "note": "",
    "code": "GT006"
   },
