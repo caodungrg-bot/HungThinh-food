@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh43",
+ "version": "gia-t1-2026-12-13-anh44",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1335,8 +1335,8 @@
    "unit": "kg",
    "price": 35000,
    "category": "rau-la",
-   "image": "ht-rau-nhut",
-   "want": "ht-rau-nhut",
+   "image": "up-rau-nhut",
+   "want": "up-rau-nhut",
    "note": "",
    "code": "GT130"
   },
