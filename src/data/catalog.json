@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh39",
+ "version": "gia-t1-2026-12-13-anh40",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -735,8 +735,8 @@
    "unit": "kg",
    "price": 9000,
    "category": "rau-la",
-   "image": "mung-bean-sprouts",
-   "want": "ai-gia-song",
+   "image": "up-gia-song",
+   "want": "up-gia-song",
    "note": "",
    "code": "GT070"
   },
