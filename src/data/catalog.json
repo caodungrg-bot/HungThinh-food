@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh5",
+ "version": "gia-t1-2026-12-13-anh6",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1375,8 +1375,8 @@
    "unit": "kg",
    "price": 38000,
    "category": "gia-vi",
-   "image": "vietnamese-herbs",
-   "want": "ai-rau-thom",
+   "image": "up-rau-thom",
+   "want": "up-rau-thom",
    "note": "",
    "code": "GT134"
   },
