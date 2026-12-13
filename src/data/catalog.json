@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh22",
+ "version": "gia-t1-2026-12-13-anh23",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -225,8 +225,8 @@
    "unit": "kg",
    "price": 65000,
    "category": "rau-la",
-   "image": "ai-bong-so-dua",
-   "want": "ai-bong-so-dua",
+   "image": "up-bong-so-dua",
+   "want": "up-bong-so-dua",
    "note": "",
    "code": "GT019"
   },
