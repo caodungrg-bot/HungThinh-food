@@ -44,7 +44,7 @@ router.get('/', (req, res) => {
     };
     // ảnh banner riêng (public/img/hero), đủ nét cho màn hình rộng
     slides = groups.filter((g) => text[g.slug]).map((g) => ({
-      title: text[g.slug][0], subtitle: text[g.slug][1], link: '/bang-gia', wide: `/img/hero/${g.slug}-l.webp`, tall: `/img/hero/${g.slug}-p.webp`, fallback: true,
+      title: text[g.slug][0], subtitle: text[g.slug][1], link: '/bang-gia', wide: `/img/hero/${g.slug}-2-l.webp`, tall: `/img/hero/${g.slug}-2-p.webp`, fallback: true,
     }));
   }
   const up = ctx.rows.filter((r) => r.change > 0).length;
