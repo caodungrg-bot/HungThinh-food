@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh49",
+ "version": "gia-t1-2026-12-13-anh50",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1435,8 +1435,8 @@
    "unit": "kg",
    "price": 65000,
    "category": "rau-la",
-   "image": "ht2-cai-xoong",
-   "want": "ht2-cai-xoong",
+   "image": "ai-xoong-baby",
+   "want": "ai-xoong-baby",
    "note": "",
    "code": "GT140"
   },
