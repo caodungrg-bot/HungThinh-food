@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh56",
+ "version": "gia-t1-2026-12-13-anh57",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1355,8 +1355,8 @@
    "unit": "kg",
    "price": 29000,
    "category": "gia-vi",
-   "image": "ht-hung-que",
-   "want": "ht-hung-que",
+   "image": "up-hung-que",
+   "want": "up-hung-que",
    "note": "",
    "code": "GT132"
   },
