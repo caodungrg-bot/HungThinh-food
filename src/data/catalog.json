@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh37",
+ "version": "gia-t1-2026-12-13-anh38",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1235,8 +1235,8 @@
    "unit": "kg",
    "price": 16000,
    "category": "rau-la",
-   "image": "glinus-oppositifolius",
-   "want": "ai-rau-dang",
+   "image": "up-rau-dang",
+   "want": "up-rau-dang",
    "note": "",
    "code": "GT120"
   },
