@@ -10,7 +10,7 @@ function boardContext() {
   const date = db.latestPriceDate();
   const rows = db.board(date);
   return {
-    date, rows, updatedAt: date ? db.lastUpdatedAt(date) : null, isToday: date === todayVN(), categories: db.categories(),
+    date, rows, updatedAt: date ? db.lastUpdatedAt(date) : null, isToday: date === todayVN(), categories: db.categories().filter((c) => rows.some((r) => r.category_id === c.id)),
     hasRetail: rows.some((r) => r.retail),
     hasChange: rows.some((r) => r.prev !== null),
   };

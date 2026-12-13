@@ -1,5 +1,6 @@
 {
- "source": "BÁO GIÁ RAU HƯNG THỊNH FOOD.xlsx",
+ "version": "gia-t1-2026-12-13",
+ "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
    "rau-la",
@@ -18,1864 +19,1906 @@
    "Rau thơm, lá & gia vị"
   ],
   [
+   "so-che",
+   "Rau củ sơ chế sẵn"
+  ],
+  [
    "trai-cay",
    "Trái cây"
+  ],
+  [
+   "dau-hu-bun",
+   "Đậu hũ, bún, bánh"
+  ],
+  [
+   "trung",
+   "Trứng"
+  ],
+  [
+   "gao",
+   "Gạo"
   ]
  ],
  "items": [
   {
-   "name": "Bắp cải trắng",
-   "unit": "kg",
-   "price": 17000,
-   "category": "rau-la",
-   "query": "white cabbage head",
-   "image": "white-cabbage-head",
-   "code": "HT001"
-  },
-  {
-   "name": "Bắp cải thảo",
-   "unit": "kg",
-   "price": 19000,
-   "category": "rau-la",
-   "query": "napa cabbage",
-   "image": "napa-cabbage",
-   "code": "HT002"
-  },
-  {
-   "name": "Cải bẹ muối",
-   "unit": "kg",
-   "price": 17000,
-   "category": "rau-la",
-   "query": "mustard greens vegetable",
-   "image": "mustard-greens-vegetable",
-   "code": "HT003"
-  },
-  {
-   "name": "Cà chua",
-   "unit": "kg",
-   "price": 29000,
-   "category": "cu-qua",
-   "query": "tomatoes",
-   "image": "tomatoes",
-   "code": "HT004"
-  },
-  {
-   "name": "Bông cải xanh",
-   "unit": "kg",
-   "price": 45000,
-   "category": "rau-la",
-   "query": "broccoli vegetable",
-   "image": "broccoli-vegetable",
-   "code": "HT005"
-  },
-  {
-   "name": "Bông cải trắng",
-   "unit": "bịch",
-   "price": 42000,
-   "category": "rau-la",
-   "query": "cauliflower",
-   "image": "cauliflower",
-   "code": "HT006"
-  },
-  {
-   "name": "Bông súng",
-   "unit": "kg",
-   "price": 16000,
-   "category": "rau-la",
-   "query": "water lily stems vegetable",
-   "image": "water-lily-stems-vegetable",
-   "code": "HT007"
-  },
-  {
    "name": "Bạc hà (dọc mùng)",
    "unit": "kg",
-   "price": 22000,
+   "price": 13500,
    "category": "rau-la",
-   "query": "Colocasia gigantea",
-   "image": "colocasia-gigantea",
-   "code": "HT008"
+   "image": "ai-bac-ha",
+   "want": "ai-bac-ha",
+   "note": "",
+   "code": "GT001"
   },
   {
-   "name": "Bông bí",
+   "name": "Bạc hà cắt theo yêu cầu",
    "unit": "kg",
-   "price": 48000,
-   "category": "rau-la",
-   "query": "squash blossoms",
-   "image": "squash-blossoms",
-   "code": "HT009"
+   "price": 19000,
+   "category": "so-che",
+   "image": "ai-bac-ha-cat",
+   "want": "ai-bac-ha-cat",
+   "note": "",
+   "code": "GT002"
   },
   {
-   "name": "Bắp cải tím (ĐL)",
+   "name": "Bắp cải trắng",
    "unit": "kg",
-   "price": 23000,
+   "price": 9500,
    "category": "rau-la",
-   "query": "red cabbage",
-   "image": "red-cabbage",
-   "code": "HT010"
+   "image": "ht-bap-cai",
+   "want": "ht-bap-cai",
+   "note": "",
+   "code": "GT003"
+  },
+  {
+   "name": "Bắp cải cắt xào, cắt canh, cắt luộc",
+   "unit": "kg",
+   "price": 14000,
+   "category": "so-che",
+   "image": "ai-bap-cai-cat",
+   "want": "ai-bap-cai-cat",
+   "note": "",
+   "code": "GT004"
+  },
+  {
+   "name": "Bắp cải tím",
+   "unit": "kg",
+   "price": 24000,
+   "category": "rau-la",
+   "image": "ht2-bap-cai-tim",
+   "want": "ht2-bap-cai-tim",
+   "note": "",
+   "code": "GT005"
   },
   {
    "name": "Bắp chuối bào",
    "unit": "kg",
-   "price": 16000,
-   "category": "rau-la",
-   "query": "banana flower vegetable",
-   "image": "banana-flower-vegetable",
-   "code": "HT011"
+   "price": 29000,
+   "category": "so-che",
+   "image": "ai-bap-chuoi-bao",
+   "want": "ai-bap-chuoi-bao",
+   "note": "",
+   "code": "GT006"
   },
   {
-   "name": "Bí đỏ hồ lô",
+   "name": "Bắp Mỹ",
    "unit": "kg",
-   "price": 18000,
+   "price": 24000,
    "category": "cu-qua",
-   "query": "butternut squash",
-   "image": "butternut-squash",
-   "code": "HT012"
+   "image": "ht-bap",
+   "want": "ht-bap",
+   "note": "",
+   "code": "GT007"
   },
   {
-   "name": "Bí đỏ bánh xe (ĐL)",
+   "name": "Bắp Mỹ hạt, bắp Mỹ cắt súp",
    "unit": "kg",
-   "price": 19000,
-   "category": "cu-qua",
-   "query": "kabocha pumpkin",
-   "image": "kabocha-pumpkin",
-   "code": "HT013"
-  },
-  {
-   "name": "Bông hẹ",
-   "unit": "kg",
-   "price": 82000,
-   "category": "rau-la",
-   "query": "garlic chives flowers",
-   "image": "garlic-chives-flowers",
-   "code": "HT014"
-  },
-  {
-   "name": "Bí ngòi",
-   "unit": "kg",
-   "price": 34000,
-   "category": "cu-qua",
-   "query": "zucchini",
-   "image": "zucchini",
-   "code": "HT015"
-  },
-  {
-   "name": "Bó xôi",
-   "unit": "kg",
-   "price": 54000,
-   "category": "rau-la",
-   "query": "spinach leaves",
-   "image": "spinach-leaves",
-   "code": "HT016"
-  },
-  {
-   "name": "Bắp mỹ",
-   "unit": "kg",
-   "price": 35000,
-   "category": "cu-qua",
-   "query": "sweet corn cob",
-   "image": "sweet-corn-cob",
-   "code": "HT017"
+   "price": 47000,
+   "category": "so-che",
+   "image": "ai-bap-my-hat",
+   "want": "ai-bap-my-hat",
+   "note": "",
+   "code": "GT008"
   },
   {
    "name": "Bắp non",
    "unit": "kg",
-   "price": 34000,
+   "price": 39000,
    "category": "cu-qua",
-   "query": "baby corn",
    "image": "baby-corn",
-   "code": "HT018"
-  },
-  {
-   "name": "Bí đao xanh (ĐL)",
-   "unit": "kg",
-   "price": 19000,
-   "category": "cu-qua",
-   "query": "wax gourd",
-   "image": "wax-gourd",
-   "code": "HT019"
+   "want": "ai-bap-non",
+   "note": "",
+   "code": "GT009"
   },
   {
    "name": "Bầu",
    "unit": "kg",
-   "price": 18000,
+   "price": 9500,
    "category": "cu-qua",
-   "query": "bottle gourd",
-   "image": "bottle-gourd",
-   "code": "HT020"
+   "image": "ht-bau",
+   "want": "ht-bau",
+   "note": "",
+   "code": "GT010"
   },
   {
-   "name": "Cà chua Đà Lạt",
+   "name": "Bầu gọt vỏ, cắt xào, cắt luộc, cắt lát",
    "unit": "kg",
-   "price": 26000,
-   "category": "cu-qua",
-   "query": "tomatoes",
-   "image": "tomatoes",
-   "code": "HT021"
+   "price": 14000,
+   "category": "so-che",
+   "image": "ht-bau",
+   "want": "ai-bau-cat",
+   "note": "",
+   "code": "GT011"
   },
   {
-   "name": "Cà chua baby",
+   "name": "Bí đỏ",
+   "unit": "kg",
+   "price": 9000,
+   "category": "cu-qua",
+   "image": "ht-bi-do",
+   "want": "ht-bi-do",
+   "note": "",
+   "code": "GT012"
+  },
+  {
+   "name": "Bí đỏ gọt vỏ, cắt cục hầm, cắt lát canh, cắt hạt lựu",
+   "unit": "kg",
+   "price": 13500,
+   "category": "so-che",
+   "image": "ht-bi-do",
+   "want": "ai-bi-do-cat",
+   "note": "",
+   "code": "GT013"
+  },
+  {
+   "name": "Bí xanh",
+   "unit": "kg",
+   "price": 10500,
+   "category": "cu-qua",
+   "image": "ht-bi-xanh",
+   "want": "ht-bi-xanh",
+   "note": "",
+   "code": "GT014"
+  },
+  {
+   "name": "Bí xanh gọt vỏ, cắt canh, cắt cục hầm xương, cắt hạt lựu",
+   "unit": "kg",
+   "price": 14000,
+   "category": "so-che",
+   "image": "ht-bi-xanh",
+   "want": "ai-bi-xanh-cat",
+   "note": "",
+   "code": "GT015"
+  },
+  {
+   "name": "Bông cải trắng nguyên bông",
    "unit": "kg",
    "price": 37000,
-   "category": "cu-qua",
-   "query": "cherry tomatoes",
-   "image": "cherry-tomatoes",
-   "code": "HT022"
-  },
-  {
-   "name": "Cà tím dài loại 1",
-   "unit": "kg",
-   "price": 23000,
-   "category": "cu-qua",
-   "query": "purple eggplants",
-   "image": "purple-eggplants",
-   "code": "HT023"
-  },
-  {
-   "name": "Củ cải trắng Đà Lạt",
-   "unit": "kg",
-   "price": 16000,
-   "category": "cu-qua",
-   "query": "daikon radish",
-   "image": "daikon-radish",
-   "code": "HT024"
-  },
-  {
-   "name": "Củ Gừng non VN",
-   "unit": "kg",
-   "price": 37000,
-   "category": "gia-vi",
-   "query": "young ginger root",
-   "image": "young-ginger-root",
-   "code": "HT025"
-  },
-  {
-   "name": "Cà rốt loại 1",
-   "unit": "kg",
-   "price": 18000,
-   "category": "cu-qua",
-   "query": "carrots",
-   "image": "carrots",
-   "code": "HT026"
-  },
-  {
-   "name": "Cà rốt baby",
-   "unit": "kg",
-   "price": 68000,
-   "category": "cu-qua",
-   "query": "baby carrots",
-   "image": "baby-carrots",
-   "code": "HT027"
-  },
-  {
-   "name": "Cải mầm",
-   "unit": "kg",
-   "price": 7000,
    "category": "rau-la",
-   "query": "kaiware daikon",
-   "image": "kaiware-daikon",
-   "code": "HT028"
+   "image": "ht2-bong-cai-trang",
+   "want": "ht2-bong-cai-trang",
+   "note": "",
+   "code": "GT016"
   },
   {
-   "name": "Cải bẹ xanh Đà Lạt loại 1",
+   "name": "Bông cải xanh nguyên bông",
    "unit": "kg",
-   "price": 23000,
+   "price": 38000,
    "category": "rau-la",
-   "query": "mustard greens vegetable",
-   "image": "mustard-greens-vegetable",
-   "code": "HT029"
+   "image": "ht2-bong-cai-xanh",
+   "want": "ht2-bong-cai-xanh",
+   "note": "",
+   "code": "GT017"
   },
   {
-   "name": "Cải ngọt Đà Lạt loại 1",
-   "unit": "kg",
-   "price": 23000,
-   "category": "rau-la",
-   "query": "choy sum",
-   "image": "choy-sum",
-   "code": "HT030"
-  },
-  {
-   "name": "Củ cải radish",
+   "name": "Bông hẹ",
    "unit": "kg",
    "price": 75000,
-   "category": "cu-qua",
-   "query": "red radishes",
-   "image": "red-radishes",
-   "code": "HT031"
+   "category": "rau-la",
+   "image": "garlic-chives-flowers",
+   "want": "ai-bong-he",
+   "note": "",
+   "code": "GT018"
   },
   {
-   "name": "Cải xà lách xoong",
+   "name": "Bông so đũa",
+   "unit": "kg",
+   "price": 65000,
+   "category": "rau-la",
+   "image": "",
+   "want": "ai-bong-so-dua",
+   "note": "",
+   "code": "GT019"
+  },
+  {
+   "name": "Bông súng",
+   "unit": "kg",
+   "price": 30000,
+   "category": "rau-la",
+   "image": "",
+   "want": "ai-bong-sung",
+   "note": "",
+   "code": "GT020"
+  },
+  {
+   "name": "Bông thiên lý",
+   "unit": "kg",
+   "price": 135000,
+   "category": "rau-la",
+   "image": "telosma-cordata",
+   "want": "ai-bong-thien-ly",
+   "note": "",
+   "code": "GT021"
+  },
+  {
+   "name": "Bông điên điển",
+   "unit": "kg",
+   "price": 55000,
+   "category": "rau-la",
+   "image": "",
+   "want": "ai-bong-dien-dien",
+   "note": "",
+   "code": "GT022"
+  },
+  {
+   "name": "Bông bí",
+   "unit": "kg",
+   "price": 38000,
+   "category": "rau-la",
+   "image": "squash-blossoms",
+   "want": "ai-bong-bi",
+   "note": "",
+   "code": "GT023"
+  },
+  {
+   "name": "Cà chua nguyên trái",
    "unit": "kg",
    "price": 18000,
+   "category": "cu-qua",
+   "image": "ht-ca-chua",
+   "want": "ht-ca-chua",
+   "note": "",
+   "code": "GT024"
+  },
+  {
+   "name": "Cà rốt",
+   "unit": "kg",
+   "price": 13500,
+   "category": "cu-qua",
+   "image": "ht-ca-rot",
+   "want": "ht-ca-rot",
+   "note": "",
+   "code": "GT025"
+  },
+  {
+   "name": "Cà rốt cắt hạt lựu, cắt canh, cắt sợi chua, cắt cục",
+   "unit": "kg",
+   "price": 15500,
+   "category": "so-che",
+   "image": "ht-ca-rot",
+   "want": "ai-ca-rot-cat",
+   "note": "",
+   "code": "GT026"
+  },
+  {
+   "name": "Cà tím",
+   "unit": "kg",
+   "price": 10000,
+   "category": "cu-qua",
+   "image": "ht-ca-tim",
+   "want": "ht-ca-tim",
+   "note": "",
+   "code": "GT027"
+  },
+  {
+   "name": "Cà pháo sống màu trắng",
+   "unit": "kg",
+   "price": 16500,
+   "category": "cu-qua",
+   "image": "",
+   "want": "ai-ca-phao",
+   "note": "",
+   "code": "GT028"
+  },
+  {
+   "name": "Cà pháo ngâm chua",
+   "unit": "kg",
+   "price": 48000,
+   "category": "so-che",
+   "image": "",
+   "want": "ai-ca-phao-muoi",
+   "note": "Báo trước 3 ngày",
+   "code": "GT029"
+  },
+  {
+   "name": "Cải bẹ xanh cắt gốc",
+   "unit": "kg",
+   "price": 14000,
    "category": "rau-la",
-   "query": "watercress",
-   "image": "watercress",
-   "code": "HT032"
+   "image": "mustard-greens-vegetable",
+   "want": "ai-cai-be-xanh",
+   "note": "",
+   "code": "GT030"
   },
   {
-   "name": "Củ riềng",
+   "name": "Cải bó xôi cắt gốc",
    "unit": "kg",
-   "price": 28000,
-   "category": "gia-vi",
-   "query": "galangal",
-   "image": "galangal",
-   "code": "HT033"
+   "price": 42000,
+   "category": "rau-la",
+   "image": "ht-cai-bo-xoi",
+   "want": "ht-cai-bo-xoi",
+   "note": "",
+   "code": "GT031"
   },
   {
-   "name": "Chanh vàng Mỹ",
+   "name": "Cải dún Tây Ninh",
    "unit": "kg",
-   "price": 85000,
-   "category": "gia-vi",
-   "query": "lemons",
-   "image": "lemons",
-   "code": "HT034"
+   "price": 15000,
+   "category": "rau-la",
+   "image": "mustard-greens-vegetable",
+   "want": "ai-cai-dun",
+   "note": "",
+   "code": "GT032"
   },
   {
-   "name": "Chanh không hạt loại 1",
+   "name": "Cải ngồng cắt gốc",
    "unit": "kg",
-   "price": 29000,
-   "category": "gia-vi",
-   "query": "limes",
-   "image": "limes",
-   "code": "HT035"
+   "price": 22000,
+   "category": "rau-la",
+   "image": "choy-sum",
+   "want": "ai-cai-ngong",
+   "note": "",
+   "code": "GT033"
   },
   {
-   "name": "Chanh hạt",
+   "name": "Cải ngọt cắt gốc",
    "unit": "kg",
-   "price": 25000,
-   "category": "gia-vi",
-   "query": "limes",
-   "image": "limes",
-   "code": "HT036"
+   "price": 14000,
+   "category": "rau-la",
+   "image": "ht-cai-ngot",
+   "want": "ht-cai-ngot",
+   "note": "",
+   "code": "GT034"
+  },
+  {
+   "name": "Cải thảo Đà Lạt cắt",
+   "unit": "kg",
+   "price": 13500,
+   "category": "rau-la",
+   "image": "ht-cai-thao",
+   "want": "ht-cai-thao",
+   "note": "",
+   "code": "GT035"
+  },
+  {
+   "name": "Cải thìa",
+   "unit": "kg",
+   "price": 15000,
+   "category": "rau-la",
+   "image": "ht-cai-thia",
+   "want": "ht-cai-thia",
+   "note": "",
+   "code": "GT036"
   },
   {
    "name": "Cần nước",
    "unit": "kg",
-   "price": 23000,
+   "price": 24000,
    "category": "rau-la",
-   "query": "Oenanthe javanica",
    "image": "oenanthe-javanica",
-   "code": "HT037"
+   "want": "ai-can-nuoc",
+   "note": "",
+   "code": "GT037"
+  },
+  {
+   "name": "Cần tàu nguyên",
+   "unit": "kg",
+   "price": 35000,
+   "category": "rau-la",
+   "image": "ht2-can-tay",
+   "want": "ai-can-tau",
+   "note": "",
+   "code": "GT038"
+  },
+  {
+   "name": "Cần tây Đà Lạt",
+   "unit": "kg",
+   "price": 35000,
+   "category": "rau-la",
+   "image": "ht2-can-tay",
+   "want": "ht2-can-tay",
+   "note": "",
+   "code": "GT039"
+  },
+  {
+   "name": "Chanh Đà Lạt xí nghiệp",
+   "unit": "kg",
+   "price": 16000,
+   "category": "gia-vi",
+   "image": "limes",
+   "want": "ai-chanh",
+   "note": "",
+   "code": "GT040"
+  },
+  {
+   "name": "Chanh dây",
+   "unit": "kg",
+   "price": 28000,
+   "category": "trai-cay",
+   "image": "passion-fruit",
+   "want": "ai-chanh-day",
+   "note": "",
+   "code": "GT041"
+  },
+  {
+   "name": "Chuối già sống",
+   "unit": "kg",
+   "price": 11000,
+   "category": "cu-qua",
+   "image": "green-bananas",
+   "want": "ai-chuoi-song",
+   "note": "",
+   "code": "GT042"
+  },
+  {
+   "name": "Củ cải muối",
+   "unit": "kg",
+   "price": 22000,
+   "category": "so-che",
+   "image": "",
+   "want": "ai-cu-cai-muoi",
+   "note": "",
+   "code": "GT043"
+  },
+  {
+   "name": "Củ cải muối xắt",
+   "unit": "kg",
+   "price": 24000,
+   "category": "so-che",
+   "image": "",
+   "want": "ai-cu-cai-muoi-xat",
+   "note": "",
+   "code": "GT044"
+  },
+  {
+   "name": "Củ cải trắng",
+   "unit": "kg",
+   "price": 9500,
+   "category": "cu-qua",
+   "image": "ht-cu-cai-trang",
+   "want": "ht-cu-cai-trang",
+   "note": "",
+   "code": "GT045"
+  },
+  {
+   "name": "Củ cải trắng cắt hạt lựu, cắt cục, cắt lát, cắt sợi ngâm chua",
+   "unit": "kg",
+   "price": 15000,
+   "category": "so-che",
+   "image": "ht-cu-cai-trang",
+   "want": "ai-cu-cai-cat",
+   "note": "",
+   "code": "GT046"
+  },
+  {
+   "name": "Củ dền",
+   "unit": "kg",
+   "price": 17000,
+   "category": "cu-qua",
+   "image": "ht-cu-den",
+   "want": "ht-cu-den",
+   "note": "",
+   "code": "GT047"
+  },
+  {
+   "name": "Củ gừng",
+   "unit": "kg",
+   "price": 22000,
+   "category": "gia-vi",
+   "image": "ht-gung",
+   "want": "ht-gung",
+   "note": "",
+   "code": "GT048"
+  },
+  {
+   "name": "Củ hũ dừa",
+   "unit": "kg",
+   "price": 58000,
+   "category": "cu-qua",
+   "image": "",
+   "want": "ai-cu-hu-dua",
+   "note": "",
+   "code": "GT049"
+  },
+  {
+   "name": "Củ năng",
+   "unit": "kg",
+   "price": 65000,
+   "category": "cu-qua",
+   "image": "ht2-cu-nang",
+   "want": "ht2-cu-nang",
+   "note": "",
+   "code": "GT050"
+  },
+  {
+   "name": "Củ nghệ",
+   "unit": "kg",
+   "price": 30000,
+   "category": "gia-vi",
+   "image": "ht-nghe",
+   "want": "ht-nghe",
+   "note": "",
+   "code": "GT051"
+  },
+  {
+   "name": "Củ riềng",
+   "unit": "kg",
+   "price": 24000,
+   "category": "gia-vi",
+   "image": "ht-rieng",
+   "want": "ht-rieng",
+   "note": "",
+   "code": "GT052"
+  },
+  {
+   "name": "Củ sắn",
+   "unit": "kg",
+   "price": 12000,
+   "category": "cu-qua",
+   "image": "ht-cu-san",
+   "want": "ht-cu-san",
+   "note": "",
+   "code": "GT053"
   },
   {
    "name": "Củ sen",
    "unit": "kg",
-   "price": 47000,
-   "category": "cu-qua",
-   "query": "lotus rhizome food",
-   "image": "lotus-rhizome-food",
-   "code": "HT038"
-  },
-  {
-   "name": "Cần tây",
-   "unit": "kg",
-   "price": 34000,
-   "category": "rau-la",
-   "query": "celery",
-   "image": "celery",
-   "code": "HT039"
-  },
-  {
-   "name": "Chuối chát",
-   "unit": "kg",
-   "price": 36000,
-   "category": "cu-qua",
-   "query": "green bananas",
-   "image": "green-bananas",
-   "code": "HT040"
-  },
-  {
-   "name": "Cải thìa loại 1",
-   "unit": "kg",
-   "price": 24000,
-   "category": "rau-la",
-   "query": "bok choy",
-   "image": "bok-choy",
-   "code": "HT041"
-  },
-  {
-   "name": "Dưa leo baby",
-   "unit": "kg",
-   "price": 32000,
-   "category": "cu-qua",
-   "query": "mini cucumbers",
-   "image": "mini-cucumbers",
-   "code": "HT042"
-  },
-  {
-   "name": "Dưa leo baby Thái",
-   "unit": "kg",
-   "price": 39000,
-   "category": "cu-qua",
-   "query": "mini cucumbers",
-   "image": "mini-cucumbers",
-   "code": "HT043"
-  },
-  {
-   "name": "Dưa leo loại 1",
-   "unit": "kg",
-   "price": 18000,
-   "category": "cu-qua",
-   "query": "cucumbers",
-   "image": "cucumbers",
-   "code": "HT044"
-  },
-  {
-   "name": "Đậu ve Nhật",
-   "unit": "kg",
    "price": 48000,
    "category": "cu-qua",
-   "query": "green beans",
-   "image": "green-beans",
-   "code": "HT045"
+   "image": "",
+   "want": "ai-cu-sen",
+   "note": "",
+   "code": "GT054"
   },
   {
-   "name": "Đậu bắp loại 1",
+   "name": "Đậu bắp",
    "unit": "kg",
-   "price": 22000,
+   "price": 16500,
    "category": "cu-qua",
-   "query": "okra",
-   "image": "okra",
-   "code": "HT046"
+   "image": "ht2-dau-bap",
+   "want": "ht2-dau-bap",
+   "note": "",
+   "code": "GT055"
   },
   {
-   "name": "Đậu đũa loại 1",
+   "name": "Đậu bắp cắt đầu đuôi, cắt đôi nấu canh",
    "unit": "kg",
    "price": 25000,
-   "category": "cu-qua",
-   "query": "yardlong beans",
-   "image": "yardlong-beans",
-   "code": "HT047"
+   "category": "so-che",
+   "image": "ht2-dau-bap",
+   "want": "ai-dau-bap-cat",
+   "note": "",
+   "code": "GT056"
   },
   {
-   "name": "Đọt bí",
-   "unit": "kg",
-   "price": 35000,
-   "category": "rau-la",
-   "query": "pumpkin tendrils vegetable",
-   "image": "pumpkin-tendrils-vegetable",
-   "code": "HT048"
-  },
-  {
-   "name": "Đọt lang",
+   "name": "Đậu đũa",
    "unit": "kg",
    "price": 19000,
-   "category": "rau-la",
-   "query": "sweet potato leaves",
-   "image": "sweet-potato-leaves",
-   "code": "HT049"
-  },
-  {
-   "name": "Đậu ve loại 1",
-   "unit": "kg",
-   "price": 35000,
    "category": "cu-qua",
-   "query": "green beans",
-   "image": "green-beans",
-   "code": "HT050"
+   "image": "yardlong-beans",
+   "want": "ai-dau-dua",
+   "note": "",
+   "code": "GT057"
   },
   {
-   "name": "Rau muống có lá",
-   "unit": "kg",
-   "price": 11000,
-   "category": "rau-la",
-   "query": "water spinach",
-   "image": "water-spinach",
-   "code": "HT051"
-  },
-  {
-   "name": "Rau muống cọng",
-   "unit": "kg",
-   "price": 25000,
-   "category": "rau-la",
-   "query": "water spinach",
-   "image": "water-spinach",
-   "code": "HT052"
-  },
-  {
-   "name": "Rau muống hạt",
-   "unit": "kg",
-   "price": 16000,
-   "category": "rau-la",
-   "query": "water spinach",
-   "image": "water-spinach",
-   "code": "HT053"
-  },
-  {
-   "name": "Rau dấp cá",
-   "unit": "kg",
-   "price": 35000,
-   "category": "gia-vi",
-   "query": "Houttuynia cordata",
-   "image": "houttuynia-cordata",
-   "code": "HT054"
-  },
-  {
-   "name": "Rau thơm",
-   "unit": "cây",
-   "price": 37000,
-   "category": "gia-vi",
-   "query": "Vietnamese herbs",
-   "image": "vietnamese-herbs",
-   "code": "HT055"
-  },
-  {
-   "name": "Rau rừng Gia Lai",
-   "unit": "kg",
-   "price": 65000,
-   "category": "rau-la",
-   "query": "leafy greens market",
-   "image": "leafy-greens-market",
-   "code": "HT056"
-  },
-  {
-   "name": "Rau má",
-   "unit": "kg",
-   "price": 18000,
-   "category": "rau-la",
-   "query": "Centella asiatica",
-   "image": "centella-asiatica",
-   "code": "HT057"
-  },
-  {
-   "name": "Rau tần ô loại 1",
-   "unit": "kg",
-   "price": 43000,
-   "category": "rau-la",
-   "query": "shungiku",
-   "image": "shungiku",
-   "code": "HT058"
-  },
-  {
-   "name": "Rau ngót Đà Lạt loại 1",
+   "name": "Đậu đũa cắt khúc xào",
    "unit": "kg",
    "price": 23000,
-   "category": "rau-la",
-   "query": "Sauropus androgynus",
-   "image": "sauropus-androgynus",
-   "code": "HT059"
+   "category": "so-che",
+   "image": "yardlong-beans",
+   "want": "ai-dau-dua-cat",
+   "note": "",
+   "code": "GT058"
   },
   {
-   "name": "Rau dày",
+   "name": "Đậu que",
    "unit": "kg",
-   "price": 18000,
-   "category": "rau-la",
-   "query": "Corchorus olitorius",
-   "image": "corchorus-olitorius",
-   "code": "HT060"
+   "price": 22500,
+   "category": "cu-qua",
+   "image": "ht2-dau-que",
+   "want": "ht2-dau-que",
+   "note": "",
+   "code": "GT059"
   },
   {
-   "name": "Rau đắng",
+   "name": "Đậu que cắt theo yêu cầu",
    "unit": "kg",
-   "price": 16000,
-   "category": "rau-la",
-   "query": "Glinus oppositifolius",
-   "image": "glinus-oppositifolius",
-   "code": "HT061"
+   "price": 28000,
+   "category": "so-che",
+   "image": "ht2-dau-que",
+   "want": "ai-dau-que-cat",
+   "note": "",
+   "code": "GT060"
   },
   {
-   "name": "Rau dền Đà Lạt loại 1",
+   "name": "Đậu rồng",
    "unit": "kg",
-   "price": 18000,
-   "category": "rau-la",
-   "query": "amaranth leaves",
-   "image": "amaranth-leaves",
-   "code": "HT062"
+   "price": 37000,
+   "category": "cu-qua",
+   "image": "",
+   "want": "ai-dau-rong",
+   "note": "",
+   "code": "GT061"
   },
   {
-   "name": "Rau cải con",
+   "name": "Đậu Hà Lan tươi",
    "unit": "kg",
-   "price": 36000,
-   "category": "rau-la",
-   "query": "mustard greens vegetable",
-   "image": "mustard-greens-vegetable",
-   "code": "HT063"
+   "price": 130000,
+   "category": "cu-qua",
+   "image": "ht2-dau-ha-lan",
+   "want": "ht2-dau-ha-lan",
+   "note": "",
+   "code": "GT062"
   },
   {
-   "name": "Rau nhúc",
+   "name": "Đu đủ",
    "unit": "kg",
-   "price": 45000,
-   "category": "rau-la",
-   "query": "Neptunia oleracea",
-   "image": "neptunia-oleracea",
-   "code": "HT064"
+   "price": 9000,
+   "category": "cu-qua",
+   "image": "green-papaya",
+   "want": "ai-du-du",
+   "note": "",
+   "code": "GT063"
   },
   {
-   "name": "Rau tía tô",
+   "name": "Đu đủ bào vỏ, cắt canh, cắt sợi",
    "unit": "kg",
-   "price": 29000,
+   "price": 15000,
+   "category": "so-che",
+   "image": "green-papaya",
+   "want": "ai-du-du-bao",
+   "note": "",
+   "code": "GT064"
+  },
+  {
+   "name": "Đu đủ mỏ vịt",
+   "unit": "kg",
+   "price": 13000,
+   "category": "cu-qua",
+   "image": "papaya",
+   "want": "ai-du-du-mo-vit",
+   "note": "",
+   "code": "GT065"
+  },
+  {
+   "name": "Dưa cải chua",
+   "unit": "kg",
+   "price": 16500,
+   "category": "so-che",
+   "image": "",
+   "want": "ai-dua-cai-chua",
+   "note": "",
+   "code": "GT066"
+  },
+  {
+   "name": "Dưa leo",
+   "unit": "kg",
+   "price": 14000,
+   "category": "cu-qua",
+   "image": "ht-dua-leo",
+   "want": "ht-dua-leo",
+   "note": "",
+   "code": "GT067"
+  },
+  {
+   "name": "Dưa leo xào loại rẻ",
+   "unit": "kg",
+   "price": 10000,
+   "category": "cu-qua",
+   "image": "ht-dua-leo",
+   "want": "ht-dua-leo",
+   "note": "",
+   "code": "GT068"
+  },
+  {
+   "name": "Dừa nạo",
+   "unit": "kg",
+   "price": 47000,
+   "category": "so-che",
+   "image": "",
+   "want": "ai-dua-nao",
+   "note": "",
+   "code": "GT069"
+  },
+  {
+   "name": "Giá sống",
+   "unit": "kg",
+   "price": 9000,
+   "category": "rau-la",
+   "image": "mung-bean-sprouts",
+   "want": "ai-gia-song",
+   "note": "",
+   "code": "GT070"
+  },
+  {
+   "name": "Hành boro",
+   "unit": "kg",
+   "price": 26000,
    "category": "gia-vi",
-   "query": "Perilla frutescens",
-   "image": "perilla-frutescens",
-   "code": "HT065"
+   "image": "leek-vegetable",
+   "want": "ai-hanh-boro",
+   "note": "",
+   "code": "GT071"
   },
   {
-   "name": "Hành tím Phan Rang",
+   "name": "Hành lá làm sạch",
    "unit": "kg",
-   "price": 45000,
+   "price": 42000,
    "category": "gia-vi",
-   "query": "shallots bulbs",
-   "image": "shallots-bulbs",
-   "code": "HT066"
+   "image": "scallions",
+   "want": "ai-hanh-la",
+   "note": "",
+   "code": "GT072"
   },
   {
-   "name": "Hành tím Ấn Độ",
+   "name": "Hành phi",
+   "unit": "kg",
+   "price": 130000,
+   "category": "so-che",
+   "image": "",
+   "want": "ai-hanh-phi",
+   "note": "",
+   "code": "GT073"
+  },
+  {
+   "name": "Hành tây",
+   "unit": "kg",
+   "price": 14000,
+   "category": "cu-qua",
+   "image": "ht-hanh-tay",
+   "want": "ht-hanh-tay",
+   "note": "",
+   "code": "GT074"
+  },
+  {
+   "name": "Hành tây lột",
+   "unit": "kg",
+   "price": 17500,
+   "category": "so-che",
+   "image": "ht-hanh-tay",
+   "want": "ai-hanh-tay-lot",
+   "note": "",
+   "code": "GT075"
+  },
+  {
+   "name": "Hành tím bào, hành tím xay",
    "unit": "kg",
    "price": 35000,
-   "category": "gia-vi",
-   "query": "shallots bulbs",
-   "image": "shallots-bulbs",
-   "code": "HT067"
+   "category": "so-che",
+   "image": "ht-hanh-tim",
+   "want": "ai-hanh-tim-xay",
+   "note": "",
+   "code": "GT076"
   },
   {
-   "name": "Hành tây tím (ĐL)",
+   "name": "Hành tím lột vỏ",
    "unit": "kg",
-   "price": 26000,
+   "price": 32000,
+   "category": "so-che",
+   "image": "ht-hanh-tim",
+   "want": "ai-hanh-tim-lot",
+   "note": "",
+   "code": "GT077"
+  },
+  {
+   "name": "Hạt sen",
+   "unit": "kg",
+   "price": 165000,
    "category": "cu-qua",
-   "query": "red onions",
-   "image": "red-onions",
-   "code": "HT068"
+   "image": "ht2-hat-sen",
+   "want": "ht2-hat-sen",
+   "note": "",
+   "code": "GT078"
   },
   {
-   "name": "Hành tây tím (Hà Nội)",
+   "name": "Hẹ lá",
    "unit": "kg",
-   "price": 26000,
-   "category": "cu-qua",
-   "query": "red onions",
-   "image": "red-onions",
-   "code": "HT069"
-  },
-  {
-   "name": "Hành tây trắng Quốc",
-   "unit": "kg",
-   "price": 21000,
-   "category": "cu-qua",
-   "query": "onions",
-   "image": "onions",
-   "code": "HT070"
-  },
-  {
-   "name": "Hành lá không rễ",
-   "unit": "kg",
-   "price": 53000,
+   "price": 27000,
    "category": "gia-vi",
-   "query": "scallions",
-   "image": "scallions",
-   "code": "HT071"
+   "image": "garlic-chives",
+   "want": "ai-he-la",
+   "note": "",
+   "code": "GT079"
   },
   {
-   "name": "Hành paro có lá",
+   "name": "Khổ qua",
    "unit": "kg",
-   "price": 29000,
-   "category": "gia-vi",
-   "query": "leek vegetable",
-   "image": "leek-vegetable",
-   "code": "HT072"
+   "price": 16000,
+   "category": "cu-qua",
+   "image": "ht-kho-qua",
+   "want": "ht-kho-qua",
+   "note": "",
+   "code": "GT080"
   },
   {
-   "name": "Hành baro không lá",
+   "name": "Khổ qua nhồi, khổ qua bào lát xào",
+   "unit": "kg",
+   "price": 24000,
+   "category": "so-che",
+   "image": "ht-kho-qua",
+   "want": "ai-kho-qua-cat",
+   "note": "",
+   "code": "GT081"
+  },
+  {
+   "name": "Khoai lang bí ruột đỏ",
+   "unit": "kg",
+   "price": 19000,
+   "category": "cu-qua",
+   "image": "ht2-khoai-lang-mat",
+   "want": "ht2-khoai-lang-mat",
+   "note": "",
+   "code": "GT082"
+  },
+  {
+   "name": "Khoai lang gọt vỏ cắt cục canh",
+   "unit": "kg",
+   "price": 24000,
+   "category": "so-che",
+   "image": "ht2-khoai-lang-mat",
+   "want": "ai-khoai-lang-cat",
+   "note": "",
+   "code": "GT083"
+  },
+  {
+   "name": "Khoai mì",
+   "unit": "kg",
+   "price": 15000,
+   "category": "cu-qua",
+   "image": "",
+   "want": "ai-khoai-mi",
+   "note": "",
+   "code": "GT084"
+  },
+  {
+   "name": "Khoai mỡ tím",
+   "unit": "kg",
+   "price": 28000,
+   "category": "cu-qua",
+   "image": "ht-khoai-mo",
+   "want": "ht-khoai-mo",
+   "note": "",
+   "code": "GT085"
+  },
+  {
+   "name": "Khoai mỡ gọt vỏ, xay, cắt hạt lựu",
    "unit": "kg",
    "price": 38000,
-   "category": "gia-vi",
-   "query": "leek vegetable",
-   "image": "leek-vegetable",
-   "code": "HT073"
+   "category": "so-che",
+   "image": "ht-khoai-mo",
+   "want": "ai-khoai-mo-cat",
+   "note": "",
+   "code": "GT086"
   },
   {
-   "name": "Hẹ lá loại 1",
+   "name": "Khoai tây",
    "unit": "kg",
-   "price": 35000,
-   "category": "gia-vi",
-   "query": "garlic chives",
-   "image": "garlic-chives",
-   "code": "HT074"
-  },
-  {
-   "name": "Húng quế",
-   "unit": "kg",
-   "price": 37000,
-   "category": "gia-vi",
-   "query": "Thai basil",
-   "image": "thai-basil",
-   "code": "HT075"
-  },
-  {
-   "name": "Thì là",
-   "unit": "kg",
-   "price": 48000,
-   "category": "gia-vi",
-   "query": "dill",
-   "image": "dill",
-   "code": "HT076"
-  },
-  {
-   "name": "Húng lủi",
-   "unit": "kg",
-   "price": 65000,
-   "category": "gia-vi",
-   "query": "mint leaves",
-   "image": "mint-leaves",
-   "code": "HT077"
-  },
-  {
-   "name": "Khế xanh",
-   "unit": "kg",
-   "price": 37000,
+   "price": 14000,
    "category": "cu-qua",
-   "query": "carambola",
-   "image": "carambola",
-   "code": "HT078"
+   "image": "ht-khoai-tay",
+   "want": "ht-khoai-tay",
+   "note": "",
+   "code": "GT087"
   },
   {
-   "name": "Khoai mỡ",
+   "name": "Khoai tây cắt hạt lựu súp, cắt cục hầm, cắt lát chiên",
    "unit": "kg",
-   "price": 35000,
-   "category": "cu-qua",
-   "query": "Dioscorea alata",
-   "image": "dioscorea-alata",
-   "code": "HT079"
+   "price": 17500,
+   "category": "so-che",
+   "image": "ht-khoai-tay",
+   "want": "ai-khoai-tay-cat",
+   "note": "",
+   "code": "GT088"
   },
   {
-   "name": "Khoai tây Đà Lạt loại 1",
-   "unit": "kg",
-   "price": 32000,
-   "category": "cu-qua",
-   "query": "potatoes",
-   "image": "potatoes",
-   "code": "HT080"
-  },
-  {
-   "name": "Khoai tây Đà Lạt loại 2",
-   "unit": "kg",
-   "price": 22000,
-   "category": "cu-qua",
-   "query": "potatoes",
-   "image": "potatoes",
-   "code": "HT081"
-  },
-  {
-   "name": "Khoai lang VN",
-   "unit": "kg",
-   "price": 25000,
-   "category": "cu-qua",
-   "query": "sweet potatoes",
-   "image": "sweet-potatoes",
-   "code": "HT082"
-  },
-  {
-   "name": "Khoai môn cao",
-   "unit": "kg",
-   "price": 34000,
-   "category": "cu-qua",
-   "query": "taro root",
-   "image": "taro-root",
-   "code": "HT083"
-  },
-  {
-   "name": "Khoai sọ",
-   "unit": "kg",
-   "price": 32000,
-   "category": "cu-qua",
-   "query": "eddoe",
-   "image": "eddoe",
-   "code": "HT084"
-  },
-  {
-   "name": "Khoai lang Nhật",
-   "unit": "kg",
-   "price": 25000,
-   "category": "cu-qua",
-   "query": "Japanese sweet potato",
-   "image": "japanese-sweet-potato",
-   "code": "HT085"
-  },
-  {
-   "name": "Khổ qua loại 1",
-   "unit": "kg",
-   "price": 23000,
-   "category": "cu-qua",
-   "query": "bitter melon",
-   "image": "bitter-melon",
-   "code": "HT086"
-  },
-  {
-   "name": "Ngò rí",
+   "name": "Lá giang",
    "unit": "kg",
    "price": 45000,
    "category": "gia-vi",
-   "query": "coriander leaves",
-   "image": "coriander-leaves",
-   "code": "HT087"
+   "image": "",
+   "want": "ai-la-giang",
+   "note": "",
+   "code": "GT089"
   },
   {
-   "name": "Nấm đùi gà baby",
-   "unit": "bịch",
-   "price": 24000,
-   "category": "nam",
-   "query": "king oyster mushroom",
-   "image": "king-oyster-mushroom",
-   "code": "HT088"
-  },
-  {
-   "name": "Nấm đùi gà baby",
+   "name": "Măng chua",
    "unit": "kg",
-   "price": 48000,
-   "category": "nam",
-   "query": "king oyster mushroom",
-   "image": "king-oyster-mushroom",
-   "code": "HT089"
+   "price": 28000,
+   "category": "so-che",
+   "image": "bamboo-shoots",
+   "want": "ai-mang-chua",
+   "note": "",
+   "code": "GT090"
   },
   {
-   "name": "Nấm bào ngư nâu",
+   "name": "Măng luộc",
    "unit": "kg",
-   "price": 58000,
-   "category": "nam",
-   "query": "oyster mushrooms",
-   "image": "oyster-mushrooms",
-   "code": "HT090"
+   "price": 25000,
+   "category": "so-che",
+   "image": "bamboo-shoots",
+   "want": "ai-mang-luoc",
+   "note": "",
+   "code": "GT091"
+  },
+  {
+   "name": "Me vàng",
+   "unit": "kg",
+   "price": 30000,
+   "category": "gia-vi",
+   "image": "",
+   "want": "ai-me-vang",
+   "note": "",
+   "code": "GT092"
+  },
+  {
+   "name": "Mồng tơi",
+   "unit": "kg",
+   "price": 14000,
+   "category": "rau-la",
+   "image": "ht-mong-toi",
+   "want": "ht-mong-toi",
+   "note": "",
+   "code": "GT093"
+  },
+  {
+   "name": "Mướp nguyên vỏ",
+   "unit": "kg",
+   "price": 13000,
+   "category": "cu-qua",
+   "image": "ht-muop",
+   "want": "ht-muop",
+   "note": "",
+   "code": "GT094"
+  },
+  {
+   "name": "Mướp cắt lát, gọt vỏ",
+   "unit": "kg",
+   "price": 17000,
+   "category": "so-che",
+   "image": "ht-muop",
+   "want": "ai-muop-cat",
+   "note": "",
+   "code": "GT095"
   },
   {
    "name": "Nấm bào ngư trắng",
    "unit": "kg",
-   "price": 34000,
+   "price": 43000,
    "category": "nam",
-   "query": "oyster mushrooms",
-   "image": "oyster-mushrooms",
-   "code": "HT091"
+   "image": "ht2-nam-bao-ngu",
+   "want": "ht2-nam-bao-ngu",
+   "note": "",
+   "code": "GT096"
   },
   {
-   "name": "Nấm linh chi nâu",
-   "unit": "gói",
-   "price": 13000,
+   "name": "Nấm mèo khô",
+   "unit": "kg",
+   "price": 140000,
    "category": "nam",
-   "query": "brown beech mushrooms",
-   "image": "brown-beech-mushrooms",
-   "code": "HT092"
+   "image": "ht2-nam-meo",
+   "want": "ht2-nam-meo",
+   "note": "",
+   "code": "GT097"
   },
   {
-   "name": "Nấm linh chi trắng",
-   "unit": "gói",
-   "price": 13000,
+   "name": "Nấm rơm nguyên",
+   "unit": "kg",
+   "price": 98000,
    "category": "nam",
-   "query": "white beech mushrooms",
-   "image": "white-beech-mushrooms",
-   "code": "HT093"
+   "image": "ht2-nam-rom",
+   "want": "ht2-nam-rom",
+   "note": "",
+   "code": "GT098"
+  },
+  {
+   "name": "Nấm đùi gà",
+   "unit": "kg",
+   "price": 45000,
+   "category": "nam",
+   "image": "ht2-nam-dui-ga",
+   "want": "ht2-nam-dui-ga",
+   "note": "",
+   "code": "GT099"
+  },
+  {
+   "name": "Nấm đùi gà cắt mỏng",
+   "unit": "kg",
+   "price": 55000,
+   "category": "nam",
+   "image": "ht2-nam-dui-ga",
+   "want": "ai-nam-dui-ga-cat",
+   "note": "",
+   "code": "GT100"
+  },
+  {
+   "name": "Nấm bào ngư trắng (loại 2)",
+   "unit": "kg",
+   "price": 38000,
+   "category": "nam",
+   "image": "ht2-nam-so",
+   "want": "ht2-nam-so",
+   "note": "",
+   "code": "GT101"
   },
   {
    "name": "Nấm kim châm",
    "unit": "gói",
-   "price": 12000,
+   "price": 8000,
    "category": "nam",
-   "query": "enoki mushrooms",
-   "image": "enoki-mushrooms",
-   "code": "HT094"
+   "image": "ht2-nam-kim-cham",
+   "want": "ht2-nam-kim-cham",
+   "note": "",
+   "code": "GT102"
   },
   {
    "name": "Nấm đông cô",
    "unit": "gói",
    "price": 25000,
    "category": "nam",
-   "query": "shiitake mushrooms",
-   "image": "shiitake-mushrooms",
-   "code": "HT095"
+   "image": "ht2-nam-dong-co",
+   "want": "ht2-nam-dong-co",
+   "note": "",
+   "code": "GT103"
   },
   {
-   "name": "Nấm đông cô khô",
+   "name": "Nấm hải sản",
+   "unit": "gói",
+   "price": 13000,
+   "category": "nam",
+   "image": "brown-beech-mushrooms",
+   "want": "ai-nam-hai-san",
+   "note": "",
+   "code": "GT104"
+  },
+  {
+   "name": "Nấm linh chi nâu",
+   "unit": "gói",
+   "price": 13500,
+   "category": "nam",
+   "image": "brown-beech-mushrooms",
+   "want": "ai-nam-linh-chi-nau",
+   "note": "",
+   "code": "GT105"
+  },
+  {
+   "name": "Nấm linh chi trắng",
    "unit": "kg",
-   "price": 275000,
+   "price": 13500,
    "category": "nam",
-   "query": "dried shiitake",
-   "image": "dried-shiitake",
-   "code": "HT096"
-  },
-  {
-   "name": "Nấm bạch tuyết",
-   "unit": "bịch",
-   "price": 18000,
-   "category": "nam",
-   "query": "white beech mushrooms",
-   "image": "white-beech-mushrooms",
-   "code": "HT097"
-  },
-  {
-   "name": "Nấm đùi gà",
-   "unit": "kg",
-   "price": 47000,
-   "category": "nam",
-   "query": "king oyster mushroom",
-   "image": "king-oyster-mushroom",
-   "code": "HT098"
+   "image": "ht2-nam-linh-chi-trang",
+   "want": "ht2-nam-linh-chi-trang",
+   "note": "",
+   "code": "GT106"
   },
   {
    "name": "Nấm hương khô",
    "unit": "kg",
-   "price": 275000,
+   "price": 245000,
    "category": "nam",
-   "query": "dried shiitake",
    "image": "dried-shiitake",
-   "code": "HT099"
+   "want": "ai-nam-huong-kho",
+   "note": "",
+   "code": "GT107"
   },
   {
-   "name": "Ngò om",
+   "name": "Ngò gai nguyên bó",
+   "unit": "kg",
+   "price": 36000,
+   "category": "gia-vi",
+   "image": "eryngium-foetidum",
+   "want": "ai-ngo-gai",
+   "note": "",
+   "code": "GT108"
+  },
+  {
+   "name": "Ngò rí nguyên bó",
+   "unit": "kg",
+   "price": 39000,
+   "category": "gia-vi",
+   "image": "ht-ngo-ri",
+   "want": "ht-ngo-ri",
+   "note": "",
+   "code": "GT109"
+  },
+  {
+   "name": "Ngó sen chẻ",
+   "unit": "kg",
+   "price": 49000,
+   "category": "so-che",
+   "image": "",
+   "want": "ai-ngo-sen-che",
+   "note": "",
+   "code": "GT110"
+  },
+  {
+   "name": "Ngó sen cọng",
+   "unit": "kg",
+   "price": 45000,
+   "category": "rau-la",
+   "image": "",
+   "want": "ai-ngo-sen",
+   "note": "",
+   "code": "GT111"
+  },
+  {
+   "name": "Ớt Ba Tri",
+   "unit": "kg",
+   "price": 48000,
+   "category": "gia-vi",
+   "image": "red-chili-peppers",
+   "want": "ai-ot-ba-tri",
+   "note": "",
+   "code": "GT112"
+  },
+  {
+   "name": "Ớt chuông đỏ Đà Lạt",
+   "unit": "kg",
+   "price": 39000,
+   "category": "cu-qua",
+   "image": "ht-ot-chuong",
+   "want": "ai-ot-chuong-do",
+   "note": "",
+   "code": "GT113"
+  },
+  {
+   "name": "Ớt chuông xanh Đà Lạt",
+   "unit": "kg",
+   "price": 37000,
+   "category": "cu-qua",
+   "image": "green-bell-peppers",
+   "want": "ai-ot-chuong-xanh",
+   "note": "",
+   "code": "GT114"
+  },
+  {
+   "name": "Ớt chuông vàng Đà Lạt",
+   "unit": "kg",
+   "price": 42000,
+   "category": "cu-qua",
+   "image": "ht-ot-chuong",
+   "want": "ai-ot-chuong-vang",
+   "note": "",
+   "code": "GT115"
+  },
+  {
+   "name": "Ớt hiểm",
+   "unit": "kg",
+   "price": 58000,
+   "category": "gia-vi",
+   "image": "ht-ot-hiem",
+   "want": "ht-ot-hiem",
+   "note": "",
+   "code": "GT116"
+  },
+  {
+   "name": "Ớt sim xanh",
+   "unit": "kg",
+   "price": 75000,
+   "category": "gia-vi",
+   "image": "green-chili-peppers",
+   "want": "ai-ot-sim-xanh",
+   "note": "",
+   "code": "GT117"
+  },
+  {
+   "name": "Ớt xay",
+   "unit": "kg",
+   "price": 52000,
+   "category": "so-che",
+   "image": "",
+   "want": "ai-ot-xay",
+   "note": "",
+   "code": "GT118"
+  },
+  {
+   "name": "Rau càng cua",
+   "unit": "kg",
+   "price": 32000,
+   "category": "rau-la",
+   "image": "ht2-rau-cang-cua",
+   "want": "ht2-rau-cang-cua",
+   "note": "",
+   "code": "GT119"
+  },
+  {
+   "name": "Rau đắng",
+   "unit": "kg",
+   "price": 16000,
+   "category": "rau-la",
+   "image": "glinus-oppositifolius",
+   "want": "ai-rau-dang",
+   "note": "",
+   "code": "GT120"
+  },
+  {
+   "name": "Rau đay nguyên bó",
+   "unit": "kg",
+   "price": 15000,
+   "category": "rau-la",
+   "image": "corchorus-olitorius",
+   "want": "ai-rau-day",
+   "note": "",
+   "code": "GT121"
+  },
+  {
+   "name": "Rau dền cắt gốc",
+   "unit": "kg",
+   "price": 15000,
+   "category": "rau-la",
+   "image": "ht-rau-den",
+   "want": "ht-rau-den",
+   "note": "",
+   "code": "GT122"
+  },
+  {
+   "name": "Rau lang nguyên bó",
+   "unit": "kg",
+   "price": 16000,
+   "category": "rau-la",
+   "image": "ht-rau-lang",
+   "want": "ht-rau-lang",
+   "note": "",
+   "code": "GT123"
+  },
+  {
+   "name": "Rau ngót nguyên bó",
+   "unit": "kg",
+   "price": 22000,
+   "category": "rau-la",
+   "image": "sauropus-androgynus",
+   "want": "ai-rau-ngot",
+   "note": "",
+   "code": "GT124"
+  },
+  {
+   "name": "Rau má lớn",
+   "unit": "kg",
+   "price": 23000,
+   "category": "rau-la",
+   "image": "ht-rau-ma",
+   "want": "ht-rau-ma",
+   "note": "",
+   "code": "GT125"
+  },
+  {
+   "name": "Rau muống nước nguyên bó",
+   "unit": "kg",
+   "price": 9000,
+   "category": "rau-la",
+   "image": "ht-rau-muong",
+   "want": "ht-rau-muong",
+   "note": "",
+   "code": "GT126"
+  },
+  {
+   "name": "Rau muống bào sợi",
+   "unit": "kg",
+   "price": 25000,
+   "category": "so-che",
+   "image": "ht-rau-muong",
+   "want": "ai-rau-muong-bao",
+   "note": "",
+   "code": "GT127"
+  },
+  {
+   "name": "Rau muống hạt",
+   "unit": "kg",
+   "price": 14500,
+   "category": "rau-la",
+   "image": "ht-rau-muong",
+   "want": "ht-rau-muong",
+   "note": "",
+   "code": "GT128"
+  },
+  {
+   "name": "Rau muống cọng làm sạch",
+   "unit": "kg",
+   "price": 21000,
+   "category": "so-che",
+   "image": "ht-rau-muong",
+   "want": "ai-rau-muong-cong",
+   "note": "",
+   "code": "GT129"
+  },
+  {
+   "name": "Rau nhút",
+   "unit": "kg",
+   "price": 35000,
+   "category": "rau-la",
+   "image": "ht-rau-nhut",
+   "want": "ht-rau-nhut",
+   "note": "",
+   "code": "GT130"
+  },
+  {
+   "name": "Rau om",
+   "unit": "kg",
+   "price": 23000,
+   "category": "gia-vi",
+   "image": "limnophila-aromatica",
+   "want": "ai-rau-om",
+   "note": "",
+   "code": "GT131"
+  },
+  {
+   "name": "Rau húng quế",
+   "unit": "kg",
+   "price": 29000,
+   "category": "gia-vi",
+   "image": "ht-hung-que",
+   "want": "ht-hung-que",
+   "note": "",
+   "code": "GT132"
+  },
+  {
+   "name": "Rau răm",
    "unit": "kg",
    "price": 24000,
    "category": "gia-vi",
-   "query": "Limnophila aromatica",
-   "image": "limnophila-aromatica",
-   "code": "HT100"
+   "image": "ht-rau-ram",
+   "want": "ht-rau-ram",
+   "note": "",
+   "code": "GT133"
   },
   {
-   "name": "Ngò gai",
+   "name": "Rau thơm tổng hợp",
    "unit": "kg",
-   "price": 37000,
+   "price": 38000,
    "category": "gia-vi",
-   "query": "Eryngium foetidum",
-   "image": "eryngium-foetidum",
-   "code": "HT101"
+   "image": "vietnamese-herbs",
+   "want": "ai-rau-thom",
+   "note": "",
+   "code": "GT134"
   },
   {
-   "name": "Ngò tây",
+   "name": "Rau tía tô",
    "unit": "kg",
-   "price": 75000,
+   "price": 27000,
    "category": "gia-vi",
-   "query": "parsley",
-   "image": "parsley",
-   "code": "HT102"
+   "image": "ht2-tia-to",
+   "want": "ht2-tia-to",
+   "note": "",
+   "code": "GT135"
   },
   {
-   "name": "Ớt hiểm đỏ",
+   "name": "Sả bào",
    "unit": "kg",
-   "price": 54000,
-   "category": "gia-vi",
-   "query": "bird eye chili",
-   "image": "bird-eye-chili",
-   "code": "HT103"
-  },
-  {
-   "name": "Ớt hiểm xanh",
-   "unit": "kg",
-   "price": 75000,
-   "category": "gia-vi",
-   "query": "green chili peppers",
-   "image": "green-chili-peppers",
-   "code": "HT104"
-  },
-  {
-   "name": "Ớt sừng đỏ + xanh",
-   "unit": "kg",
-   "price": 47000,
-   "category": "gia-vi",
-   "query": "red chili peppers",
-   "image": "red-chili-peppers",
-   "code": "HT105"
-  },
-  {
-   "name": "Ớt chuông xanh",
-   "unit": "kg",
-   "price": 45000,
-   "category": "cu-qua",
-   "query": "green bell peppers",
-   "image": "green-bell-peppers",
-   "code": "HT106"
-  },
-  {
-   "name": "Ớt ba chỉ",
-   "unit": "kg",
-   "price": 54000,
-   "category": "gia-vi",
-   "query": "red chili peppers",
-   "image": "red-chili-peppers",
-   "code": "HT107"
-  },
-  {
-   "name": "Ớt chuông đỏ + vàng",
-   "unit": "kg",
-   "price": 45000,
-   "category": "cu-qua",
-   "query": "bell peppers",
-   "image": "bell-peppers",
-   "code": "HT108"
-  },
-  {
-   "name": "Tỏi củ",
-   "unit": "kg",
-   "price": 43000,
-   "category": "gia-vi",
-   "query": "garlic bulbs",
-   "image": "garlic-bulbs",
-   "code": "HT109"
-  },
-  {
-   "name": "Tỏi xay + lột",
-   "unit": "kg",
-   "price": 45000,
-   "category": "gia-vi",
-   "query": "peeled garlic",
-   "image": "peeled-garlic",
-   "code": "HT110"
-  },
-  {
-   "name": "Tắc",
-   "unit": "kg",
-   "price": 18000,
-   "category": "gia-vi",
-   "query": "calamansi",
-   "image": "calamansi",
-   "code": "HT111"
+   "price": 13500,
+   "category": "so-che",
+   "image": "ht2-sa-bao",
+   "want": "ht2-sa-bao",
+   "note": "",
+   "code": "GT136"
   },
   {
    "name": "Sả cây",
    "unit": "kg",
-   "price": 16000,
+   "price": 12500,
    "category": "gia-vi",
-   "query": "lemongrass",
-   "image": "lemongrass",
-   "code": "HT112"
-  },
-  {
-   "name": "Xà lách lolo xanh loại 1",
-   "unit": "kg",
-   "price": 39000,
-   "category": "rau-la",
-   "query": "green leaf lettuce",
-   "image": "green-leaf-lettuce",
-   "code": "HT113"
-  },
-  {
-   "name": "Salad xanh loại 2",
-   "unit": "kg",
-   "price": 34000,
-   "category": "rau-la",
-   "query": "lettuce",
-   "image": "lettuce",
-   "code": "HT114"
-  },
-  {
-   "name": "Xà lách lolo tím",
-   "unit": "kg",
-   "price": 75000,
-   "category": "rau-la",
-   "query": "lollo rosso",
-   "image": "lollo-rosso",
-   "code": "HT115"
-  },
-  {
-   "name": "Xà lách rocket",
-   "unit": "kg",
-   "price": 185000,
-   "category": "rau-la",
-   "query": "arugula",
-   "image": "arugula",
-   "code": "HT116"
-  },
-  {
-   "name": "Xà lách romaine",
-   "unit": "kg",
-   "price": 69000,
-   "category": "rau-la",
-   "query": "romaine lettuce",
-   "image": "romaine-lettuce",
-   "code": "HT117"
-  },
-  {
-   "name": "Xà lách búp mỹ",
-   "unit": "kg",
-   "price": 58000,
-   "category": "rau-la",
-   "query": "iceberg lettuce",
-   "image": "iceberg-lettuce",
-   "code": "HT118"
-  },
-  {
-   "name": "Xu hào loại Đà Lạt loại 1",
-   "unit": "kg",
-   "price": 18000,
-   "category": "cu-qua",
-   "query": "kohlrabi",
-   "image": "kohlrabi",
-   "code": "HT119"
-  },
-  {
-   "name": "Xu xu loại 1",
-   "unit": "kg",
-   "price": 17000,
-   "category": "cu-qua",
-   "query": "chayote",
-   "image": "chayote",
-   "code": "HT120"
-  },
-  {
-   "name": "Măng vàng luộc",
-   "unit": "kg",
-   "price": 28000,
-   "category": "cu-qua",
-   "query": "bamboo shoots",
-   "image": "bamboo-shoots",
-   "code": "HT121"
-  },
-  {
-   "name": "Măng tây cò",
-   "unit": "kg",
-   "price": 110000,
-   "category": "cu-qua",
-   "query": "asparagus",
-   "image": "asparagus",
-   "code": "HT122"
-  },
-  {
-   "name": "Măng tây loại 1",
-   "unit": "kg",
-   "price": 95000,
-   "category": "cu-qua",
-   "query": "green asparagus",
-   "image": "green-asparagus",
-   "code": "HT123"
-  },
-  {
-   "name": "Mồng tơi Đà Lạt loại 1",
-   "unit": "kg",
-   "price": 23000,
-   "category": "rau-la",
-   "query": "Basella alba",
-   "image": "basella-alba",
-   "code": "HT124"
-  },
-  {
-   "name": "Mướp hương Đà Lạt",
-   "unit": "kg",
-   "price": 29000,
-   "category": "cu-qua",
-   "query": "luffa",
-   "image": "luffa",
-   "code": "HT125"
-  },
-  {
-   "name": "Lá lốt",
-   "unit": "kg",
-   "price": 35000,
-   "category": "gia-vi",
-   "query": "Piper sarmentosum",
-   "image": "piper-sarmentosum",
-   "code": "HT126"
-  },
-  {
-   "name": "Lá sung",
-   "unit": "kg",
-   "price": 110000,
-   "category": "gia-vi",
-   "query": "Ficus racemosa leaves",
-   "image": "ficus-racemosa-leaves",
-   "code": "HT127"
-  },
-  {
-   "name": "Lá me",
-   "unit": "kg",
-   "price": 19000,
-   "category": "gia-vi",
-   "query": "tamarind leaves",
-   "image": "tamarind-leaves",
-   "code": "HT128"
-  },
-  {
-   "name": "Lá chuối",
-   "unit": "kg",
-   "price": 290000,
-   "category": "gia-vi",
-   "query": "banana leaves",
-   "image": "banana-leaves",
-   "code": "HT129"
-  },
-  {
-   "name": "Lá chanh Thái",
-   "unit": "kg",
-   "price": 80000,
-   "category": "gia-vi",
-   "query": "kaffir lime leaves",
-   "image": "kaffir-lime-leaves",
-   "code": "HT130"
-  },
-  {
-   "name": "Lá oba",
-   "unit": "hộp",
-   "price": 80000,
-   "category": "gia-vi",
-   "query": "shiso leaves",
-   "image": "shiso-leaves",
-   "code": "HT131"
-  },
-  {
-   "name": "Hoa viola",
-   "unit": "hộp",
-   "price": 80000,
-   "category": "gia-vi",
-   "query": "viola flowers",
-   "image": "viola-flowers",
-   "code": "HT132"
-  },
-  {
-   "name": "Lá sorel",
-   "unit": "hộp",
-   "price": 80000,
-   "category": "gia-vi",
-   "query": "sorrel leaves",
-   "image": "sorrel-leaves",
-   "code": "HT133"
-  },
-  {
-   "name": "Lá dứa",
-   "unit": "kg",
-   "price": 16000,
-   "category": "gia-vi",
-   "query": "pandan leaves",
-   "image": "pandan-leaves",
-   "code": "HT134"
-  },
-  {
-   "name": "Lá tre Nhật 100 lá/bịch",
-   "unit": "bịch",
-   "price": 145000,
-   "category": "gia-vi",
-   "query": "bamboo leaves",
-   "image": "bamboo-leaves",
-   "code": "HT135"
-  },
-  {
-   "name": "Lá chanh",
-   "unit": "kg",
-   "price": 65000,
-   "category": "gia-vi",
-   "query": "kaffir lime leaves",
-   "image": "kaffir-lime-leaves",
-   "code": "HT136"
-  },
-  {
-   "name": "Giá VN",
-   "unit": "kg",
-   "price": 12000,
-   "category": "rau-la",
-   "query": "mung bean sprouts",
-   "image": "mung-bean-sprouts",
-   "code": "HT137"
-  },
-  {
-   "name": "Hoa thiên lý",
-   "unit": "kg",
-   "price": 129000,
-   "category": "rau-la",
-   "query": "Telosma cordata",
-   "image": "telosma-cordata",
-   "code": "HT138"
-  },
-  {
-   "name": "Khoai từ",
-   "unit": "kg",
-   "price": 37000,
-   "category": "cu-qua",
-   "query": "Dioscorea esculenta",
-   "image": "dioscorea-esculenta",
-   "code": "HT139"
-  },
-  {
-   "name": "Nấm mèo khô",
-   "unit": "kg",
-   "price": 138000,
-   "category": "nam",
-   "query": "wood ear mushroom",
-   "image": "wood-ear-mushroom",
-   "code": "HT140"
-  },
-  {
-   "name": "Cần tây (loại khác)",
-   "unit": "kg",
-   "price": 46000,
-   "category": "rau-la",
-   "query": "celery",
-   "image": "celery",
-   "code": "HT141"
-  },
-  {
-   "name": "Bí đỏ non",
-   "unit": "kg",
-   "price": 24000,
-   "category": "cu-qua",
-   "query": "young pumpkin",
-   "image": "young-pumpkin",
-   "code": "HT142"
-  },
-  {
-   "name": "Rong nho",
-   "unit": "kg",
-   "price": 95000,
-   "category": "rau-la",
-   "query": "Caulerpa lentillifera",
-   "image": "caulerpa-lentillifera",
-   "code": "HT143"
-  },
-  {
-   "name": "Đậu hòa lan",
-   "unit": "kg",
-   "price": 145000,
-   "category": "cu-qua",
-   "query": "snow peas",
-   "image": "snow-peas",
-   "code": "HT144"
-  },
-  {
-   "name": "Cải ngồng",
-   "unit": "kg",
-   "price": 24000,
-   "category": "rau-la",
-   "query": "choy sum",
-   "image": "choy-sum",
-   "code": "HT145"
-  },
-  {
-   "name": "Củ dền",
-   "unit": "kg",
-   "price": 34000,
-   "category": "cu-qua",
-   "query": "beetroot",
-   "image": "beetroot",
-   "code": "HT146"
-  },
-  {
-   "name": "Củ nén",
-   "unit": "kg",
-   "price": 125000,
-   "category": "gia-vi",
-   "query": "shallots bulbs",
-   "image": "shallots-bulbs",
-   "code": "HT147"
-  },
-  {
-   "name": "Củ sắn",
-   "unit": "kg",
-   "price": 18000,
-   "category": "cu-qua",
-   "query": "jicama",
-   "image": "jicama",
-   "code": "HT148"
-  },
-  {
-   "name": "Giá sống",
-   "unit": "kg",
-   "price": 12000,
-   "category": "rau-la",
-   "query": "mung bean sprouts",
-   "image": "mung-bean-sprouts",
-   "code": "HT149"
-  },
-  {
-   "name": "Khoai lang tím",
-   "unit": "kg",
-   "price": 27000,
-   "category": "cu-qua",
-   "query": "purple sweet potato",
-   "image": "purple-sweet-potato",
-   "code": "HT150"
-  },
-  {
-   "name": "Muống bào",
-   "unit": "kg",
-   "price": 25000,
-   "category": "rau-la",
-   "query": "water spinach",
-   "image": "water-spinach",
-   "code": "HT151"
-  },
-  {
-   "name": "Nấm hải sản",
-   "unit": "kg",
-   "price": 47000,
-   "category": "nam",
-   "query": "brown beech mushrooms",
-   "image": "brown-beech-mushrooms",
-   "code": "HT152"
-  },
-  {
-   "name": "Nấm rơm",
-   "unit": "kg",
-   "price": 115000,
-   "category": "nam",
-   "query": "straw mushrooms",
-   "image": "straw-mushrooms",
-   "code": "HT153"
-  },
-  {
-   "name": "Nghệ tươi",
-   "unit": "kg",
-   "price": 120000,
-   "category": "gia-vi",
-   "query": "turmeric root",
-   "image": "turmeric-root",
-   "code": "HT154"
-  },
-  {
-   "name": "Nha đam tươi",
-   "unit": "kg",
-   "price": 22000,
-   "category": "cu-qua",
-   "query": "aloe vera leaves",
-   "image": "aloe-vera-leaves",
-   "code": "HT155"
-  },
-  {
-   "name": "Ớt xiêm xanh",
-   "unit": "kg",
-   "price": 75000,
-   "category": "gia-vi",
-   "query": "green chili peppers",
-   "image": "green-chili-peppers",
-   "code": "HT156"
-  },
-  {
-   "name": "Rau má (loại khác)",
-   "unit": "kg",
-   "price": 38000,
-   "category": "rau-la",
-   "query": "Centella asiatica",
-   "image": "centella-asiatica",
-   "code": "HT157"
-  },
-  {
-   "name": "Rau sống các loại",
-   "unit": "kg",
-   "price": 37000,
-   "category": "rau-la",
-   "query": "Vietnamese herbs",
-   "image": "vietnamese-herbs",
-   "code": "HT158"
-  },
-  {
-   "name": "Rau thơm thập cẩm",
-   "unit": "kg",
-   "price": 35000,
-   "category": "gia-vi",
-   "query": "Vietnamese herbs",
-   "image": "vietnamese-herbs",
-   "code": "HT159"
+   "image": "ht2-sa-cay",
+   "want": "ht2-sa-cay",
+   "note": "",
+   "code": "GT137"
   },
   {
    "name": "Sả xay",
    "unit": "kg",
-   "price": 15000,
-   "category": "gia-vi",
-   "query": "lemongrass",
-   "image": "lemongrass",
-   "code": "HT160"
+   "price": 13500,
+   "category": "so-che",
+   "image": "ht2-sa-bao",
+   "want": "ai-sa-xay",
+   "note": "",
+   "code": "GT138"
   },
   {
-   "name": "Tần ô",
+   "name": "Salad xoong Đà Lạt",
    "unit": "kg",
-   "price": 43000,
+   "price": 24000,
    "category": "rau-la",
-   "query": "shungiku",
-   "image": "shungiku",
-   "code": "HT161"
+   "image": "ht-xa-lach-xoong",
+   "want": "ht-xa-lach-xoong",
+   "note": "",
+   "code": "GT139"
   },
   {
-   "name": "Xà lách thủy tinh",
-   "unit": "kg",
-   "price": 59000,
-   "category": "rau-la",
-   "query": "butterhead lettuce",
-   "image": "butterhead-lettuce",
-   "code": "HT162"
-  },
-  {
-   "name": "Ổi nữ hoàng",
-   "unit": "kg",
-   "price": 23000,
-   "category": "trai-cay",
-   "query": "guava",
-   "image": "guava",
-   "code": "HT163"
-  },
-  {
-   "name": "Ổi Đài Loan",
-   "unit": "kg",
-   "price": 23000,
-   "category": "trai-cay",
-   "query": "guava",
-   "image": "guava",
-   "code": "HT164"
-  },
-  {
-   "name": "Xoài keo xanh",
-   "unit": "kg",
-   "price": 29000,
-   "category": "trai-cay",
-   "query": "unripe mangoes",
-   "image": "unripe-mangoes",
-   "code": "HT165"
-  },
-  {
-   "name": "Xoài cát Hòa Lộc",
-   "unit": "kg",
-   "price": 68000,
-   "category": "trai-cay",
-   "query": "mango",
-   "image": "mango",
-   "code": "HT166"
-  },
-  {
-   "name": "Xoài cát Hòa Lộc loại 2",
+   "name": "Salad xoong baby",
    "unit": "kg",
    "price": 65000,
-   "category": "trai-cay",
-   "query": "mango",
-   "image": "mango",
-   "code": "HT167"
+   "category": "rau-la",
+   "image": "ht2-cai-xoong",
+   "want": "ht2-cai-xoong",
+   "note": "",
+   "code": "GT140"
   },
   {
-   "name": "Xoài cát chu",
+   "name": "Su hào nguyên củ",
    "unit": "kg",
-   "price": 55000,
+   "price": 15500,
+   "category": "cu-qua",
+   "image": "kohlrabi",
+   "want": "ai-su-hao",
+   "note": "",
+   "code": "GT141"
+  },
+  {
+   "name": "Su hào gọt vỏ cắt cục, cắt sợi xào",
+   "unit": "kg",
+   "price": 25000,
+   "category": "so-che",
+   "image": "kohlrabi",
+   "want": "ai-su-hao-cat",
+   "note": "",
+   "code": "GT142"
+  },
+  {
+   "name": "Su su nguyên trái",
+   "unit": "kg",
+   "price": 10000,
+   "category": "cu-qua",
+   "image": "ht-su-su",
+   "want": "ht-su-su",
+   "note": "",
+   "code": "GT143"
+  },
+  {
+   "name": "Su su cắt sợi xào, cắt cục",
+   "unit": "kg",
+   "price": 15000,
+   "category": "so-che",
+   "image": "ht-su-su",
+   "want": "ai-su-su-cat",
+   "note": "",
+   "code": "GT144"
+  },
+  {
+   "name": "Tắc nguyên trái",
+   "unit": "kg",
+   "price": 17000,
+   "category": "gia-vi",
+   "image": "calamansi",
+   "want": "ai-tac",
+   "note": "",
+   "code": "GT145"
+  },
+  {
+   "name": "Tần ô nguyên",
+   "unit": "kg",
+   "price": 24000,
+   "category": "rau-la",
+   "image": "ht-tan-o",
+   "want": "ht-tan-o",
+   "note": "",
+   "code": "GT146"
+  },
+  {
+   "name": "Thơm nguyên trái (0,9–1,2 kg/trái)",
+   "unit": "kg",
+   "price": 18000,
    "category": "trai-cay",
-   "query": "mango",
-   "image": "mango",
-   "code": "HT168"
+   "image": "ht-thom",
+   "want": "ht-thom",
+   "note": "",
+   "code": "GT147"
+  },
+  {
+   "name": "Thơm gọt sạch",
+   "unit": "kg",
+   "price": 35000,
+   "category": "so-che",
+   "image": "ht-thom",
+   "want": "ai-thom-got",
+   "note": "",
+   "code": "GT148"
+  },
+  {
+   "name": "Tiêu xanh",
+   "unit": "kg",
+   "price": 125000,
+   "category": "gia-vi",
+   "image": "",
+   "want": "ai-tieu-xanh",
+   "note": "",
+   "code": "GT149"
+  },
+  {
+   "name": "Tiêu xay",
+   "unit": "kg",
+   "price": 205000,
+   "category": "gia-vi",
+   "image": "",
+   "want": "ai-tieu-xay",
+   "note": "",
+   "code": "GT150"
+  },
+  {
+   "name": "Tỏi lột vỏ",
+   "unit": "kg",
+   "price": 40000,
+   "category": "so-che",
+   "image": "peeled-garlic",
+   "want": "ai-toi-lot",
+   "note": "",
+   "code": "GT151"
+  },
+  {
+   "name": "Tỏi nguyên củ",
+   "unit": "kg",
+   "price": 39000,
+   "category": "gia-vi",
+   "image": "ht-toi",
+   "want": "ht-toi",
+   "note": "",
+   "code": "GT152"
+  },
+  {
+   "name": "Tỏi xay",
+   "unit": "kg",
+   "price": 41000,
+   "category": "so-che",
+   "image": "peeled-garlic",
+   "want": "ai-toi-xay",
+   "note": "",
+   "code": "GT153"
+  },
+  {
+   "name": "Chuối già Nam Mỹ chín vàng (10–12 trái/kg)",
+   "unit": "kg",
+   "price": 13500,
+   "category": "trai-cay",
+   "image": "ht-chuoi",
+   "want": "ht-chuoi",
+   "note": "Báo trước 3 ngày",
+   "code": "GT154"
+  },
+  {
+   "name": "Chuối cau (18–22 trái/kg)",
+   "unit": "kg",
+   "price": 15000,
+   "category": "trai-cay",
+   "image": "lady-finger-bananas",
+   "want": "ai-chuoi-cau",
+   "note": "Báo trước 3 ngày",
+   "code": "GT155"
+  },
+  {
+   "name": "Cam vắt nước (5–6 trái/kg)",
+   "unit": "kg",
+   "price": 13500,
+   "category": "trai-cay",
+   "image": "ht-cam",
+   "want": "ht-cam",
+   "note": "",
+   "code": "GT156"
+  },
+  {
+   "name": "Củ sắn non tráng miệng",
+   "unit": "kg",
+   "price": 13500,
+   "category": "trai-cay",
+   "image": "ht-cu-san",
+   "want": "ht-cu-san",
+   "note": "",
+   "code": "GT157"
   },
   {
    "name": "Bưởi da xanh",
    "unit": "kg",
-   "price": 45000,
+   "price": 36000,
    "category": "trai-cay",
-   "query": "pomelo",
-   "image": "pomelo",
-   "code": "HT169"
+   "image": "ht-buoi",
+   "want": "ht-buoi",
+   "note": "",
+   "code": "GT158"
   },
   {
-   "name": "Bưởi da xanh có cành loại 1",
-   "unit": "kg",
-   "price": 48000,
-   "category": "trai-cay",
-   "query": "pomelo",
-   "image": "pomelo",
-   "code": "HT170"
-  },
-  {
-   "name": "Dưa lưới",
-   "unit": "kg",
-   "price": 29000,
-   "category": "trai-cay",
-   "query": "cantaloupe",
-   "image": "cantaloupe",
-   "code": "HT171"
-  },
-  {
-   "name": "Dưa lưới hoàng kim",
-   "unit": "kg",
-   "price": 37000,
-   "category": "trai-cay",
-   "query": "golden melon",
-   "image": "golden-melon",
-   "code": "HT172"
-  },
-  {
-   "name": "Nhãn Thái",
-   "unit": "kg",
-   "price": 38000,
-   "category": "trai-cay",
-   "query": "longan",
-   "image": "longan",
-   "code": "HT173"
-  },
-  {
-   "name": "Cam sành loại 1",
-   "unit": "kg",
-   "price": 25000,
-   "category": "trai-cay",
-   "query": "Citrus nobilis",
-   "image": "citrus-nobilis",
-   "code": "HT174"
-  },
-  {
-   "name": "Cam sành loại 2",
-   "unit": "kg",
-   "price": 23000,
-   "category": "trai-cay",
-   "query": "Citrus nobilis",
-   "image": "citrus-nobilis",
-   "code": "HT175"
-  },
-  {
-   "name": "Dâu tây",
-   "unit": "kg",
-   "price": 145000,
-   "category": "trai-cay",
-   "query": "strawberries",
-   "image": "strawberries",
-   "code": "HT176"
-  },
-  {
-   "name": "Táo đỏ Trung Quốc",
-   "unit": "kg",
-   "price": 48000,
-   "category": "trai-cay",
-   "query": "red apples",
-   "image": "red-apples",
-   "code": "HT177"
-  },
-  {
-   "name": "Táo đỏ Gala loại 1",
-   "unit": "kg",
-   "price": 115000,
-   "category": "trai-cay",
-   "query": "gala apples",
-   "image": "gala-apples",
-   "code": "HT178"
-  },
-  {
-   "name": "Táo Envy loại 1",
-   "unit": "kg",
-   "price": 127000,
-   "category": "trai-cay",
-   "query": "red apples",
-   "image": "red-apples",
-   "code": "HT179"
-  },
-  {
-   "name": "Thơm trái nhỏ 0,8kg",
-   "unit": "kg",
-   "price": 18000,
-   "category": "trai-cay",
-   "query": "pineapple",
-   "image": "pineapple",
-   "code": "HT180"
-  },
-  {
-   "name": "Thơm trái lớn 1,2kg",
-   "unit": "kg",
-   "price": 22000,
-   "category": "trai-cay",
-   "query": "pineapple",
-   "image": "pineapple",
-   "code": "HT181"
-  },
-  {
-   "name": "Lê Hàn Quốc",
-   "unit": "kg",
-   "price": 58000,
-   "category": "trai-cay",
-   "query": "Asian pear",
-   "image": "asian-pear",
-   "code": "HT182"
-  },
-  {
-   "name": "Lê đường",
-   "unit": "kg",
-   "price": 34000,
-   "category": "trai-cay",
-   "query": "pears",
-   "image": "pears",
-   "code": "HT183"
-  },
-  {
-   "name": "Bơ sáp loại 1",
-   "unit": "kg",
-   "price": 54000,
-   "category": "trai-cay",
-   "query": "avocado",
-   "image": "avocado",
-   "code": "HT184"
-  },
-  {
-   "name": "Bơ sáp loại 2",
-   "unit": "kg",
-   "price": 50000,
-   "category": "trai-cay",
-   "query": "avocado",
-   "image": "avocado",
-   "code": "HT185"
-  },
-  {
-   "name": "Thanh long đỏ",
-   "unit": "kg",
-   "price": 23000,
-   "category": "trai-cay",
-   "query": "red dragon fruit",
-   "image": "red-dragon-fruit",
-   "code": "HT186"
-  },
-  {
-   "name": "Thanh long trắng",
-   "unit": "kg",
-   "price": 23000,
-   "category": "trai-cay",
-   "query": "dragon fruit",
-   "image": "dragon-fruit",
-   "code": "HT187"
-  },
-  {
-   "name": "Chanh dây",
-   "unit": "kg",
-   "price": 34000,
-   "category": "trai-cay",
-   "query": "passion fruit",
-   "image": "passion-fruit",
-   "code": "HT188"
-  },
-  {
-   "name": "Cam vàng",
-   "unit": "kg",
-   "price": 58000,
-   "category": "trai-cay",
-   "query": "oranges",
-   "image": "oranges",
-   "code": "HT189"
-  },
-  {
-   "name": "Nho Mỹ xanh",
-   "unit": "kg",
-   "price": 175000,
-   "category": "trai-cay",
-   "query": "green grapes",
-   "image": "green-grapes",
-   "code": "HT190"
-  },
-  {
-   "name": "Nho Mỹ đỏ",
-   "unit": "kg",
-   "price": 165000,
-   "category": "trai-cay",
-   "query": "red grapes",
-   "image": "red-grapes",
-   "code": "HT191"
-  },
-  {
-   "name": "Nho đen",
-   "unit": "kg",
-   "price": 170000,
-   "category": "trai-cay",
-   "query": "black grapes",
-   "image": "black-grapes",
-   "code": "HT192"
-  },
-  {
-   "name": "Cóc non",
-   "unit": "kg",
-   "price": 18000,
-   "category": "trai-cay",
-   "query": "Spondias dulcis",
-   "image": "spondias-dulcis",
-   "code": "HT193"
-  },
-  {
-   "name": "Chuối cau",
-   "unit": "kg",
-   "price": 18000,
-   "category": "trai-cay",
-   "query": "lady finger bananas",
-   "image": "lady-finger-bananas",
-   "code": "HT194"
-  },
-  {
-   "name": "Chuối sứ",
-   "unit": "kg",
-   "price": 16000,
-   "category": "trai-cay",
-   "query": "Saba banana",
-   "image": "saba-banana",
-   "code": "HT195"
-  },
-  {
-   "name": "Chuối già",
-   "unit": "kg",
-   "price": 16000,
-   "category": "trai-cay",
-   "query": "bananas",
-   "image": "bananas",
-   "code": "HT196"
-  },
-  {
-   "name": "Đu đủ chín",
+   "name": "Dưa lưới (từ 1 kg/trái)",
    "unit": "kg",
    "price": 28000,
    "category": "trai-cay",
-   "query": "papaya",
-   "image": "papaya",
-   "code": "HT197"
+   "image": "ht-dua-luoi",
+   "want": "ht-dua-luoi",
+   "note": "",
+   "code": "GT159"
   },
   {
-   "name": "Đu đủ xanh",
+   "name": "Dưa hấu Long An chín đỏ (từ 1,8 kg/trái)",
+   "unit": "kg",
+   "price": 13500,
+   "category": "trai-cay",
+   "image": "ht-dua-hau",
+   "want": "ht-dua-hau",
+   "note": "",
+   "code": "GT160"
+  },
+  {
+   "name": "Nhãn Thái, nhãn to",
+   "unit": "kg",
+   "price": 42000,
+   "category": "trai-cay",
+   "image": "ht-nhan",
+   "want": "ht-nhan",
+   "note": "",
+   "code": "GT161"
+  },
+  {
+   "name": "Mận đá (14–16 trái/kg)",
+   "unit": "kg",
+   "price": 26000,
+   "category": "trai-cay",
+   "image": "ht-man",
+   "want": "ht-man",
+   "note": "",
+   "code": "GT162"
+  },
+  {
+   "name": "Táo Phan Rang (18–22 trái/kg)",
+   "unit": "kg",
+   "price": 20000,
+   "category": "trai-cay",
+   "image": "ziziphus-mauritiana-fruit",
+   "want": "ai-tao-phan-rang",
+   "note": "",
+   "code": "GT163"
+  },
+  {
+   "name": "Thanh long ruột trắng (4–6 trái/kg)",
+   "unit": "kg",
+   "price": null,
+   "category": "trai-cay",
+   "image": "ht2-thanh-long-trang",
+   "want": "ht2-thanh-long-trang",
+   "note": "",
+   "code": "GT164"
+  },
+  {
+   "name": "Ổi Đài Loan ruột trắng (4–6 trái/kg)",
+   "unit": "kg",
+   "price": 14000,
+   "category": "trai-cay",
+   "image": "ht-oi",
+   "want": "ht-oi",
+   "note": "",
+   "code": "GT165"
+  },
+  {
+   "name": "Quýt Thái (12–16 trái/kg)",
+   "unit": "kg",
+   "price": null,
+   "category": "trai-cay",
+   "image": "ht-quyt",
+   "want": "ht-quyt",
+   "note": "Báo trước 2 ngày",
+   "code": "GT166"
+  },
+  {
+   "name": "Xoài xanh",
+   "unit": "kg",
+   "price": 16500,
+   "category": "trai-cay",
+   "image": "",
+   "want": "ai-xoai-xanh",
+   "note": "",
+   "code": "GT167"
+  },
+  {
+   "name": "Xoài chín",
+   "unit": "kg",
+   "price": 32000,
+   "category": "trai-cay",
+   "image": "ht-xoai",
+   "want": "ht-xoai",
+   "note": "Báo trước 2 ngày",
+   "code": "GT168"
+  },
+  {
+   "name": "Đậu hũ trắng (miếng)",
+   "unit": "miếng",
+   "price": 3000,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-dau-hu-trang",
+   "note": "",
+   "code": "GT169"
+  },
+  {
+   "name": "Đậu hũ viên",
+   "unit": "kg",
+   "price": 37000,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-dau-hu-vien",
+   "note": "",
+   "code": "GT170"
+  },
+  {
+   "name": "Đậu hũ trứng (cây)",
+   "unit": "cây",
+   "price": 15000,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-dau-hu-trung",
+   "note": "",
+   "code": "GT171"
+  },
+  {
+   "name": "Đậu hũ trắng (cây)",
+   "unit": "cây",
+   "price": 12000,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-dau-hu-cay",
+   "note": "",
+   "code": "GT172"
+  },
+  {
+   "name": "Bún tươi",
+   "unit": "kg",
+   "price": 11000,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-bun-tuoi",
+   "note": "",
+   "code": "GT173"
+  },
+  {
+   "name": "Bánh phở",
+   "unit": "kg",
+   "price": 11500,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-banh-pho",
+   "note": "",
+   "code": "GT174"
+  },
+  {
+   "name": "Bún bò",
+   "unit": "kg",
+   "price": 11000,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-bun-bo",
+   "note": "",
+   "code": "GT175"
+  },
+  {
+   "name": "Mì Quảng",
    "unit": "kg",
    "price": 12000,
-   "category": "trai-cay",
-   "query": "green papaya",
-   "image": "green-papaya",
-   "code": "HT198"
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-mi-quang",
+   "note": "",
+   "code": "GT176"
   },
   {
-   "name": "Chuối xanh",
-   "unit": "kg",
-   "price": 18000,
-   "category": "trai-cay",
-   "query": "green bananas",
-   "image": "green-bananas",
-   "code": "HT199"
-  },
-  {
-   "name": "Khế chua",
-   "unit": "kg",
-   "price": 32000,
-   "category": "trai-cay",
-   "query": "carambola",
-   "image": "carambola",
-   "code": "HT200"
-  },
-  {
-   "name": "Mãng cầu gai",
-   "unit": "kg",
-   "price": 75000,
-   "category": "trai-cay",
-   "query": "soursop",
-   "image": "soursop",
-   "code": "HT201"
-  },
-  {
-   "name": "Dưa hấu",
-   "unit": "kg",
-   "price": 16000,
-   "category": "trai-cay",
-   "query": "watermelon",
-   "image": "watermelon",
-   "code": "HT202"
-  },
-  {
-   "name": "Hồng giòn",
+   "name": "Bánh hỏi",
    "unit": "kg",
    "price": 22000,
-   "category": "trai-cay",
-   "query": "persimmon",
-   "image": "persimmon",
-   "code": "HT203"
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-banh-hoi",
+   "note": "",
+   "code": "GT177"
   },
   {
-   "name": "Kiwi",
+   "name": "Bánh ướt",
    "unit": "kg",
-   "price": 165000,
-   "category": "trai-cay",
-   "query": "kiwifruit",
-   "image": "kiwifruit",
-   "code": "HT204"
+   "price": 14000,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-banh-uot",
+   "note": "",
+   "code": "GT178"
   },
   {
-   "name": "Quýt",
-   "unit": "kg",
-   "price": 32000,
-   "category": "trai-cay",
-   "query": "mandarin oranges",
-   "image": "mandarin-oranges",
-   "code": "HT205"
+   "name": "Bánh mì",
+   "unit": "ổ",
+   "price": 4000,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-banh-mi",
+   "note": "",
+   "code": "GT179"
   },
   {
-   "name": "Táo xanh VN",
+   "name": "Bánh canh bột lọc",
    "unit": "kg",
-   "price": 27000,
-   "category": "trai-cay",
-   "query": "Ziziphus mauritiana fruit",
-   "image": "ziziphus-mauritiana-fruit",
-   "code": "HT206"
+   "price": 11500,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-banh-canh-bot-loc",
+   "note": "",
+   "code": "GT180"
+  },
+  {
+   "name": "Bánh canh bột gạo",
+   "unit": "kg",
+   "price": 16500,
+   "category": "dau-hu-bun",
+   "image": "",
+   "want": "ai-banh-canh-bot-gao",
+   "note": "",
+   "code": "GT181"
+  },
+  {
+   "name": "Trứng gà",
+   "unit": "trái",
+   "price": 2800,
+   "category": "trung",
+   "image": "",
+   "want": "ai-trung-ga",
+   "note": "",
+   "code": "GT182"
+  },
+  {
+   "name": "Trứng vịt",
+   "unit": "trái",
+   "price": 3000,
+   "category": "trung",
+   "image": "",
+   "want": "ai-trung-vit",
+   "note": "",
+   "code": "GT183"
+  },
+  {
+   "name": "Trứng cút lột vỏ",
+   "unit": "trái",
+   "price": 850,
+   "category": "trung",
+   "image": "",
+   "want": "ai-trung-cut",
+   "note": "",
+   "code": "GT184"
+  },
+  {
+   "name": "Trứng bách thảo",
+   "unit": "trái",
+   "price": 5800,
+   "category": "trung",
+   "image": "",
+   "want": "ai-trung-bach-thao",
+   "note": "",
+   "code": "GT185"
+  },
+  {
+   "name": "Trứng muối",
+   "unit": "trái",
+   "price": 5800,
+   "category": "trung",
+   "image": "",
+   "want": "ai-trung-muoi",
+   "note": "",
+   "code": "GT186"
+  },
+  {
+   "name": "Gạo Sóc tơi xốp",
+   "unit": "kg",
+   "price": 14000,
+   "category": "gao",
+   "image": "",
+   "want": "ai-gao-soc",
+   "note": "",
+   "code": "GT187"
+  },
+  {
+   "name": "Gạo dẻo Đài Thơm Mộc",
+   "unit": "kg",
+   "price": 15000,
+   "category": "gao",
+   "image": "",
+   "want": "ai-gao-dai-thom",
+   "note": "",
+   "code": "GT188"
   }
  ]
 }
