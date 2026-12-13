@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh2",
+ "version": "gia-t1-2026-12-13-anh3",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1201,12 +1201,12 @@
    "code": "GT116"
   },
   {
-   "name": "Ớt sim xanh",
+   "name": "Ớt xiêm xanh",
    "unit": "kg",
    "price": 75000,
    "category": "gia-vi",
-   "image": "green-chili-peppers",
-   "want": "ai-ot-sim-xanh",
+   "image": "up-ot-xiem-xanh",
+   "want": "up-ot-xiem-xanh",
    "note": "",
    "code": "GT117"
   },
