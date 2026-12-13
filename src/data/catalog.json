@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh126",
+ "version": "gia-t1-2026-12-13-anh127",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1585,8 +1585,8 @@
    "unit": "kg",
    "price": 15000,
    "category": "trai-cay",
-   "image": "lady-finger-bananas",
-   "want": "ai-chuoi-cau",
+   "image": "up-chuoi-cau",
+   "want": "up-chuoi-cau",
    "note": "Báo trước 3 ngày",
    "code": "GT155"
   },
