@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh12",
+ "version": "gia-t1-2026-12-13-anh13",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1035,8 +1035,8 @@
    "unit": "kg",
    "price": 55000,
    "category": "nam",
-   "image": "ht2-nam-dui-ga",
-   "want": "ai-nam-dui-ga-cat",
+   "image": "up-nam-dui-ga-cat",
+   "want": "up-nam-dui-ga-cat",
    "note": "",
    "code": "GT100"
   },
