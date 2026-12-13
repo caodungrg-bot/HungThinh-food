@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh26",
+ "version": "gia-t1-2026-12-13-anh27",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -245,8 +245,8 @@
    "unit": "kg",
    "price": 135000,
    "category": "rau-la",
-   "image": "telosma-cordata",
-   "want": "ai-bong-thien-ly",
+   "image": "up-bong-thien-ly",
+   "want": "up-bong-thien-ly",
    "note": "",
    "code": "GT021"
   },
