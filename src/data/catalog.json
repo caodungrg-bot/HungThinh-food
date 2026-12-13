@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh45",
+ "version": "gia-t1-2026-12-13-anh46",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1275,8 +1275,8 @@
    "unit": "kg",
    "price": 22000,
    "category": "rau-la",
-   "image": "sauropus-androgynus",
-   "want": "ai-rau-ngot",
+   "image": "up-rau-ngot",
+   "want": "up-rau-ngot",
    "note": "",
    "code": "GT124"
   },
