@@ -1,5 +1,5 @@
 {
- "version": "gia-t1-2026-12-13-anh6",
+ "version": "gia-t1-2026-12-13-anh7",
  "source": "Copy of Giá nông sản T1.xlsx",
  "categories": [
   [
@@ -1155,8 +1155,8 @@
    "unit": "kg",
    "price": 48000,
    "category": "gia-vi",
-   "image": "red-chili-peppers",
-   "want": "ai-ot-ba-tri",
+   "image": "up-ot-ba-tri",
+   "want": "up-ot-ba-tri",
    "note": "",
    "code": "GT112"
   },
