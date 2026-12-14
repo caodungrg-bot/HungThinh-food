@@ -18,6 +18,7 @@
     <a href="/admin/nhap-excel" <%- path.startsWith('/nhap-excel') ? 'aria-current="page"' : '' %>>Nhập Excel</a>
     <a href="/admin/mat-hang" <%- path.startsWith('/mat-hang') ? 'aria-current="page"' : '' %>>Mặt hàng</a>
     <a href="/admin/don-hang" <%- path.startsWith('/don-hang') ? 'aria-current="page"' : '' %>>Đơn hàng<% if (typeof newOrders !== 'undefined' && newOrders) { %> <span class="badge"><%= newOrders %></span><% } %></a>
+    <a href="/admin/danh-gia" <%- path.startsWith('/danh-gia') ? 'aria-current="page"' : '' %>>Đánh giá<% if (typeof newReviews !== 'undefined' && newReviews) { %> <span class="badge"><%= newReviews %></span><% } %></a>
     <a href="/admin/tin-nhan" <%- path.startsWith('/tin-nhan') ? 'aria-current="page"' : '' %>>Khách liên hệ<% if (unread) { %> <span class="badge"><%= unread %></span><% } %></a>
     <a href="/admin/slider" <%- path.startsWith('/slider') ? 'aria-current="page"' : '' %>>Ảnh đầu trang</a>
     <a href="/admin/cai-dat" <%- path.startsWith('/cai-dat') ? 'aria-current="page"' : '' %>>Cửa hàng</a>

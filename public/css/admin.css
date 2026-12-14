@@ -110,3 +110,9 @@ form.inline { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; m
 .orders .order-items thead th { position: static; }
 .orders .order-items tfoot th { background: var(--paper, #f6f6f2); }
 .orders form.inline { display: flex; gap: .5rem; flex-wrap: wrap; }
+.rv-stars { color: #E8A317; letter-spacing: 1px; }
+.rv-stars span { color: #D5DBD6; }
+.rv-reply-form { display: grid; gap: .4rem; margin-top: .75rem; max-width: 640px; }
+.rv-reply-form label { display: grid; gap: .3rem; font-size: .9rem; color: var(--muted); }
+.rv-reply-form textarea { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .6rem; }
+.rv-reply-form .btn-lite { justify-self: start; }

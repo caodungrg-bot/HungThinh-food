@@ -53,6 +53,19 @@ CREATE TABLE IF NOT EXISTS messages (
   is_read INTEGER NOT NULL DEFAULT 0
 );
 
+-- Đánh giá của khách cho từng mặt hàng. status: 0 chờ duyệt, 1 đang hiện, 2 đã ẩn
+CREATE TABLE IF NOT EXISTS reviews (
+  id INTEGER PRIMARY KEY,
+  product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  rating INTEGER NOT NULL,
+  body TEXT NOT NULL DEFAULT '',
+  reply TEXT NOT NULL DEFAULT '',
+  status INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_reviews_product ON reviews(product_id, status);
+
 CREATE TABLE IF NOT EXISTS slides (
   id INTEGER PRIMARY KEY,
   image TEXT NOT NULL,
@@ -239,7 +252,21 @@ function orders({ day } = {}) {
 
 function orderByCode(code) { return parseOrder(db.prepare('SELECT * FROM orders WHERE code = ?').get(code)); }
 
+// ---------- Đánh giá mặt hàng ----------
+function addReview({ productId, name, rating, body }) {
+  db.prepare('INSERT INTO reviews(product_id, name, rating, body, created_at) VALUES (?,?,?,?,?)')
+    .run(productId, name, rating, body, new Date().toISOString());
+}
+function reviewsOf(productId) {
+  return db.prepare('SELECT * FROM reviews WHERE product_id = ? AND status = 1 ORDER BY created_at DESC LIMIT 100').all(productId);
+}
+function reviewStats(productId) {
+  const r = db.prepare('SELECT COUNT(*) AS n, AVG(rating) AS avg FROM reviews WHERE product_id = ? AND status = 1').get(productId);
+  return { n: r.n, avg: r.n ? Math.round(r.avg * 10) / 10 : 0 };
+}
+
 module.exports = {
+  addReview, reviewsOf, reviewStats,
   createOrder, orders, orderByCode,
   db, DB_FILE, DATA_DIR, UPLOAD_DIR, tx, categories, slides, getSettings, saveSettings, DEFAULT_SETTINGS,
   latestPriceDate, board, lastUpdatedAt, productBySlug, history, savePrices, upsertPriceStmt,

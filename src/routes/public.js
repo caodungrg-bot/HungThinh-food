@@ -93,7 +93,30 @@ router.get('/bang-gia/:slug', (req, res, next) => {
   const nav = same.length > 1 && at >= 0
     ? { prev: same[(at - 1 + same.length) % same.length], next: same[(at + 1) % same.length], pos: at + 1, total: same.length }
     : null;
-  res.render('product', { p, row, hist, stats, related, nav, date, credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay, chợ đầu mối Thủ Đức` });
+  const reviews = db.reviewsOf(p.id);
+  const rstats = db.reviewStats(p.id);
+  const rv = req.query['danh-gia'];
+  res.render('product', { p, row, hist, stats, related, nav, date, reviews, rstats, reviewSent: rv === 'ok', reviewError: rv === 'loi', credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay, chợ đầu mối Thủ Đức` });
+});
+
+// Khách gửi đánh giá: lưu ở trạng thái chờ duyệt, cửa hàng duyệt trong trang quản trị rồi mới hiện
+const reviewHits = new Map(); // ip -> {n, t}: tối đa 5 đánh giá / giờ / IP
+router.post('/bang-gia/:slug/danh-gia', (req, res, next) => {
+  const p = db.productBySlug(req.params.slug);
+  if (!p || !p.active) return next();
+  const back = `/bang-gia/${p.slug}`;
+  if (req.body.website) return res.redirect(`${back}?danh-gia=ok#danh-gia`); // bẫy spam
+  const name = String(req.body.name || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const body = String(req.body.body || '').replace(/\r\n/g, '\n').trim().slice(0, 1500);
+  const rating = Number(req.body.rating);
+  if (!name || !Number.isInteger(rating) || rating < 1 || rating > 5) return res.redirect(`${back}?danh-gia=loi#danh-gia`);
+  const now = Date.now();
+  const h = reviewHits.get(req.ip) || { n: 0, t: now };
+  if (now - h.t > 60 * 60 * 1000) { h.n = 0; h.t = now; }
+  if (h.n >= 5) return res.redirect(`${back}?danh-gia=ok#danh-gia`);
+  h.n++; reviewHits.set(req.ip, h);
+  db.addReview({ productId: p.id, name, rating, body });
+  res.redirect(`${back}?danh-gia=ok#danh-gia`);
 });
 
 router.get('/nguon-anh', (req, res) => {

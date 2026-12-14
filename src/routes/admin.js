@@ -40,6 +40,7 @@ router.post('/dang-xuat', (req, res) => { auth.logout(res); res.redirect('/admin
 router.use((req, res, next) => {
   res.locals.unread = db.db.prepare('SELECT COUNT(*) AS n FROM messages WHERE is_read = 0').get().n;
   res.locals.newOrders = db.db.prepare('SELECT COUNT(*) AS n FROM orders WHERE is_done = 0').get().n;
+  res.locals.newReviews = db.db.prepare('SELECT COUNT(*) AS n FROM reviews WHERE status = 0').get().n;
   res.locals.flash = req.query.ok || null;
   next();
 });
@@ -193,6 +194,22 @@ router.post('/mat-hang', imgUpload.single('photo'), async (req, res) => {
 });
 
 // ---------- Tin nhắn ----------
+router.get('/danh-gia', (req, res) => {
+  const rows = db.db.prepare(`SELECT r.*, p.name AS product_name, p.slug AS product_slug FROM reviews r
+    JOIN products p ON p.id = r.product_id ORDER BY (r.status = 0) DESC, r.created_at DESC LIMIT 500`).all();
+  res.render('admin/reviews', { title: 'Đánh giá của khách', rows });
+});
+
+router.post('/danh-gia/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const a = req.body.action;
+  if (a === 'delete') db.db.prepare('DELETE FROM reviews WHERE id = ?').run(id);
+  else if (a === 'show') db.db.prepare('UPDATE reviews SET status = 1 WHERE id = ?').run(id);
+  else if (a === 'hide') db.db.prepare('UPDATE reviews SET status = 2 WHERE id = ?').run(id);
+  else if (a === 'reply') db.db.prepare('UPDATE reviews SET reply = ? WHERE id = ?').run(String(req.body.reply || '').trim().slice(0, 1500), id);
+  res.redirect('/admin/danh-gia#r' + id);
+});
+
 router.get('/tin-nhan', (req, res) => {
   const rows = db.db.prepare('SELECT * FROM messages ORDER BY created_at DESC LIMIT 300').all();
   res.render('admin/messages', { title: 'Khách liên hệ', rows });

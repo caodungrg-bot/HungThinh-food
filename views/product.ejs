@@ -14,6 +14,13 @@
     priceValidUntil: u.addDays(row.price_date || u.todayVN(), 7),
     seller: { '@id': baseUrl + '/#cuahang' },
   };
+  if (rstats.n) {
+    _ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: rstats.avg, reviewCount: rstats.n, bestRating: 5, worstRating: 1 };
+    _ld.review = reviews.slice(0, 5).map(function (r) { return {
+      '@type': 'Review', author: { '@type': 'Person', name: r.name }, datePublished: r.created_at.slice(0, 10),
+      reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 }, reviewBody: r.body || undefined,
+    }; });
+  }
 %><%- include('partials/head', {
   description: 'Giá ' + p.name.toLowerCase() + ' hôm nay tại chợ đầu mối Thủ Đức: ' + (_price ? u.fmtMoney(_price) + ' đ/' + p.unit : 'liên hệ để báo giá') + '. Bán sỉ, lẻ; xem biểu đồ giá 30 ngày và đặt hàng qua Zalo, giao tận nơi TP.HCM.',
   ogImage: p.image ? u.img(p.image, 'm') : '', ogType: 'product', ld: _ld,
@@ -91,6 +98,44 @@
     </dl>
     <% } %>
   </div>
+  </div>
+</section>
+
+<section class="wrap reviews" id="danh-gia" aria-labelledby="rv-title">
+  <div class="rv-head">
+    <h2 id="rv-title">Đánh giá và bình luận</h2>
+    <% if (rstats.n) { %>
+    <p class="rv-score"><b><%= String(rstats.avg).replace('.', ',') %></b><span class="stars s<%= Math.round(rstats.avg * 2) %>" role="img" aria-label="<%= String(rstats.avg).replace('.', ',') %> trên 5 sao"></span><span class="muted"><%= rstats.n %> đánh giá</span></p>
+    <% } %>
+  </div>
+  <div class="rv-grid">
+    <div class="rv-list">
+      <% if (!reviews.length) { %>
+      <p class="rv-empty">Chưa có đánh giá nào cho <%= p.name.toLowerCase() %>. Bạn đã mua món này? Hãy chia sẻ cảm nhận để khách khác tham khảo.</p>
+      <% } %>
+      <% reviews.forEach(function (r) { %>
+      <article class="rv-item">
+        <header><b><%= r.name %></b><span class="stars sm s<%= r.rating * 2 %>" role="img" aria-label="<%= r.rating %> trên 5 sao"></span><time class="muted" datetime="<%= r.created_at %>"><%= u.fmtDate(u.todayVN(new Date(r.created_at))) %></time></header>
+        <% if (r.body) { %><p><%= r.body %></p><% } %>
+        <% if (r.reply) { %><p class="rv-reply"><b>Hưng Thịnh Food trả lời:</b> <%= r.reply %></p><% } %>
+      </article>
+      <% }) %>
+    </div>
+    <form class="form rv-form" method="post" action="/bang-gia/<%= p.slug %>/danh-gia">
+      <h3>Viết đánh giá</h3>
+      <% if (reviewSent) { %><p class="notice ok" role="status">Cảm ơn bạn đã đánh giá. Đánh giá sẽ hiện sau khi cửa hàng duyệt.</p><% } %>
+      <% if (reviewError) { %><p class="notice err" role="alert">Hãy nhập tên và chọn số sao trước khi gửi.</p><% } %>
+      <fieldset class="rate">
+        <legend>Chấm điểm</legend>
+        <div class="rate-in">
+          <% [5, 4, 3, 2, 1].forEach(function (n) { %><input type="radio" name="rating" id="rate-<%= n %>" value="<%= n %>" required><label for="rate-<%= n %>" title="<%= n %> sao"><span class="sr"><%= n %> sao</span></label><% }) %>
+        </div>
+      </fieldset>
+      <label>Tên của bạn<input name="name" required maxlength="80" autocomplete="name" placeholder="Ví dụ: Chị Lan, quán cơm Quận 7"></label>
+      <label>Bình luận<textarea name="body" rows="4" maxlength="1500" placeholder="Hàng có tươi không, giao có đúng giờ không..."></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn-primary" type="submit">Gửi đánh giá</button>
+    </form>
   </div>
 </section>
 

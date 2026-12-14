@@ -1,0 +1,29 @@
+<%- include('_head') %>
+<div class="a-head"><div><h1>Đánh giá của khách</h1><p class="muted">Đánh giá khách gửi ở trang từng mặt hàng. Đánh giá mới chờ bạn bấm "Hiện trên web" rồi mới hiện cho mọi người xem.</p></div></div>
+<% if (!rows.length) { %><p class="a-card muted">Chưa có đánh giá nào. Khi khách gửi đánh giá ở trang mặt hàng, đánh giá sẽ hiện ở đây để bạn duyệt.</p><% } %>
+<ul class="msgs">
+<% rows.forEach(function (r) { var st = ['Chờ duyệt', 'Đang hiện', 'Đã ẩn'][r.status] || ''; %>
+  <li class="a-card <%= r.status === 0 ? 'unread' : 'read' %>" id="r<%= r.id %>">
+    <div class="msg-head">
+      <b><%= r.name %></b>
+      <span class="rv-stars" aria-label="<%= r.rating %> trên 5 sao"><%= '★'.repeat(r.rating) %><span><%= '★'.repeat(5 - r.rating) %></span></span>
+      <a href="/bang-gia/<%= r.product_slug %>#danh-gia" target="_blank" rel="noopener"><%= r.product_name %></a>
+      <span class="tag <%= r.status === 1 ? 'ok' : '' %>"><%= st %></span>
+      <span class="muted"><%= u.fmtTime(r.created_at) %>, <%= u.fmtDate(u.todayVN(new Date(r.created_at))) %></span>
+    </div>
+    <% if (r.body) { %><p><%= r.body %></p><% } %>
+    <form method="post" action="/admin/danh-gia/<%= r.id %>" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <% if (r.status !== 1) { %><button class="btn-lite" name="action" value="show">Hiện trên web</button><% } %>
+      <% if (r.status === 1 || r.status === 0) { %><button class="btn-lite" name="action" value="hide">Ẩn</button><% } %>
+      <button class="btn-lite danger" name="action" value="delete" data-confirm="Xóa đánh giá của <%= r.name %>?">Xóa</button>
+    </form>
+    <form method="post" action="/admin/danh-gia/<%= r.id %>" class="rv-reply-form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>Trả lời khách (hiện dưới đánh giá)<textarea name="reply" rows="2" maxlength="1500"><%= r.reply %></textarea></label>
+      <button class="btn-lite" name="action" value="reply">Lưu trả lời</button>
+    </form>
+  </li>
+<% }) %>
+</ul>
+<%- include('_foot') %>
