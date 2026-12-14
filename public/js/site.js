@@ -220,3 +220,26 @@
   });
   play();
 })();
+
+/* Trang mặt hàng: phím ← → và vuốt trên ảnh để qua mặt hàng trước / sau */
+(function () {
+  var prev = document.querySelector('[data-nav-prev]');
+  var next = document.querySelector('[data-nav-next]');
+  if (!prev || !next) return;
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (document.querySelector('dialog[open]')) return;
+    if (e.key === 'ArrowLeft') location.href = prev.href;
+    if (e.key === 'ArrowRight') location.href = next.href;
+  });
+  var wrap = prev.closest('.photo-wrap');
+  var x0 = null, y0 = null;
+  wrap.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  wrap.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) location.href = (dx < 0 ? next : prev).href;
+  });
+})();

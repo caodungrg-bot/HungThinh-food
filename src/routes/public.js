@@ -87,7 +87,13 @@ router.get('/bang-gia/:slug', (req, res, next) => {
     avg30: Math.round(last30.reduce((a, b) => a + b, 0) / last30.length),
   } : null;
   const related = db.board(date).filter((r) => r.category_id === p.category_id && r.id !== p.id).slice(0, 6);
-  res.render('product', { p, row, hist, stats, related, date, credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay, chợ đầu mối Thủ Đức` });
+  // mặt hàng trước / sau trong cùng nhóm (đi vòng)
+  const same = db.board(date).filter((r) => r.category_id === p.category_id);
+  const at = same.findIndex((r) => r.id === p.id);
+  const nav = same.length > 1 && at >= 0
+    ? { prev: same[(at - 1 + same.length) % same.length], next: same[(at + 1) % same.length], pos: at + 1, total: same.length }
+    : null;
+  res.render('product', { p, row, hist, stats, related, nav, date, credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay, chợ đầu mối Thủ Đức` });
 });
 
 router.get('/nguon-anh', (req, res) => {

@@ -62,7 +62,14 @@
   <div class="product-side">
   <% if (p.image) { %>
   <figure class="product-photo">
-    <img src="<%= u.img(p.image, 'm') %>" alt="<%= p.name %> (ảnh minh họa)" width="1200" height="900">
+    <div class="photo-wrap">
+      <img src="<%= u.img(p.image, 'm') %>" alt="<%= p.name %> (ảnh minh họa)" width="1200" height="900">
+      <% if (nav) { %>
+      <a class="photo-nav prev" href="/bang-gia/<%= nav.prev.slug %>" rel="prev" data-nav-prev title="<%= nav.prev.name %>" aria-label="Mặt hàng trước: <%= nav.prev.name %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <a class="photo-nav next" href="/bang-gia/<%= nav.next.slug %>" rel="next" data-nav-next title="<%= nav.next.name %>" aria-label="Mặt hàng tiếp theo: <%= nav.next.name %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <span class="photo-count"><%= nav.pos %>/<%= nav.total %> <%= p.category_name.toLowerCase() %></span>
+      <% } %>
+    </div>
     <figcaption>Ảnh minh họa<% if (credit) { %>: <a href="<%= credit.page %>" target="_blank" rel="noopener"><%= credit.artist || 'Wikimedia Commons' %></a>, <%= credit.license %><% } %></figcaption>
   </figure>
   <% } %>
