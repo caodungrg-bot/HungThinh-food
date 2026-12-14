@@ -39,7 +39,7 @@ router.get('/', (req, res) => {
   let slides = db.slides().map((s) => ({ ...s, wide: `${s.image}-l.webp`, tall: `${s.image}-p.webp` }));
   if (!slides.length) {
     const text = {
-      'rau-la': ['Rau xanh lấy mỗi đêm tại chợ đầu mối Thủ Đức', 'Nhặt theo từng đơn, giao tận bếp trước 7 giờ sáng'],
+      'rau-la': ['Rau xanh lấy mỗi đêm tại chợ đầu mối Thủ Đức', 'Nhặt theo từng đơn, giao tận bếp trong buổi sáng'],
       'cu-qua': ['Củ quả Đà Lạt và miền Tây, đơn giá cập nhật mỗi ngày', `Hơn ${Math.floor(ctx.rows.length / 10) * 10} mặt hàng cho nhà hàng, bếp ăn và gia đình`],
       'trai-cay': ['Trái cây tươi cho quán, tiệc và gia đình', 'Xem đơn giá hôm nay, đặt hàng qua Zalo'],
     };
