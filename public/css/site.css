@@ -387,9 +387,7 @@ span.ribbon-more { color: var(--muted); font-weight: 400; }
 .ship-points h3 { color: var(--green-800); margin-bottom: .3rem; }
 .ship-points p { color: var(--muted); font-size: .94rem; margin: 0; }
 .ship-map { padding-bottom: 3rem; }
-.ship-map-img { display: block; border-radius: var(--r); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
-.ship-map-img img { width: 100%; height: auto; }
-.ship-areas { margin-top: 1.5rem; }
+.ship-areas { margin-top: .5rem; }
 .ship-areas ul { list-style: none; margin: .5rem 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .ship-areas li { background: var(--leaf); color: var(--green-800); font-weight: 600; padding: .35rem .85rem; border-radius: 999px; font-size: .92rem; }
 .ship-areas p { color: var(--muted); }
