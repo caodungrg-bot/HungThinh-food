@@ -313,7 +313,7 @@ span.ribbon-more { color: var(--muted); font-weight: 400; }
 .product-price .per { color: var(--muted); margin-left: .25rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .product-photo { margin: 0; }
-.product-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); background: var(--leaf); }
+.product-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); background: var(--leaf); }
 .product-photo figcaption { font-size: .8rem; color: var(--muted); margin-top: .4rem; }
 .product-photo figcaption a { color: var(--muted); }
 .chart-card { background: var(--white); border-radius: var(--r); box-shadow: 0 0 0 1px var(--line); padding: 1.25rem 1.5rem; }
