@@ -99,6 +99,7 @@ const DEFAULT_SETTINGS = {
   hours: 'Nhận đơn 7:00 – 24:00, giao hàng 0:00 – 12:00, hoạt động 24/7',
   wholesale_note: 'Đơn giá tham khảo theo báo giá của Hưng Thịnh Food, có thể thay đổi theo giá chợ. Liên hệ để có giá theo số lượng và điều kiện công nợ.',
   map_query: 'Số 141 Quốc Lộ 1A, Phường Tam Bình, Thành Phố Hồ Chí Minh',
+  google_verify: '',
 };
 
 // Đổi giờ làm việc cũ (nếu chưa từng sửa trong trang quản trị) sang giờ mới
@@ -112,6 +113,11 @@ function getSettings() {
 }
 
 function saveSettings(obj) {
+  // Mã Google: nhận cả thẻ <meta ... content="..."> dán nguyên vào
+  if (typeof obj.google_verify === 'string') {
+    const m = obj.google_verify.match(/content\s*=\s*["']([^"']+)["']/i);
+    obj = { ...obj, google_verify: (m ? m[1] : obj.google_verify).replace(/[^\w-]/g, '').slice(0, 100) };
+  }
   const st = db.prepare('INSERT INTO settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
   tx(() => { for (const k of Object.keys(DEFAULT_SETTINGS)) if (k in obj) st.run(k, String(obj[k] ?? '').trim()); });
 }

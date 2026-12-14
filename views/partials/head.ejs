@@ -1,18 +1,54 @@
-<!DOCTYPE html>
+<%
+  var _title = title ? title + ' | HUNG THINH FOOD' : 'HUNG THINH FOOD | Giá nông sản chợ đầu mối Thủ Đức hôm nay';
+  var _desc = typeof description !== 'undefined' && description ? description : 'Bảng giá rau củ, trái cây chợ đầu mối Thủ Đức cập nhật mỗi ngày. Hưng Thịnh Food cung cấp nông sản sỉ và lẻ, giao hàng tận bếp miễn phí cho nhà hàng, bếp ăn và gia đình tại TP.HCM, Bình Dương cũ.';
+  var _img = typeof ogImage !== 'undefined' && ogImage ? ogImage : '/img/og-cover.jpg';
+  if (_img.charAt(0) === '/') _img = baseUrl + _img;
+  var _noindex = typeof noindex !== 'undefined' && noindex;
+  var _ld = typeof ld !== 'undefined' ? [].concat(ld) : [];
+  var _json = function (o) { return JSON.stringify(o).replace(/</g, '\\u003c'); };
+%><!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><%= title ? title + ' | HUNG THINH FOOD' : 'HUNG THINH FOOD | Giá nông sản chợ đầu mối Thủ Đức hôm nay' %></title>
-<meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Bảng giá rau củ, trái cây chợ đầu mối Thủ Đức cập nhật mỗi sáng. Hưng Thịnh giao hàng tận bếp trước 7 giờ cho nhà hàng, bếp ăn và gia đình tại TP.HCM.' %>">
-<meta name="theme-color" content="#1E7A3C">
+<title><%= _title %></title>
+<meta name="description" content="<%= _desc %>">
+<% if (_noindex) { %><meta name="robots" content="noindex, follow">
+<% } else { %><link rel="canonical" href="<%= canonical %>">
+<% } %><% if (site.google_verify) { %><meta name="google-site-verification" content="<%= site.google_verify %>">
+<% } %><meta name="theme-color" content="#1E7A3C">
 <link rel="icon" href="/img/favicon.png" type="image/png">
-<meta property="og:title" content="<%= title || 'HUNG THINH FOOD' %>">
-<meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="/img/logo-mark.png">
+<meta property="og:site_name" content="HUNG THINH FOOD">
+<meta property="og:title" content="<%= _title %>">
+<meta property="og:description" content="<%= _desc %>">
+<meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="<%= _img %>">
 <meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Noto+Serif:wght@700&display=swap&subset=vietnamese">
 <link rel="stylesheet" href="/css/site.css?v=<%= assetV %>">
 <script src="/js/site.js?v=<%= assetV %>" defer></script>
-</head>
+<script type="application/ld+json"><%- _json({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['WholesaleStore', 'GroceryStore'], '@id': baseUrl + '/#cuahang',
+      name: 'HUNG THINH FOOD', legalName: site.company, url: baseUrl + '/',
+      logo: baseUrl + '/img/logo-full.png', image: baseUrl + '/img/og-cover.jpg',
+      description: 'Cung cấp rau củ, trái cây, nấm và gia vị từ chợ đầu mối Thủ Đức; bảng giá cập nhật mỗi ngày, giao hàng tận nơi miễn phí.',
+      telephone: '+84' + String(site.phone).replace(/\D/g, '').replace(/^0/, ''), email: site.email,
+      address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'Thủ Đức', addressRegion: 'TP. Hồ Chí Minh', addressCountry: 'VN' },
+      areaServed: [{ '@type': 'City', name: 'Thành phố Hồ Chí Minh' }, { '@type': 'AdministrativeArea', name: 'Bình Dương' }],
+      openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
+      priceRange: '₫', currenciesAccepted: 'VND',
+      sameAs: ['https://zalo.me/' + site.zalo],
+    },
+    { '@type': 'WebSite', '@id': baseUrl + '/#website', url: baseUrl + '/', name: 'HUNG THINH FOOD', inLanguage: 'vi', publisher: { '@id': baseUrl + '/#cuahang' } },
+  ],
+}) %></script>
+<% _ld.forEach(function (o) { %><script type="application/ld+json"><%- _json(Object.assign({ '@context': 'https://schema.org' }, o)) %></script>
+<% }) %></head>

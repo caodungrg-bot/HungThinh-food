@@ -4,3 +4,4 @@
     <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><% (typeof trail !== 'undefined' ? trail : []).forEach(function (t) { %><span aria-hidden="true">/</span><% if (t[1]) { %><a href="<%= t[1] %>"><%= t[0] %></a><% } else { %><span aria-current="page"><%= t[0] %></span><% } %><% }) %></nav>
   </div>
 </section>
+<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Trang chủ', '/']].concat(typeof trail !== 'undefined' ? trail : []).map(function (t, i, a) { var it = { '@type': 'ListItem', position: i + 1, name: t[0] }; var href = t[1] || (i === a.length - 1 ? path : ''); if (href) it.item = baseUrl + href.replace(/#.*$/, ''); return it; }) }).replace(/</g, '\\u003c') %></script>

@@ -1,4 +1,4 @@
-<%- include('partials/head') %>
+<%- include('partials/head', { noindex: true }) %>
 <%- include('partials/header') %>
 <section class="wrap page-head notfound">
   <h1><%= typeof error !== 'undefined' ? 'Hệ thống đang gặp lỗi' : 'Không có trang này' %></h1>

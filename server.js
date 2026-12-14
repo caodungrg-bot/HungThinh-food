@@ -62,7 +62,13 @@ app.use((req, res, next) => {
   res.locals.u = util;
   res.locals.site = getSettings();
   res.locals.path = req.path;
-  res.locals.baseUrl = process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
+  res.locals.baseUrl = (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+  // Một địa chỉ duy nhất cho Google: www.hungthinhfood.com -> hungthinhfood.com
+  if (process.env.SITE_URL && (req.method === 'GET' || req.method === 'HEAD')) {
+    const want = new URL(res.locals.baseUrl).host;
+    if (req.get('host') === 'www.' + want) return res.redirect(301, res.locals.baseUrl + req.originalUrl);
+  }
+  res.locals.canonical = res.locals.baseUrl + (req.path === '/' ? '/' : req.path.replace(/\/+$/, ''));
   next();
 });
 

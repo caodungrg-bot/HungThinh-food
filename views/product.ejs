@@ -1,4 +1,23 @@
-<%- include('partials/head', { description: 'Giá ' + p.name.toLowerCase() + ' chợ đầu mối Thủ Đức hôm nay: ' + u.fmtMoney(row && row.wholesale) + ' đ/' + p.unit + '. Ảnh và lịch sử giá.' }) %>
+<%
+  var _price = row && row.wholesale;
+  var _ld = {
+    '@type': 'Product', name: p.name, sku: p.code, category: p.category_name,
+    description: p.name + ' tươi từ chợ đầu mối Thủ Đức' + (p.origin ? ', nguồn hàng ' + p.origin : '') + '. Bán sỉ và lẻ theo ' + p.unit + ', giao hàng tận nơi miễn phí tại TP.HCM.',
+    brand: { '@type': 'Brand', name: 'HUNG THINH FOOD' },
+    url: canonical,
+  };
+  if (p.image) _ld.image = baseUrl + u.img(p.image, 'm');
+  if (_price) _ld.offers = {
+    '@type': 'Offer', url: canonical, priceCurrency: 'VND', price: _price,
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: _price, priceCurrency: 'VND', unitText: p.unit },
+    availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition',
+    priceValidUntil: u.addDays(row.price_date || u.todayVN(), 7),
+    seller: { '@id': baseUrl + '/#cuahang' },
+  };
+%><%- include('partials/head', {
+  description: 'Giá ' + p.name.toLowerCase() + ' hôm nay tại chợ đầu mối Thủ Đức: ' + (_price ? u.fmtMoney(_price) + ' đ/' + p.unit : 'liên hệ để báo giá') + '. Bán sỉ, lẻ; xem biểu đồ giá 30 ngày và đặt hàng qua Zalo, giao tận nơi TP.HCM.',
+  ogImage: p.image ? u.img(p.image, 'm') : '', ogType: 'product', ld: _ld,
+}) %>
 <%- include('partials/header') %>
 
 <%- include('partials/banner', { heading: p.name, trail: [['Sản phẩm', '/san-pham'], [p.category_name, '/san-pham#' + p.category_slug], [p.name]] }) %>

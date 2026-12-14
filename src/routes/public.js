@@ -1,7 +1,8 @@
 'use strict';
 const express = require('express');
 const db = require('../db');
-const { todayVN, fmtDate } = require('../util');
+const util = require('../util');
+const { todayVN, fmtDate } = util;
 const { priceWorkbook } = require('../excel');
 
 const router = express.Router();
@@ -54,12 +55,12 @@ router.get('/', (req, res) => {
 
 router.get('/san-pham', (req, res) => {
   const ctx = boardContext();
-  res.render('products', { ...ctx, groups: groupByCategory(ctx.rows, ctx.categories, 0), title: 'Sản phẩm' });
+  res.render('products', { ...ctx, groups: groupByCategory(ctx.rows, ctx.categories, 0), title: 'Sản phẩm rau củ, trái cây, nấm, gia vị' });
 });
 
 router.get('/bang-gia', (req, res) => {
   const ctx = boardContext();
-  res.render('prices', { ...ctx, activeCat: String(req.query['danh-muc'] || ''), q: String(req.query.q || ''), title: 'Bảng giá nông sản hôm nay' });
+  res.render('prices', { ...ctx, activeCat: String(req.query['danh-muc'] || ''), q: String(req.query.q || ''), title: 'Bảng giá rau củ, trái cây hôm nay' });
 });
 
 router.get('/bang-gia.xlsx', async (req, res, next) => {
@@ -86,7 +87,7 @@ router.get('/bang-gia/:slug', (req, res, next) => {
     avg30: Math.round(last30.reduce((a, b) => a + b, 0) / last30.length),
   } : null;
   const related = db.board(date).filter((r) => r.category_id === p.category_id && r.id !== p.id).slice(0, 6);
-  res.render('product', { p, row, hist, stats, related, date, credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay` });
+  res.render('product', { p, row, hist, stats, related, date, credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay, chợ đầu mối Thủ Đức` });
 });
 
 router.get('/nguon-anh', (req, res) => {
@@ -98,10 +99,10 @@ router.get('/nguon-anh', (req, res) => {
   res.render('credits', { title: 'Nguồn ảnh minh họa', list: [...used.values()] });
 });
 
-router.get('/gioi-thieu', (req, res) => res.render('about', { title: 'Về Hưng Thịnh' }));
+router.get('/gioi-thieu', (req, res) => res.render('about', { title: 'Giới thiệu Hưng Thịnh Food, nông sản chợ Thủ Đức', description: 'Hưng Thịnh Food thu mua rau củ, trái cây mỗi ngày tại chợ đầu mối Thủ Đức và các vùng trồng Đà Lạt, miền Tây, Củ Chi; cung cấp cho nhà hàng, bếp ăn, trường học và gia đình tại TP.HCM.' }));
 router.get('/van-chuyen', (req, res) => res.render('shipping', { title: 'Dịch vụ vận chuyển miễn phí' }));
 
-router.get('/lien-he', (req, res) => res.render('contact', { title: 'Liên hệ', sent: req.query.sent === '1', error: null, form: { kind: req.query.loai === 'nha-hang' ? 'Nhà hàng, quán ăn' : '' } }));
+router.get('/lien-he', (req, res) => res.render('contact', { title: 'Liên hệ đặt hàng, báo giá', description: 'Liên hệ Hưng Thịnh Food để đặt rau củ, trái cây và nhận báo giá sỉ: điện thoại, Zalo, địa chỉ và bản đồ.', sent: req.query.sent === '1', error: null, form: { kind: req.query.loai === 'nha-hang' ? 'Nhà hàng, quán ăn' : '' } }));
 
 router.post('/lien-he', (req, res) => {
   const form = {
@@ -121,14 +122,18 @@ router.post('/lien-he', (req, res) => {
 });
 
 router.get('/robots.txt', (req, res) => {
-  res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nSitemap: ${res.locals.baseUrl}/sitemap.xml\n`);
+  res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: ${res.locals.baseUrl}/sitemap.xml\n`);
 });
 
 router.get('/sitemap.xml', (req, res) => {
   const base = res.locals.baseUrl;
   const today = todayVN();
-  const urls = ['/', '/san-pham', '/bang-gia', '/gioi-thieu', '/van-chuyen', '/lien-he', '/nguon-anh', ...db.board().map((r) => `/bang-gia/${r.slug}`)];
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${base}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq></url>`).join('')}</urlset>`);
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const pages = [['/', 1.0], ['/bang-gia', 0.9], ['/san-pham', 0.8], ['/van-chuyen', 0.6], ['/gioi-thieu', 0.6], ['/lien-he', 0.6], ['/nguon-anh', 0.2]]
+    .map(([loc, pr]) => ({ loc, pr }));
+  const items = db.board().map((r) => ({ loc: `/bang-gia/${r.slug}`, pr: 0.7, img: r.image ? util.img(r.image, 'm') : '', name: r.name }));
+  const body = pages.concat(items).map((x) => `<url><loc>${base}${x.loc}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>${x.pr.toFixed(1)}</priority>${x.img ? `<image:image><image:loc>${base}${x.img}</image:loc><image:title>${esc(x.name)}</image:title></image:image>` : ''}</url>`).join('');
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${body}</urlset>`);
 });
 
 module.exports = router;
