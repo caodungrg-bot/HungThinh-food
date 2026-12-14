@@ -62,6 +62,20 @@ CREATE TABLE IF NOT EXISTS slides (
   sort INTEGER NOT NULL DEFAULT 0
 );
 
+CREATE TABLE IF NOT EXISTS orders (
+  id INTEGER PRIMARY KEY,
+  code TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  address TEXT NOT NULL DEFAULT '',
+  note TEXT NOT NULL DEFAULT '',
+  items TEXT NOT NULL,
+  total INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  is_done INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at);
+
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
@@ -196,7 +210,31 @@ function savePrices(date, items) {
   return saved;
 }
 
+// ---------- Đơn hàng khách đặt trên web ----------
+/** items: [{code, name, unit, qty, price}] (price null = liên hệ) */
+function createOrder({ name, phone, address, note, items }) {
+  const total = items.reduce((t, it) => t + (it.price ? Math.round(it.price * it.qty) : 0), 0);
+  const now = new Date();
+  const day = todayVN(now).replace(/-/g, '').slice(2); // 261214
+  const n = db.prepare('SELECT COUNT(*) AS n FROM orders WHERE code LIKE ?').get(`DH${day}-%`).n + 1;
+  let code = `DH${day}-${String(n).padStart(3, '0')}`;
+  while (db.prepare('SELECT 1 FROM orders WHERE code = ?').get(code)) code += 'x';
+  db.prepare('INSERT INTO orders(code, name, phone, address, note, items, total, created_at) VALUES (?,?,?,?,?,?,?,?)')
+    .run(code, name, phone, address, note, JSON.stringify(items), total, now.toISOString());
+  return { code, total, created_at: now.toISOString() };
+}
+
+function parseOrder(o) { return o ? { ...o, items: JSON.parse(o.items) } : o; }
+
+function orders({ day } = {}) {
+  const rows = db.prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT 500').all().map(parseOrder);
+  return day ? rows.filter((o) => todayVN(new Date(o.created_at)) === day) : rows;
+}
+
+function orderByCode(code) { return parseOrder(db.prepare('SELECT * FROM orders WHERE code = ?').get(code)); }
+
 module.exports = {
+  createOrder, orders, orderByCode,
   db, DB_FILE, DATA_DIR, UPLOAD_DIR, tx, categories, slides, getSettings, saveSettings, DEFAULT_SETTINGS,
   latestPriceDate, board, lastUpdatedAt, productBySlug, history, savePrices, upsertPriceStmt,
 };

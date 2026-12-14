@@ -29,9 +29,45 @@
   <div class="footer-base"><div class="wrap">© <%= new Date().getFullYear() %> <%= site.company %>. Giá trên website để tham khảo, giá chốt theo xác nhận khi đặt hàng.</div></div>
 </footer>
 <div class="float-actions" aria-label="Liên hệ nhanh">
+  <button class="fa-cart" type="button" data-cart-open aria-label="Mở giỏ hàng" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4H2V2h4.6l.9 2H21l-3.4 8.2a2 2 0 0 1-1.8 1.3H8.1l-1 1.8V16h12v2H6a2 2 0 0 1-1.8-2.9l1.4-2.6z"/></svg><span class="cart-count" data-cart-count>0</span></button>
   <a class="fa-zalo" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
   <a class="fa-call" href="tel:<%= site.phone.replace(/\s/g, '') %>" aria-label="Gọi <%= site.phone %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
   <button class="fa-top" type="button" data-top aria-label="Lên đầu trang" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l7 7-1.4 1.4L12 8.8l-5.6 5.6L5 13z"/></svg></button>
 </div>
+<dialog class="cart" id="cart" aria-labelledby="cart-title" data-zalo="<%= site.zalo %>">
+  <div class="cart-in">
+    <div class="cart-head">
+      <h2 id="cart-title">Đơn hàng của bạn</h2>
+      <button type="button" class="cart-x" data-cart-close aria-label="Đóng giỏ hàng">×</button>
+    </div>
+    <div data-cart-step="list">
+      <p class="cart-empty" data-cart-empty>Chưa có món nào. Mở một mặt hàng ở <a href="/bang-gia">bảng giá</a>, nhập số lượng rồi bấm "Thêm vào đơn hàng".</p>
+      <ul class="cart-items" data-cart-items></ul>
+      <p class="cart-total" data-cart-total-row><span>Tạm tính theo giá hôm nay</span><b data-cart-total>0 đ</b></p>
+      <form class="cart-form" data-cart-form novalidate>
+        <div class="cart-fields">
+          <label><span>Họ tên <i aria-hidden="true">*</i></span><input name="name" required maxlength="120" autocomplete="name"></label>
+          <label><span>Số điện thoại <i aria-hidden="true">*</i></span><input name="phone" required maxlength="30" inputmode="tel" autocomplete="tel"></label>
+          <label class="wide">Địa chỉ giao hàng<input name="address" maxlength="300" autocomplete="street-address"></label>
+          <label class="wide">Ghi chú<textarea name="note" rows="2" maxlength="1000" placeholder="Giờ nhận hàng, cách sơ chế..."></textarea></label>
+          <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="cart-error" role="alert" data-cart-error hidden></p>
+        <button class="btn btn-zalo" type="submit">Đặt hàng qua Zalo</button>
+        <p class="cart-note">Đơn được gửi cho cửa hàng và Zalo mở ra để bạn nhắn xác nhận. Giá chốt theo xác nhận khi đặt hàng.</p>
+      </form>
+    </div>
+    <div data-cart-step="done" hidden>
+      <p class="cart-done">Đã nhận đơn <b data-done-code></b>. Zalo của cửa hàng đang mở: hãy dán nội dung đơn vào khung chat và bấm gửi để được xác nhận.</p>
+      <p class="cart-copied" data-done-copied hidden>Nội dung đơn đã được chép sẵn, chỉ cần dán vào Zalo.</p>
+      <textarea class="cart-msg" rows="9" readonly data-done-text aria-label="Nội dung đơn hàng"></textarea>
+      <div class="cart-done-actions">
+        <button class="btn btn-ghost" type="button" data-copy>Chép nội dung đơn</button>
+        <a class="btn btn-zalo" data-zalo-link target="_blank" rel="noopener" href="https://zalo.me/<%= site.zalo %>">Mở Zalo</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script src="/js/cart.js?v=<%= assetV %>" defer></script>
 </body>
 </html>

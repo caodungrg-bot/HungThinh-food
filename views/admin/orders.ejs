@@ -1,0 +1,46 @@
+<%- include('_head') %>
+<div class="a-head">
+  <div><h1>Đơn hàng</h1><p class="muted">Đơn khách đặt từ giỏ hàng trên website. Mỗi đơn tải được thành file Excel; file theo ngày có thêm trang tổng hợp số lượng từng mặt hàng cần chuẩn bị.</p></div>
+  <form method="get" action="/admin/don-hang" class="order-filter">
+    <label>Ngày đặt
+      <select name="ngay" data-autosubmit>
+        <option value="">Tất cả</option>
+        <% days.forEach(function (d) { %><option value="<%= d %>" <%= d === day ? 'selected' : '' %>><%= u.fmtDate(d) %></option><% }) %>
+      </select>
+    </label>
+    <% if (rows.length) { %><a class="btn-lite" href="/admin/don-hang/excel<%= day ? '?ngay=' + day : '' %>">Tải Excel <%= day ? 'ngày ' + u.fmtDate(day, { year: false }) : 'tất cả' %> (<%= rows.length %> đơn)</a><% } %>
+  </form>
+</div>
+<% if (!rows.length) { %><p class="a-card muted">Chưa có đơn hàng<%= day ? ' trong ngày này' : '' %>. Khi khách bấm "Đặt hàng qua Zalo" trong giỏ hàng, đơn sẽ hiện ở đây.</p><% } %>
+<ul class="msgs orders">
+<% rows.forEach(function (o) { %>
+  <li class="a-card <%= o.is_done ? 'read' : 'unread' %>">
+    <div class="msg-head">
+      <b><%= o.code %></b>
+      <span><%= o.name %></span>
+      <a href="tel:<%= o.phone.replace(/[^\d+]/g, '') %>"><%= o.phone %></a>
+      <span class="tag <%= o.is_done ? 'ok' : '' %>"><%= o.is_done ? 'Đã xử lý' : 'Mới' %></span>
+      <span class="muted"><%= u.fmtTime(o.created_at) %>, <%= u.fmtDate(u.todayVN(new Date(o.created_at))) %></span>
+    </div>
+    <% if (o.address) { %><p>Giao đến: <%= o.address %></p><% } %>
+    <% if (o.note) { %><p>Ghi chú: <%= o.note %></p><% } %>
+    <table class="a-table order-items">
+      <thead><tr><th>Mặt hàng</th><th class="num">Số lượng</th><th class="num">Đơn giá</th><th class="num">Thành tiền</th></tr></thead>
+      <tbody>
+      <% o.items.forEach(function (it) { %>
+        <tr><td><%= it.name %></td><td class="num"><%= String(it.qty).replace('.', ',') %> <%= it.unit %></td><td class="num"><%= it.price ? u.fmtMoney(it.price) + ' đ' : 'Liên hệ' %></td><td class="num"><%= it.price ? u.fmtMoney(it.price * it.qty) + ' đ' : '–' %></td></tr>
+      <% }) %>
+      </tbody>
+      <tfoot><tr><th colspan="3">Tạm tính</th><th class="num"><%= u.fmtMoney(o.total) %> đ</th></tr></tfoot>
+    </table>
+    <form method="post" action="/admin/don-hang/<%= o.code %>" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="hidden" name="ngay" value="<%= day %>">
+      <a class="btn-lite" href="/admin/don-hang/<%= o.code %>/excel">Tải Excel</a>
+      <button class="btn-lite" name="action" value="toggle"><%= o.is_done ? 'Đánh dấu chưa xử lý' : 'Đánh dấu đã xử lý' %></button>
+      <button class="btn-lite danger" name="action" value="delete" data-confirm="Xóa đơn <%= o.code %> của <%= o.name %>?">Xóa</button>
+    </form>
+  </li>
+<% }) %>
+</ul>
+<%- include('_foot') %>

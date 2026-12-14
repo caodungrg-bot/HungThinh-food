@@ -101,3 +101,12 @@ form.inline { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; m
 .slide-thumb { width: 100%; aspect-ratio: 1920 / 760; object-fit: cover; border-radius: 8px; }
 .slide-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1rem; }
 @media (max-width: 760px) { .slide-edit, .slide-fields { grid-template-columns: 1fr; } }
+
+/* Đơn hàng */
+.order-filter { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; }
+.order-filter label { display: grid; gap: .2rem; font-size: .85rem; color: var(--muted); }
+.order-filter select { min-height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: .25rem .5rem; font: inherit; }
+.orders .order-items { margin: .75rem 0; }
+.orders .order-items thead th { position: static; }
+.orders .order-items tfoot th { background: var(--paper, #f6f6f2); }
+.orders form.inline { display: flex; gap: .5rem; flex-wrap: wrap; }

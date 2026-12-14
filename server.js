@@ -35,7 +35,7 @@ function assetHash(...files) {
   for (const f of files) { try { h.update(fs.readFileSync(path.join(__dirname, 'public', f))); } catch (e) { /* bỏ qua */ } }
   return h.digest('hex').slice(0, 10);
 }
-app.locals.assetV = assetHash('css/site.css', 'js/site.js');
+app.locals.assetV = assetHash('css/site.css', 'js/site.js', 'js/cart.js');
 
 app.use(helmet({
   contentSecurityPolicy: {

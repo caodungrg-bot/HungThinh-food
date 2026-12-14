@@ -5,7 +5,7 @@ const multer = require('multer');
 const db = require('../db');
 const auth = require('../auth');
 const { todayVN, isISODate, parseMoney, slugify, addDays } = require('../util');
-const { templateWorkbook, parsePriceFile, norm } = require('../excel');
+const { templateWorkbook, parsePriceFile, norm, ordersWorkbook } = require('../excel');
 const path = require('node:path');
 const images = require('../images');
 
@@ -39,6 +39,7 @@ router.post('/dang-xuat', (req, res) => { auth.logout(res); res.redirect('/admin
 
 router.use((req, res, next) => {
   res.locals.unread = db.db.prepare('SELECT COUNT(*) AS n FROM messages WHERE is_read = 0').get().n;
+  res.locals.newOrders = db.db.prepare('SELECT COUNT(*) AS n FROM orders WHERE is_done = 0').get().n;
   res.locals.flash = req.query.ok || null;
   next();
 });
@@ -202,6 +203,46 @@ router.post('/tin-nhan/:id', (req, res) => {
   if (req.body.action === 'delete') db.db.prepare('DELETE FROM messages WHERE id = ?').run(id);
   else db.db.prepare('UPDATE messages SET is_read = 1 - is_read WHERE id = ?').run(id);
   res.redirect('/admin/tin-nhan');
+});
+
+// ---------- Đơn hàng khách đặt trên web ----------
+async function sendOrdersExcel(res, list, name, label) {
+  const wb = ordersWorkbook(list, res.locals.site, label);
+  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  res.setHeader('Content-Disposition', `attachment; filename="${name}.xlsx"`);
+  await wb.xlsx.write(res); res.end();
+}
+
+router.get('/don-hang', (req, res) => {
+  const day = isISODate(req.query.ngay) ? req.query.ngay : '';
+  const days = db.db.prepare('SELECT created_at FROM orders ORDER BY created_at DESC LIMIT 500').all()
+    .map((r) => todayVN(new Date(r.created_at))).filter((d, i, a) => a.indexOf(d) === i).slice(0, 14);
+  res.render('admin/orders', { title: 'Đơn hàng', rows: db.orders({ day }), day, days });
+});
+
+router.get('/don-hang/excel', async (req, res, next) => {
+  try {
+    const day = isISODate(req.query.ngay) ? req.query.ngay : '';
+    const list = db.orders({ day });
+    if (!list.length) return res.redirect('/admin/don-hang?ok=' + encodeURIComponent('Chưa có đơn hàng để xuất Excel.'));
+    const label = day ? `ngày ${day.split('-').reverse().join('/')}` : 'tất cả đơn gần đây';
+    await sendOrdersExcel(res, list, day ? `don-hang-${day}` : `don-hang-${todayVN()}`, label);
+  } catch (e) { next(e); }
+});
+
+router.get('/don-hang/:code/excel', async (req, res, next) => {
+  try {
+    const o = db.orderByCode(req.params.code);
+    if (!o) return res.redirect('/admin/don-hang');
+    await sendOrdersExcel(res, [o], o.code, o.code);
+  } catch (e) { next(e); }
+});
+
+router.post('/don-hang/:code', (req, res) => {
+  const back = '/admin/don-hang' + (isISODate(req.body.ngay) ? `?ngay=${req.body.ngay}` : '');
+  if (req.body.action === 'delete') db.db.prepare('DELETE FROM orders WHERE code = ?').run(req.params.code);
+  else db.db.prepare('UPDATE orders SET is_done = 1 - is_done WHERE code = ?').run(req.params.code);
+  res.redirect(back);
 });
 
 // ---------- Ảnh slider đầu trang ----------

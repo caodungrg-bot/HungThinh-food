@@ -20,8 +20,22 @@
       <% } %>
       <% if (row && row.change !== null) { %><div><span class="label">So phiên trước</span><%- include('partials/change', { r: row }) %></div><% } %>
     </div>
+    <form class="order-box" data-add-cart data-slug="<%= p.slug %>" data-name="<%= p.name %>" data-unit="<%= p.unit %>" data-price="<%= row && row.wholesale ? row.wholesale : 0 %>">
+      <label for="qty">Số lượng muốn đặt</label>
+      <div class="order-row">
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="Bớt 1 <%= p.unit %>">−</button>
+          <input id="qty" name="qty" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="qty-hint">
+          <span class="qty-unit"><%= p.unit %></span>
+          <button type="button" data-step="1" aria-label="Thêm 1 <%= p.unit %>">+</button>
+        </div>
+        <button class="btn btn-primary" type="submit">Thêm vào đơn hàng</button>
+      </div>
+      <p id="qty-hint" class="order-hint">Nhập số bất kỳ, ví dụ 2,5 hoặc 30. Chọn xong các món, mở giỏ hàng để đặt qua Zalo.</p>
+      <p class="order-added" role="status" hidden></p>
+    </form>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Đặt <%= p.name.toLowerCase() %> qua Zalo</a>
+      <a class="btn btn-ghost" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Hỏi qua Zalo</a>
       <a class="btn btn-ghost" href="tel:<%= site.phone.replace(/\s/g, '') %>">Gọi <%= site.phone %></a>
     </div>
   </div>

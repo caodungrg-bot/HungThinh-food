@@ -44,6 +44,72 @@ function templateWorkbook(rows, date) {
   return wb;
 }
 
+// ---------- File Excel đơn hàng (cho chủ cửa hàng) ----------
+const TZ = 'Asia/Ho_Chi_Minh';
+const fmtDT = (iso) => new Intl.DateTimeFormat('vi-VN', { timeZone: TZ, hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric', hour12: false }).format(new Date(iso));
+const ORDER_COLS = ['STT', 'Mã hàng', 'Tên mặt hàng', 'Đơn vị', 'Số lượng', 'Đơn giá (đ)', 'Thành tiền (đ)'];
+
+function orderSheet(wb, o, site, sheetName) {
+  const ws = wb.addWorksheet(sheetName);
+  ws.addRow([`ĐƠN HÀNG ${o.code}`]).font = { bold: true, size: 14 };
+  ws.addRow([`${site.company} - ĐT/Zalo: ${site.phone}`]);
+  ws.addRow([]);
+  [['Thời gian đặt', fmtDT(o.created_at)], ['Khách hàng', o.name], ['Số điện thoại', o.phone], ['Địa chỉ giao', o.address || ''], ['Ghi chú', o.note || '']]
+    .forEach((r) => { const row = ws.addRow(r); row.getCell(1).font = { bold: true }; ws.mergeCells(row.number, 2, row.number, 7); });
+  ws.addRow([]);
+  styleHeader(ws.addRow(ORDER_COLS));
+  const first = ws.rowCount + 1;
+  o.items.forEach((it, i) => {
+    const row = ws.addRow([i + 1, it.code, it.name, it.unit, it.qty, it.price ?? null, null]);
+    const r = row.number;
+    row.getCell(7).value = it.price ? { formula: `E${r}*F${r}`, result: Math.round(it.qty * it.price) } : 'Liên hệ';
+    if (!it.price) row.getCell(6).value = 'Liên hệ';
+  });
+  const last = ws.rowCount;
+  const tot = ws.addRow(['', '', 'Tạm tính', '', '', '', { formula: `SUM(G${first}:G${last})`, result: o.total }]);
+  tot.font = { bold: true };
+  ws.addRow([]);
+  ws.addRow(['Giá theo bảng giá trên website lúc khách đặt; giá chốt theo xác nhận khi giao hàng.']).font = { italic: true, color: { argb: 'FF5B695F' } };
+  ws.columns = [{ width: 14 }, { width: 11 }, { width: 32 }, { width: 10 }, { width: 11 }, { width: 14 }, { width: 16 }];
+  ws.getColumn(5).numFmt = '#,##0.##'; ws.getColumn(6).numFmt = '#,##0'; ws.getColumn(7).numFmt = '#,##0';
+  return ws;
+}
+
+/** Một đơn -> 1 trang tính. Nhiều đơn -> trang Tổng hợp hàng cần mua + Danh sách + mỗi đơn 1 trang. */
+function ordersWorkbook(list, site, label) {
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'HUNG THINH FOOD';
+  if (list.length === 1) { orderSheet(wb, list[0], site, list[0].code); return wb; }
+
+  const sum = wb.addWorksheet('Tổng hợp hàng');
+  sum.addRow([`TỔNG HỢP HÀNG CẦN CHUẨN BỊ - ${label}`]).font = { bold: true, size: 14 };
+  sum.addRow([`${list.length} đơn hàng`]);
+  sum.addRow([]);
+  styleHeader(sum.addRow(['Mã hàng', 'Tên mặt hàng', 'Đơn vị', 'Tổng số lượng', 'Số đơn']));
+  const agg = new Map();
+  for (const o of list) for (const it of o.items) {
+    const k = `${it.code}|${it.unit}`;
+    const a = agg.get(k) || { code: it.code, name: it.name, unit: it.unit, qty: 0, n: 0 };
+    a.qty += it.qty; a.n++; agg.set(k, a);
+  }
+  [...agg.values()].sort((a, b) => a.name.localeCompare(b.name, 'vi')).forEach((a) => sum.addRow([a.code, a.name, a.unit, Math.round(a.qty * 100) / 100, a.n]));
+  sum.columns = [{ width: 11 }, { width: 32 }, { width: 10 }, { width: 15 }, { width: 9 }];
+  sum.getColumn(4).numFmt = '#,##0.##';
+
+  const ls = wb.addWorksheet('Danh sách đơn');
+  styleHeader(ls.addRow(['Mã đơn', 'Thời gian', 'Khách hàng', 'Số điện thoại', 'Địa chỉ giao', 'Mặt hàng', 'Số lượng', 'Đơn vị', 'Đơn giá (đ)', 'Thành tiền (đ)', 'Ghi chú', 'Đã xử lý']));
+  for (const o of list) for (const it of o.items) {
+    ls.addRow([o.code, fmtDT(o.created_at), o.name, o.phone, o.address, it.name, it.qty, it.unit, it.price ?? 'Liên hệ', it.price ? Math.round(it.qty * it.price) : 'Liên hệ', o.note, o.is_done ? 'Rồi' : 'Chưa']);
+  }
+  ls.columns = [{ width: 15 }, { width: 17 }, { width: 20 }, { width: 14 }, { width: 30 }, { width: 28 }, { width: 10 }, { width: 9 }, { width: 12 }, { width: 14 }, { width: 24 }, { width: 9 }];
+  ls.getColumn(7).numFmt = '#,##0.##'; ls.getColumn(9).numFmt = '#,##0'; ls.getColumn(10).numFmt = '#,##0';
+  ls.views = [{ state: 'frozen', ySplit: 1 }];
+  ls.autoFilter = { from: 'A1', to: 'L1' };
+
+  list.slice(0, 100).forEach((o) => orderSheet(wb, o, site, o.code));
+  return wb;
+}
+
 function cellValue(c) {
   const v = c && c.value;
   if (v && typeof v === 'object') {
@@ -127,4 +193,4 @@ async function parsePriceFile(buffer, filename) {
   return out;
 }
 
-module.exports = { priceWorkbook, templateWorkbook, parsePriceFile, norm };
+module.exports = { ordersWorkbook, priceWorkbook, templateWorkbook, parsePriceFile, norm };
