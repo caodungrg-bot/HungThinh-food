@@ -59,4 +59,19 @@ function img(prefix, size = 'm') {
   return prefix ? `${prefix}-${size}.webp` : '';
 }
 
-module.exports = { img, TZ, todayVN, isISODate, addDays, fmtDate, fmtTime, fmtMoney, slugify, parseMoney };
+// srcset cho ảnh danh sách: thêm bản -s2 (720px) nếu có, để màn hình điện thoại sắc nét không bị vỡ ảnh
+const _fs = require('node:fs');
+const _path = require('node:path');
+const _seen = new Map();
+function srcset(prefix) {
+  if (!prefix) return '';
+  if (!_seen.has(prefix)) {
+    const file = prefix.startsWith('/uploads/')
+      ? _path.join(_path.resolve(process.env.DATA_DIR || _path.join(__dirname, '..', 'data')), 'uploads', prefix.slice(9) + '-s2.webp')
+      : _path.join(__dirname, '..', 'public', prefix + '-s2.webp');
+    _seen.set(prefix, _fs.existsSync(file));
+  }
+  return _seen.get(prefix) ? `${prefix}-s.webp 360w, ${prefix}-s2.webp 720w` : '';
+}
+
+module.exports = { srcset, img, TZ, todayVN, isISODate, addDays, fmtDate, fmtTime, fmtMoney, slugify, parseMoney };

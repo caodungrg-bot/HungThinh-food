@@ -1,12 +1,12 @@
 'use strict';
-// Xử lý ảnh mặt hàng: tạo 2 cỡ webp (-s 360x270 cho danh sách, -m 900x675 cho trang chi tiết)
+// Xử lý ảnh mặt hàng: -s 360x270 và -s2 720x540 cho danh sách (màn hình thường / sắc nét), -m 1200x900 cho trang chi tiết
 const path = require('node:path');
 const fs = require('node:fs');
 
 let sharp = null;
 try { sharp = require('sharp'); } catch { sharp = null; }
 
-const SIZES = { s: [360, 270, 72], m: [900, 675, 78] };
+const SIZES = { s: [360, 270, 78], s2: [720, 540, 78], m: [1200, 900, 82] };
 
 async function makeVariants(input, outPrefixFile) {
   if (!sharp) throw new Error('Máy chủ chưa cài được thư viện xử lý ảnh (sharp).');

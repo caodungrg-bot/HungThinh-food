@@ -62,7 +62,7 @@
   <div class="product-side">
   <% if (p.image) { %>
   <figure class="product-photo">
-    <img src="<%= u.img(p.image, 'm') %>" alt="<%= p.name %> (ảnh minh họa)" width="900" height="675">
+    <img src="<%= u.img(p.image, 'm') %>" alt="<%= p.name %> (ảnh minh họa)" width="1200" height="900">
     <figcaption>Ảnh minh họa<% if (credit) { %>: <a href="<%= credit.page %>" target="_blank" rel="noopener"><%= credit.artist || 'Wikimedia Commons' %></a>, <%= credit.license %><% } %></figcaption>
   </figure>
   <% } %>

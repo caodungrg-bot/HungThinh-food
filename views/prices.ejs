@@ -57,7 +57,7 @@
       <tr class="group-row"><th colspan="<%= 3 + (hasRetail ? 1 : 0) + (hasChange ? 1 : 0) %>" scope="rowgroup"><%- include('partials/caticon', { slug: c.slug }) %><%= c.name %></th></tr>
       <% list.forEach(function (r) { %>
       <tr class="item" data-cat="<%= c.slug %>" data-name="<%= r.name %> <%= r.origin %>" data-price="<%= r.wholesale || 0 %>" data-pct="<%= r.pct === null ? 0 : r.pct.toFixed(3) %>" data-sort="<%= r.category_sort * 1000 + r.sort %>">
-        <th scope="row"><a href="/bang-gia/<%= r.slug %>"><span class="thumb"><% if (r.image) { %><img src="<%= u.img(r.image, 's') %>" alt="" loading="lazy" width="360" height="270"><% } else { %><%- include('partials/caticon', { slug: c.slug }) %><% } %></span><span class="pname"><%= r.name %><% if (r.origin) { %><small><%= r.origin %></small><% } %></span></a></th>
+        <th scope="row"><a href="/bang-gia/<%= r.slug %>"><span class="thumb"><% if (r.image) { %><img src="<%= u.img(r.image, 's') %>"<% if (u.srcset(r.image)) { %> srcset="<%= u.srcset(r.image) %>" sizes="60px"<% } %> alt="" loading="lazy" width="360" height="270"><% } else { %><%- include('partials/caticon', { slug: c.slug }) %><% } %></span><span class="pname"><%= r.name %><% if (r.origin) { %><small><%= r.origin %></small><% } %></span></a></th>
         <td class="unit"><%= r.unit %></td>
         <td class="num price"><%= r.wholesale ? u.fmtMoney(r.wholesale) : '–' %></td>
         <% if (hasRetail) { %><td class="num retail"><%= r.retail ? u.fmtMoney(r.retail) : '–' %></td><% } %>

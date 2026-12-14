@@ -74,6 +74,8 @@
     var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
     var setView = function (v) {
       table.classList.toggle('as-grid', v === 'grid');
+      // dạng ảnh lớn thì cho trình duyệt lấy bản ảnh 720px
+      table.querySelectorAll('img[srcset]').forEach(function (im) { im.sizes = v === 'grid' ? '(max-width: 720px) 50vw, 300px' : '60px'; });
       views.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
       try { localStorage.setItem('ht-view', v); } catch (e) {}
     };
