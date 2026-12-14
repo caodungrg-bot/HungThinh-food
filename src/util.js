@@ -55,8 +55,11 @@ function parseMoney(v) {
 }
 
 // Ảnh mặt hàng lưu dạng tiền tố, ví dụ "/img/sp/tomatoes" -> "/img/sp/tomatoes-s.webp"
+// Đổi IMG_V mỗi khi thay hàng loạt ảnh cùng tên, để trình duyệt tải bản mới thay vì bản đã lưu
+const IMG_V = 'ai1';
+const ver = (p) => (p.startsWith('/img/') ? `${p}?v=${IMG_V}` : p);
 function img(prefix, size = 'm') {
-  return prefix ? `${prefix}-${size}.webp` : '';
+  return prefix ? ver(`${prefix}-${size}.webp`) : '';
 }
 
 // srcset cho ảnh danh sách: thêm bản -s2 (720px) nếu có, để màn hình điện thoại sắc nét không bị vỡ ảnh
@@ -71,7 +74,7 @@ function srcset(prefix) {
       : _path.join(__dirname, '..', 'public', prefix + '-s2.webp');
     _seen.set(prefix, _fs.existsSync(file));
   }
-  return _seen.get(prefix) ? `${prefix}-s.webp 360w, ${prefix}-s2.webp 720w` : '';
+  return _seen.get(prefix) ? `${ver(prefix + '-s.webp')} 360w, ${ver(prefix + '-s2.webp')} 720w` : '';
 }
 
 module.exports = { srcset, img, TZ, todayVN, isISODate, addDays, fmtDate, fmtTime, fmtMoney, slugify, parseMoney };
