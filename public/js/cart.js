@@ -165,6 +165,7 @@
       $('[data-done-text]').value = text;
       $('[data-done-sent]').hidden = !j.sentToZalo;
       $('[data-done-manual]').hidden = !!j.sentToZalo;
+      $('[data-copy-note]').hidden = !!j.sentToZalo;
       if (win && !win.closed) { try { win.location.href = zalo; } catch (x) { /* bỏ qua */ } }
       step('done');
       cart = []; save();
@@ -196,8 +197,8 @@
     var b = this;
     copy(ta.value).then(function (ok) {
       if (!ok) { ta.focus(); ta.select(); try { ok = document.execCommand('copy'); } catch (x) { ok = false; } }
-      b.textContent = ok ? 'Đã chép' : 'Hãy chọn và chép nội dung';
-      setTimeout(function () { b.textContent = 'Chép nội dung đơn'; }, 2500);
+      b.textContent = ok ? 'Đã sao chép ✓' : 'Hãy chọn và chép nội dung';
+      setTimeout(function () { b.textContent = 'Sao Chép Nội Dung Đơn'; }, 2500);
     });
   });
 
