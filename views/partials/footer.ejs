@@ -34,7 +34,7 @@
   <a class="fa-call" href="tel:<%= site.phone.replace(/\s/g, '') %>" aria-label="Gọi <%= site.phone %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
   <button class="fa-top" type="button" data-top aria-label="Lên đầu trang" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l7 7-1.4 1.4L12 8.8l-5.6 5.6L5 13z"/></svg></button>
 </div>
-<dialog class="cart" id="cart" aria-labelledby="cart-title" data-zalo="<%= site.zalo %>">
+<dialog class="cart" id="cart" aria-labelledby="cart-title" data-zalo="<%= site.zalo %>" data-zbot="<%= zbotOn ? 1 : 0 %>">
   <div class="cart-in">
     <div class="cart-head">
       <h2 id="cart-title">Đơn hàng của bạn</h2>
@@ -65,14 +65,7 @@
         <p class="cart-list-title">Danh sách hàng bạn đã đặt:</p>
       </div>
       <div data-done-manual>
-      <p class="cart-done">Đã nhận đơn <b data-done-code></b>. Gửi tin nhắn đơn hàng cho cửa hàng qua Zalo để được xác nhận:</p>
-      <ol class="cart-steps">
-        <li>Bấm <b>Gửi đơn qua Zalo</b>: nội dung đơn được chép sẵn và Zalo của cửa hàng mở ra.</li>
-        <li>Trong khung chat, nhấn giữ ô nhập tin (máy tính: Ctrl+V) và chọn <b>Dán</b>.</li>
-        <li>Bấm <b>Gửi</b>.</li>
-      </ol>
-      <a class="btn btn-zalo cart-send-zalo" data-send-zalo href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Gửi đơn qua Zalo</a>
-      <p class="cart-copied" data-done-copied hidden>Đã chép nội dung đơn, chỉ cần dán vào khung chat Zalo.</p>
+      <p class="cart-done">Đã nhận đơn <b data-done-code></b>. Nội dung đơn hàng:</p>
       </div>
       <textarea class="cart-msg" rows="8" readonly data-done-text aria-label="Nội dung đơn hàng"></textarea>
       <p class="cart-copy-note" data-copy-note>Anh/Chị vui lòng nhấn vào <b>"Sao Chép Nội Dung Đơn"</b> và gửi tin nhắn qua Zalo để em lên đơn nhé.</p>

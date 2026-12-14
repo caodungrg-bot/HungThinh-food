@@ -17,7 +17,7 @@ const compression = require('compression');
 const helmet = require('helmet');
 const { seed } = require('./src/seed');
 const util = require('./src/util');
-const { getSettings, UPLOAD_DIR } = require('./src/db');
+const { getSettings, getSecret, UPLOAD_DIR } = require('./src/db');
 
 seed(); // tạo dữ liệu mẫu nếu cơ sở dữ liệu còn trống
 
@@ -61,6 +61,7 @@ app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: PROD ? '30d' : 0 }));
 app.use((req, res, next) => {
   res.locals.u = util;
   res.locals.site = getSettings();
+  res.locals.zbotOn = !!(getSecret('zbot_token') && getSecret('zbot_chat')); // đã kết nối Zalo Bot nhận đơn
   res.locals.path = req.path;
   res.locals.baseUrl = (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
   // Một địa chỉ duy nhất cho Google: www.hungthinhfood.com -> hungthinhfood.com

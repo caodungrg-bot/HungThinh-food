@@ -150,7 +150,8 @@
     // Mở sẵn tab cho Zalo ngay lúc khách bấm (trình duyệt chặn mở tab sau khi chờ máy chủ trả lời)
     var zalo = 'https://zalo.me/' + dlg.dataset.zalo;
     var win = null;
-    try { win = window.open('', '_blank'); if (win) { win.opener = null; win.document.title = 'Đang mở Zalo...'; } } catch (x) { win = null; }
+    // chỉ mở Zalo tự động khi đơn được gửi thẳng tới Zalo cửa hàng (đã kết nối Zalo Bot)
+    if (dlg.dataset.zbot === '1') try { win = window.open('', '_blank'); if (win) { win.opener = null; win.document.title = 'Đang mở Zalo...'; } } catch (x) { win = null; }
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = 'Đang gửi đơn...';
     try { localStorage.setItem(INFO, JSON.stringify({ name: f.name, phone: f.phone, address: f.address })); } catch (x) { /* bỏ qua */ }
@@ -170,26 +171,14 @@
       step('done');
       cart = []; save();
       form.elements.note.value = '';
-      $('[data-done-copied]').hidden = true;
-      // chép sẵn nếu trình duyệt cho phép; bấm "Gửi đơn qua Zalo" sẽ chép lại cho chắc
-      return copy(text).then(function () { $('[data-send-zalo]').focus(); });
+      // chép sẵn nếu trình duyệt cho phép; khách vẫn bấm "Sao Chép Nội Dung Đơn" cho chắc
+      return copy(text).then(function () { var b = $('[data-copy]'); if (b && !j.sentToZalo) b.focus(); });
     }).catch(function (x) {
       if (win && !win.closed) win.close();
       err.hidden = false; err.textContent = x.message;
     }).then(function () {
       sending = false; btn.disabled = false; btn.textContent = 'Đặt hàng qua Zalo';
     });
-  });
-
-  // Gửi đơn qua Zalo: chép nội dung đơn ngay trong lần bấm (trình duyệt điện thoại chỉ cho chép/mở ứng dụng khi khách bấm), rồi mở chat Zalo cửa hàng
-  $('[data-send-zalo]').addEventListener('click', function () {
-    var ta = $('[data-done-text]');
-    var done = function (ok) { $('[data-done-copied]').hidden = !ok; };
-    var ok = false;
-    try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); ok = document.execCommand('copy'); } catch (x) { ok = false; }
-    try { ta.setSelectionRange(0, 0); ta.blur(); } catch (x) { /* bỏ qua */ }
-    if (ok) done(true); else copy(ta.value).then(done);
-    // để thẻ <a> tự mở zalo.me (tab mới / ứng dụng Zalo)
   });
 
   $('[data-copy]').addEventListener('click', function () {
