@@ -67,7 +67,10 @@ function seed({ reset = false } = {}) {
   const count = db.prepare('SELECT COUNT(*) AS n FROM products').get().n;
   if (count > 0 && !reset) {
     const cur = db.prepare('SELECT value FROM settings WHERE key = ?').get(VERSION_KEY);
-    if (!catalog.version || (cur && cur.value === catalog.version)) return false;
+    if (!catalog.version || (cur && cur.value === catalog.version)) {
+      tx(() => { syncCategories(); }); // danh mục mới (chưa có mặt hàng) vẫn được thêm, giá không bị đụng
+      return false;
+    }
     tx(() => { writeItems(syncCategories()); setVersion(); });
     return true;
   }

@@ -3,15 +3,20 @@
 <%- include('partials/banner', { heading: 'Sản phẩm', trail: [['Sản phẩm']] }) %>
 <section class="wrap products-page">
   <nav class="cat-jump" aria-label="Nhóm hàng">
-    <% groups.forEach(function (g) { %><a href="#<%= g.slug %>"><%= g.name %> <small><%= g.total %></small></a><% }) %>
+    <% groups.forEach(function (g) { %><a href="#<%= g.slug %>"><%= g.name %> <small><%= g.total || 'mới' %></small></a><% }) %>
   </nav>
   <div>
     <% groups.forEach(function (g) { %>
     <div class="cat-block" id="<%= g.slug %>">
+      <% if (g.total) { %>
       <div class="ribbon-head"><h2 class="ribbon"><%= g.name %></h2><span class="ribbon-more"><%= g.total %> mặt hàng, đơn giá phiên <%= date ? u.fmtDate(date, { year: false }) : '' %></span></div>
       <ul class="pgrid four">
         <% g.items.forEach(function (r) { %><li><%- include('partials/pcard', { r }) %></li><% }) %>
       </ul>
+      <% } else { %>
+      <div class="ribbon-head"><h2 class="ribbon"><%= g.name %></h2><span class="ribbon-more">Đang cập nhật</span></div>
+      <p class="empty-state">Danh mục đang được cập nhật. Cần mặt hàng nào, Quý khách <a href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">nhắn Zalo</a> hoặc <a href="/lien-he">gửi yêu cầu báo giá</a>.</p>
+      <% } %>
     </div>
     <% }) %>
   </div>

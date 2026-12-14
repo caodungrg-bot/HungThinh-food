@@ -21,13 +21,13 @@ let credits = {};
 try { credits = require('../data/image-credits.json'); } catch { credits = {}; }
 const creditOf = (image) => (image && image.startsWith('/img/sp/') ? credits[image.slice(8)] || null : null);
 
-function groupByCategory(rows, categories, perCat) {
+function groupByCategory(rows, categories, perCat, keepEmpty = false) {
   return categories.map((c) => {
     const list = rows.filter((r) => r.category_id === c.id);
     // ưu tiên mặt hàng tiêu biểu, rồi mặt hàng có ảnh
     const sorted = [...list].sort((x, y) => (y.featured - x.featured) || ((y.image ? 1 : 0) - (x.image ? 1 : 0)));
     return { ...c, total: list.length, items: perCat ? sorted.slice(0, perCat) : list, cover: (sorted.find((r) => r.image) || {}).image || '' };
-  }).filter((g) => g.total);
+  }).filter((g) => keepEmpty || g.total);
 }
 
 router.get('/', (req, res) => {
@@ -55,7 +55,7 @@ router.get('/', (req, res) => {
 
 router.get('/san-pham', (req, res) => {
   const ctx = boardContext();
-  res.render('products', { ...ctx, groups: groupByCategory(ctx.rows, ctx.categories, 0), title: 'Sản phẩm rau củ, trái cây, nấm, gia vị' });
+  res.render('products', { ...ctx, groups: groupByCategory(ctx.rows, db.categories(), 0, true), title: 'Sản phẩm rau củ, trái cây, nấm, gia vị' });
 });
 
 router.get('/bang-gia', (req, res) => {
