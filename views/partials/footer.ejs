@@ -58,13 +58,17 @@
       </form>
     </div>
     <div data-cart-step="done" hidden>
-      <p class="cart-done">Đã nhận đơn <b data-done-code></b>. Zalo của cửa hàng đang mở: hãy dán nội dung đơn vào khung chat và bấm gửi để được xác nhận.</p>
-      <p class="cart-copied" data-done-copied hidden>Nội dung đơn đã được chép sẵn, chỉ cần dán vào Zalo.</p>
-      <textarea class="cart-msg" rows="9" readonly data-done-text aria-label="Nội dung đơn hàng"></textarea>
-      <div class="cart-done-actions">
-        <button class="btn btn-ghost" type="button" data-copy>Chép nội dung đơn</button>
-        <a class="btn btn-zalo" data-zalo-link target="_blank" rel="noopener" href="https://zalo.me/<%= site.zalo %>">Mở Zalo</a>
+      <p class="cart-done">Đã nhận đơn <b data-done-code></b>. Bước cuối: bấm "Gửi file Excel qua Zalo" để gửi danh sách hàng cho cửa hàng xác nhận.</p>
+      <div class="cart-send">
+        <button class="btn btn-zalo cart-send-btn" type="button" data-send-zalo>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L17.5 8H14zM8.2 12h1.9l1 1.7 1-1.7H14l-1.9 3 2 3h-1.9l-1.1-1.8L10 18H8.1l2-3z"/></svg>
+          Gửi file Excel qua Zalo
+        </button>
+        <p class="cart-send-hint" data-send-hint hidden></p>
+        <p class="cart-send-alt"><a data-excel-link href="#" download>Tải file Excel</a> <span aria-hidden="true">|</span> <a data-zalo-link target="_blank" rel="noopener" href="https://zalo.me/<%= site.zalo %>">Mở Zalo cửa hàng</a> <span aria-hidden="true">|</span> <button class="linkish" type="button" data-copy>Chép nội dung đơn</button></p>
       </div>
+      <p class="cart-copied" data-done-copied hidden>Nội dung đơn cũng đã được chép sẵn, có thể dán vào Zalo.</p>
+      <textarea class="cart-msg" rows="7" readonly data-done-text aria-label="Nội dung đơn hàng"></textarea>
     </div>
   </div>
 </dialog>

@@ -558,3 +558,14 @@ span.ribbon-more { color: var(--muted); font-weight: 400; }
   .price-table .item { break-inside: avoid; }
   .chg { background: none !important; padding: 0; }
 }
+
+/* Nút "Xem giỏ hàng" có biểu tượng rổ đi chợ */
+.cart-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: .35rem; }
+.ic-basket { width: 1.35em; height: 1.35em; flex: none; fill: currentColor; }
+/* Bước gửi file Excel qua Zalo */
+.cart-send { margin: .25rem 0 1rem; }
+.cart-send-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }
+.cart-send-btn svg { width: 1.3em; height: 1.3em; fill: currentColor; }
+.cart-send-hint { margin: .6rem 0 0; padding: .6rem .75rem; background: var(--leaf-2); border-radius: 8px; color: var(--green-ink); font-size: .92rem; }
+.cart-send-alt { margin: .6rem 0 0; font-size: .9rem; color: var(--muted); text-align: center; }
+.cart-send-alt a, .cart-send-alt .linkish { color: var(--green); }

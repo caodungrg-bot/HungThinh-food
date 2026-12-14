@@ -6,6 +6,8 @@
   var openBtn = document.querySelector('[data-cart-open]');
   if (!dlg || !openBtn) return;
 
+  // biểu tượng rổ đi chợ
+  var BASKET = '<svg class="ic-basket" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 2.2a1 1 0 0 1 .3 1.4L6.8 9h10.4l-3.1-5.4a1 1 0 1 1 1.7-1L19.5 9H22a1 1 0 0 1 1 1.2l-.3 1.3a1 1 0 0 1-1 .8h-.3l-1.6 8.1A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.9-1.6L2.6 12.3h-.3a1 1 0 0 1-1-.8L1 10.2A1 1 0 0 1 2 9h2.5l3.7-6.5a1 1 0 0 1 1.4-.3zM8 14a1 1 0 0 0-1 1v3a1 1 0 1 0 2 0v-3a1 1 0 0 0-1-1zm4 0a1 1 0 0 0-1 1v3a1 1 0 1 0 2 0v-3a1 1 0 0 0-1-1zm4 0a1 1 0 0 0-1 1v3a1 1 0 1 0 2 0v-3a1 1 0 0 0-1-1z"/></svg>';
   var money = function (n) { return Math.round(n).toLocaleString('vi-VN') + ' đ'; };
   var qtyText = function (q) { return String(Math.round(q * 100) / 100).replace('.', ','); };
   var parseQty = function (v) {
@@ -92,7 +94,8 @@
       note.innerHTML = '';
       note.appendChild(document.createTextNode('Đã thêm ' + qtyText(q) + ' ' + d.unit + ' ' + d.name.toLowerCase() + ' (trong đơn: ' + qtyText(total) + ' ' + d.unit + '). '));
       var link = document.createElement('button');
-      link.type = 'button'; link.className = 'linkish'; link.textContent = 'Xem giỏ hàng và đặt hàng';
+      link.type = 'button'; link.className = 'linkish cart-link';
+      link.innerHTML = BASKET + '<span>Xem giỏ hàng và đặt hàng</span>';
       link.addEventListener('click', openCart);
       note.appendChild(link);
     });
@@ -159,16 +162,53 @@
       step('done');
       cart = []; save();
       form.elements.note.value = '';
-      var zalo = 'https://zalo.me/' + dlg.dataset.zalo;
-      return copy(text).then(function (ok) {
-        $('[data-done-copied]').hidden = !ok;
-        window.open(zalo, '_blank', 'noopener');
-      });
+      prepareExcel(j);
+      return copy(text).then(function (ok) { $('[data-done-copied]').hidden = !ok; });
     }).catch(function (x) {
       err.hidden = false; err.textContent = x.message;
     }).then(function () {
       sending = false; btn.disabled = false; btn.textContent = 'Đặt hàng qua Zalo';
     });
+  });
+
+  // ---- File Excel của đơn: điện thoại thì chia sẻ thẳng sang Zalo, máy tính thì tải về rồi mở Zalo
+  var excel = null; // { url, name, file }
+  var hint = $('[data-send-hint]');
+  function prepareExcel(j) {
+    excel = { url: j.excel, name: 'Don-hang-' + j.code + '.xlsx', file: null };
+    var a = $('[data-excel-link]');
+    a.href = j.excel; a.setAttribute('download', excel.name);
+    hint.hidden = true;
+    // tải sẵn file để lúc bấm nút chia sẻ được ngay (trình duyệt chỉ cho chia sẻ ngay khi bấm)
+    if (j.excel && window.File && navigator.canShare) {
+      var want = excel;
+      fetch(j.excel).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }).then(function (b) {
+        if (want === excel) excel.file = new File([b], excel.name, { type: b.type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      }).catch(function () { /* dùng cách tải về */ });
+    }
+  }
+  $('[data-send-zalo]').addEventListener('click', function () {
+    if (!excel || !excel.url) return;
+    var zalo = 'https://zalo.me/' + dlg.dataset.zalo;
+    var text = $('[data-done-text]').value;
+    if (excel.file && navigator.canShare && navigator.canShare({ files: [excel.file] })) {
+      navigator.share({ files: [excel.file], title: excel.name, text: text }).then(function () {
+        hint.hidden = false; hint.textContent = 'Đã chuyển file sang ứng dụng bạn chọn. Nếu chưa gửi, hãy chọn Zalo rồi chọn Hưng Thịnh Food (' + dlg.dataset.zalo + ').';
+      }, function (x) {
+        if (x && x.name === 'AbortError') return;
+        fallback();
+      });
+      hint.hidden = false; hint.textContent = 'Chọn Zalo, rồi chọn Hưng Thịnh Food (' + dlg.dataset.zalo + ') và bấm gửi.';
+      return;
+    }
+    fallback();
+    function fallback() {
+      var a = document.createElement('a');
+      a.href = excel.url; a.download = excel.name; document.body.appendChild(a); a.click(); a.remove();
+      window.open(zalo, '_blank', 'noopener');
+      hint.hidden = false;
+      hint.textContent = 'File ' + excel.name + ' đã tải về máy. Trong khung chat Zalo của cửa hàng vừa mở, bấm biểu tượng đính kèm (hoặc kéo thả file vào) rồi gửi.';
+    }
   });
 
   $('[data-copy]').addEventListener('click', function () {
