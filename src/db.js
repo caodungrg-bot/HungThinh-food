@@ -217,10 +217,6 @@ function savePrices(date, items) {
 }
 
 // ---------- Đơn hàng khách đặt trên web ----------
-// cột token: mã bí mật để khách tải file Excel của chính đơn mình (đơn cũ chưa có cột này thì thêm vào)
-if (!db.prepare('PRAGMA table_info(orders)').all().some((c) => c.name === 'token')) {
-  db.exec("ALTER TABLE orders ADD COLUMN token TEXT NOT NULL DEFAULT ''");
-}
 /** items: [{code, name, unit, qty, price}] (price null = liên hệ) */
 function createOrder({ name, phone, address, note, items }) {
   const total = items.reduce((t, it) => t + (it.price ? Math.round(it.price * it.qty) : 0), 0);
@@ -229,10 +225,9 @@ function createOrder({ name, phone, address, note, items }) {
   const n = db.prepare('SELECT COUNT(*) AS n FROM orders WHERE code LIKE ?').get(`DH${day}-%`).n + 1;
   let code = `DH${day}-${String(n).padStart(3, '0')}`;
   while (db.prepare('SELECT 1 FROM orders WHERE code = ?').get(code)) code += 'x';
-  const token = require('node:crypto').randomBytes(12).toString('hex');
-  db.prepare('INSERT INTO orders(code, name, phone, address, note, items, total, created_at, token) VALUES (?,?,?,?,?,?,?,?,?)')
-    .run(code, name, phone, address, note, JSON.stringify(items), total, now.toISOString(), token);
-  return { code, total, token, created_at: now.toISOString() };
+  db.prepare('INSERT INTO orders(code, name, phone, address, note, items, total, created_at) VALUES (?,?,?,?,?,?,?,?)')
+    .run(code, name, phone, address, note, JSON.stringify(items), total, now.toISOString());
+  return { code, total, created_at: now.toISOString() };
 }
 
 function parseOrder(o) { return o ? { ...o, items: JSON.parse(o.items) } : o; }

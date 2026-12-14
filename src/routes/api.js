@@ -2,7 +2,6 @@
 const express = require('express');
 const db = require('../db');
 const { isISODate } = require('../util');
-const { ordersWorkbook } = require('../excel');
 
 const router = express.Router();
 
@@ -58,24 +57,7 @@ router.post('/don-hang', (req, res) => {
 
   h.n++; hits.set(req.ip, h);
   const o = db.createOrder({ name, phone, address: clean(b.address, 300), note: clean(b.note, 1000), items });
-  res.json({ ok: true, code: o.code, total: o.total, items, excel: `/api/don-hang/${o.code}/excel?k=${o.token}` });
-});
-
-// File Excel của một đơn: khách tải về để gửi qua Zalo (cần mã bí mật k của đơn)
-router.get('/don-hang/:code/excel', async (req, res, next) => {
-  try {
-    const o = db.orderByCode(String(req.params.code));
-    const k = String(req.query.k || '');
-    if (!o || !o.token || k.length !== o.token.length || !require('node:crypto').timingSafeEqual(Buffer.from(k), Buffer.from(o.token))) {
-      return res.status(404).json({ error: 'Không tìm thấy đơn hàng.' });
-    }
-    const wb = ordersWorkbook([o], res.locals.site, o.code);
-    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    res.setHeader('Content-Disposition', `attachment; filename="Don-hang-${o.code}.xlsx"`);
-    res.setHeader('Cache-Control', 'private, no-store');
-    res.setHeader('X-Robots-Tag', 'noindex');
-    await wb.xlsx.write(res); res.end();
-  } catch (e) { next(e); }
+  res.json({ ok: true, code: o.code, total: o.total, items });
 });
 
 module.exports = router;

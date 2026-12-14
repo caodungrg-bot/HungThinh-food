@@ -162,53 +162,16 @@
       step('done');
       cart = []; save();
       form.elements.note.value = '';
-      prepareExcel(j);
-      return copy(text).then(function (ok) { $('[data-done-copied]').hidden = !ok; });
+      var zalo = 'https://zalo.me/' + dlg.dataset.zalo;
+      return copy(text).then(function (ok) {
+        $('[data-done-copied]').hidden = !ok;
+        window.open(zalo, '_blank', 'noopener');
+      });
     }).catch(function (x) {
       err.hidden = false; err.textContent = x.message;
     }).then(function () {
       sending = false; btn.disabled = false; btn.textContent = 'Đặt hàng qua Zalo';
     });
-  });
-
-  // ---- File Excel của đơn: điện thoại thì chia sẻ thẳng sang Zalo, máy tính thì tải về rồi mở Zalo
-  var excel = null; // { url, name, file }
-  var hint = $('[data-send-hint]');
-  function prepareExcel(j) {
-    excel = { url: j.excel, name: 'Don-hang-' + j.code + '.xlsx', file: null };
-    var a = $('[data-excel-link]');
-    a.href = j.excel; a.setAttribute('download', excel.name);
-    hint.hidden = true;
-    // tải sẵn file để lúc bấm nút chia sẻ được ngay (trình duyệt chỉ cho chia sẻ ngay khi bấm)
-    if (j.excel && window.File && navigator.canShare) {
-      var want = excel;
-      fetch(j.excel).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }).then(function (b) {
-        if (want === excel) excel.file = new File([b], excel.name, { type: b.type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      }).catch(function () { /* dùng cách tải về */ });
-    }
-  }
-  $('[data-send-zalo]').addEventListener('click', function () {
-    if (!excel || !excel.url) return;
-    var zalo = 'https://zalo.me/' + dlg.dataset.zalo;
-    var text = $('[data-done-text]').value;
-    if (excel.file && navigator.canShare && navigator.canShare({ files: [excel.file] })) {
-      navigator.share({ files: [excel.file], title: excel.name, text: text }).then(function () {
-        hint.hidden = false; hint.textContent = 'Đã chuyển file sang ứng dụng bạn chọn. Nếu chưa gửi, hãy chọn Zalo rồi chọn Hưng Thịnh Food (' + dlg.dataset.zalo + ').';
-      }, function (x) {
-        if (x && x.name === 'AbortError') return;
-        fallback();
-      });
-      hint.hidden = false; hint.textContent = 'Chọn Zalo, rồi chọn Hưng Thịnh Food (' + dlg.dataset.zalo + ') và bấm gửi.';
-      return;
-    }
-    fallback();
-    function fallback() {
-      var a = document.createElement('a');
-      a.href = excel.url; a.download = excel.name; document.body.appendChild(a); a.click(); a.remove();
-      window.open(zalo, '_blank', 'noopener');
-      hint.hidden = false;
-      hint.textContent = 'File ' + excel.name + ' đã tải về máy. Trong khung chat Zalo của cửa hàng vừa mở, bấm biểu tượng đính kèm (hoặc kéo thả file vào) rồi gửi.';
-    }
   });
 
   $('[data-copy]').addEventListener('click', function () {
