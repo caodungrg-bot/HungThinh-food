@@ -162,16 +162,25 @@
       step('done');
       cart = []; save();
       form.elements.note.value = '';
-      var zalo = 'https://zalo.me/' + dlg.dataset.zalo;
-      return copy(text).then(function (ok) {
-        $('[data-done-copied]').hidden = !ok;
-        window.open(zalo, '_blank', 'noopener');
-      });
+      $('[data-done-copied]').hidden = true;
+      // chép sẵn nếu trình duyệt cho phép; bấm "Gửi đơn qua Zalo" sẽ chép lại cho chắc
+      return copy(text).then(function () { $('[data-send-zalo]').focus(); });
     }).catch(function (x) {
       err.hidden = false; err.textContent = x.message;
     }).then(function () {
       sending = false; btn.disabled = false; btn.textContent = 'Đặt hàng qua Zalo';
     });
+  });
+
+  // Gửi đơn qua Zalo: chép nội dung đơn ngay trong lần bấm (trình duyệt điện thoại chỉ cho chép/mở ứng dụng khi khách bấm), rồi mở chat Zalo cửa hàng
+  $('[data-send-zalo]').addEventListener('click', function () {
+    var ta = $('[data-done-text]');
+    var done = function (ok) { $('[data-done-copied]').hidden = !ok; };
+    var ok = false;
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); ok = document.execCommand('copy'); } catch (x) { ok = false; }
+    try { ta.setSelectionRange(0, 0); ta.blur(); } catch (x) { /* bỏ qua */ }
+    if (ok) done(true); else copy(ta.value).then(done);
+    // để thẻ <a> tự mở zalo.me (tab mới / ứng dụng Zalo)
   });
 
   $('[data-copy]').addEventListener('click', function () {

@@ -574,3 +574,8 @@ span.ribbon-more { color: var(--muted); font-weight: 400; }
 .photo-nav.next { right: .75rem; }
 .photo-count { position: absolute; left: 50%; bottom: .75rem; transform: translateX(-50%); padding: .2rem .7rem; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: .8rem; white-space: nowrap; }
 @media (max-width: 560px) { .photo-nav { width: 40px; height: 40px; } .photo-nav svg { width: 20px; height: 20px; } }
+
+/* Bước gửi đơn qua Zalo */
+.cart-steps { margin: .25rem 0 .9rem; padding-left: 1.3rem; color: var(--ink); font-size: .95rem; }
+.cart-steps li { margin: .2rem 0; }
+.cart-send-zalo { display: flex; justify-content: center; width: 100%; margin-bottom: .6rem; font-size: 1.05rem; }
