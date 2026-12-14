@@ -121,8 +121,15 @@ db.prepare('UPDATE settings SET value = ? WHERE key = ? AND value = ?').run(DEFA
 function getSettings() {
   const rows = db.prepare('SELECT key, value FROM settings').all();
   const s = { ...DEFAULT_SETTINGS };
-  for (const r of rows) s[r.key] = r.value;
+  for (const r of rows) if (!r.key.startsWith('zbot_')) s[r.key] = r.value;
   return s;
+}
+
+// Thông tin Zalo Bot (bí mật, không đưa ra giao diện): zbot_token, zbot_chat, zbot_name
+function getSecret(key) { const r = db.prepare('SELECT value FROM settings WHERE key = ?').get(key); return r ? r.value : ''; }
+function setSecret(key, value) {
+  if (!value) db.prepare('DELETE FROM settings WHERE key = ?').run(key);
+  else db.prepare('INSERT INTO settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(key, String(value));
 }
 
 function saveSettings(obj) {
@@ -266,6 +273,7 @@ function reviewStats(productId) {
 }
 
 module.exports = {
+  getSecret, setSecret,
   addReview, reviewsOf, reviewStats,
   createOrder, orders, orderByCode,
   db, DB_FILE, DATA_DIR, UPLOAD_DIR, tx, categories, slides, getSettings, saveSettings, DEFAULT_SETTINGS,

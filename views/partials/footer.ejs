@@ -58,6 +58,13 @@
       </form>
     </div>
     <div data-cart-step="done" hidden>
+      <div data-done-sent hidden>
+        <p class="cart-done cart-sent">Đơn <b data-done-code></b> đã được gửi tới Zalo của cửa hàng. Cửa hàng sẽ nhắn lại để xác nhận giá và giờ giao.</p>
+        <p class="cart-done">Zalo của cửa hàng đã mở để bạn nhắn thêm nếu cần. Nếu chưa thấy, bấm nút bên dưới.</p>
+        <a class="btn btn-zalo cart-send-zalo" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Mở Zalo cửa hàng</a>
+        <p class="cart-list-title">Danh sách hàng bạn đã đặt:</p>
+      </div>
+      <div data-done-manual>
       <p class="cart-done">Đã nhận đơn <b data-done-code></b>. Gửi tin nhắn đơn hàng cho cửa hàng qua Zalo để được xác nhận:</p>
       <ol class="cart-steps">
         <li>Bấm <b>Gửi đơn qua Zalo</b>: nội dung đơn được chép sẵn và Zalo của cửa hàng mở ra.</li>
@@ -66,6 +73,7 @@
       </ol>
       <a class="btn btn-zalo cart-send-zalo" data-send-zalo href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Gửi đơn qua Zalo</a>
       <p class="cart-copied" data-done-copied hidden>Đã chép nội dung đơn, chỉ cần dán vào khung chat Zalo.</p>
+      </div>
       <textarea class="cart-msg" rows="8" readonly data-done-text aria-label="Nội dung đơn hàng"></textarea>
       <div class="cart-done-actions">
         <button class="btn btn-ghost" type="button" data-copy>Chép nội dung đơn</button>

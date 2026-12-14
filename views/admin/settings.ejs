@@ -13,6 +13,33 @@
   <label class="wide">Mã xác minh Google Search Console (không bắt buộc)<input name="google_verify" value="<%= site.google_verify %>" placeholder="Dán phần content=&quot;...&quot; của thẻ meta Google cấp" autocomplete="off"></label>
   <div class="wide actions"><button class="btn" type="submit">Lưu thông tin</button></div>
 </form>
+<section class="a-card zbot" id="zalo-bot">
+  <h2>Nhận đơn hàng qua Zalo</h2>
+  <% if (zbot.hasToken && zbot.chat) { %>
+  <p class="zbot-on">Đang bật: mỗi đơn khách đặt trên web được gửi tới Zalo của <b><%= zbot.name || 'bạn' %></b> qua bot.</p>
+  <% } else { %>
+  <p class="muted">Khi bật, mỗi đơn khách đặt trên web sẽ tự gửi danh sách hàng tới Zalo của bạn qua một Zalo Bot do bạn tạo (Zalo có gói miễn phí). Chỉ cần làm một lần:</p>
+  <ol class="zbot-steps">
+    <li>Mở Zalo, tìm <b>Zalo Bot Manager</b>, vào khung chat và chọn <b>Tạo bot</b>. Đặt tên bắt đầu bằng "Bot", ví dụ <i>Bot Hưng Thịnh Food</i>.</li>
+    <li>Zalo gửi cho bạn <b>Bot Token</b> (dạng 1234567890:AbCd...). Dán vào ô bên dưới và bấm <b>Lưu mã bot</b>.</li>
+    <li>Trong Zalo, mở bot vừa tạo và nhắn một tin bất kỳ, ví dụ "xin chào".</li>
+    <li>Quay lại đây, bấm <b>Kết nối Zalo của tôi</b>.</li>
+  </ol>
+  <% } %>
+  <form method="post" action="/admin/zalo-bot" class="zbot-row">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Bot Token<input name="token" type="password" autocomplete="off" placeholder="<%= zbot.hasToken ? 'Đã lưu (dán mã mới để thay)' : 'Dán Bot Token Zalo gửi cho bạn' %>"></label>
+    <button class="btn btn-ghost" name="action" value="token">Lưu mã bot</button>
+  </form>
+  <% if (zbot.hasToken) { %>
+  <form method="post" action="/admin/zalo-bot" class="zbot-actions">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <button class="btn" name="action" value="connect"><%= zbot.chat ? 'Kết nối lại Zalo khác' : 'Kết nối Zalo của tôi' %></button>
+    <% if (zbot.chat) { %><button class="btn btn-ghost" name="action" value="test">Gửi tin thử</button><% } %>
+    <button class="btn-lite danger" name="action" value="clear" data-confirm="Ngắt kết nối Zalo Bot? Đơn mới sẽ không gửi qua Zalo nữa.">Ngắt kết nối</button>
+  </form>
+  <% } %>
+</section>
 <section class="a-card">
   <h2>Sao lưu dữ liệu</h2>
   <p class="muted">Tải về toàn bộ cơ sở dữ liệu (giá, mặt hàng, liên hệ). Nên tải mỗi tuần và trước khi deploy lại.</p>

@@ -615,3 +615,5 @@ span.ribbon-more { color: var(--muted); font-weight: 400; }
 .rate-in input:checked ~ label, .rate-in label:hover, .rate-in label:hover ~ label { color: #E8A317; }
 .rate-in input:focus-visible + label { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 4px; }
 @media (max-width: 820px) { .rv-grid { grid-template-columns: 1fr; } }
+.cart-sent { background: var(--green-bg); color: var(--green-ink); padding: .7rem .9rem; border-radius: 8px; font-weight: 600; }
+.cart-list-title { margin: .4rem 0 .3rem; font-weight: 600; }

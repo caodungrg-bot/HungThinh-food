@@ -147,6 +147,10 @@
       return;
     }
     err.hidden = true; sending = true;
+    // Mở sẵn tab cho Zalo ngay lúc khách bấm (trình duyệt chặn mở tab sau khi chờ máy chủ trả lời)
+    var zalo = 'https://zalo.me/' + dlg.dataset.zalo;
+    var win = null;
+    try { win = window.open('', '_blank'); if (win) { win.opener = null; win.document.title = 'Đang mở Zalo...'; } } catch (x) { win = null; }
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = 'Đang gửi đơn...';
     try { localStorage.setItem(INFO, JSON.stringify({ name: f.name, phone: f.phone, address: f.address })); } catch (x) { /* bỏ qua */ }
@@ -157,8 +161,11 @@
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'Chưa gửi được đơn. Hãy thử lại hoặc nhắn Zalo trực tiếp.'); return j; });
     }).then(function (j) {
       var text = orderText(j.code, j.items || cart, j.total || 0, f);
-      $('[data-done-code]').textContent = j.code;
+      dlg.querySelectorAll('[data-done-code]').forEach(function (el) { el.textContent = j.code; });
       $('[data-done-text]').value = text;
+      $('[data-done-sent]').hidden = !j.sentToZalo;
+      $('[data-done-manual]').hidden = !!j.sentToZalo;
+      if (win && !win.closed) { try { win.location.href = zalo; } catch (x) { /* bỏ qua */ } }
       step('done');
       cart = []; save();
       form.elements.note.value = '';
@@ -166,6 +173,7 @@
       // chép sẵn nếu trình duyệt cho phép; bấm "Gửi đơn qua Zalo" sẽ chép lại cho chắc
       return copy(text).then(function () { $('[data-send-zalo]').focus(); });
     }).catch(function (x) {
+      if (win && !win.closed) win.close();
       err.hidden = false; err.textContent = x.message;
     }).then(function () {
       sending = false; btn.disabled = false; btn.textContent = 'Đặt hàng qua Zalo';

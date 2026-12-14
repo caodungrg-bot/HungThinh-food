@@ -30,3 +30,4 @@
 </header>
 <main class="a-main">
 <% if (flash) { %><p class="flash" role="status"><%= flash %></p><% } %>
+<% if (typeof flashErr !== 'undefined' && flashErr) { %><p class="flash err" role="alert"><%= flashErr %></p><% } %>

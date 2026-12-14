@@ -42,6 +42,7 @@ router.use((req, res, next) => {
   res.locals.newOrders = db.db.prepare('SELECT COUNT(*) AS n FROM orders WHERE is_done = 0').get().n;
   res.locals.newReviews = db.db.prepare('SELECT COUNT(*) AS n FROM reviews WHERE status = 0').get().n;
   res.locals.flash = req.query.ok || null;
+  res.locals.flashErr = req.query.err || null;
   next();
 });
 
@@ -293,7 +294,48 @@ router.post('/slider', imgUpload.single('photo'), async (req, res) => {
 });
 
 // ---------- Cài đặt & sao lưu ----------
-router.get('/cai-dat', (req, res) => res.render('admin/settings', { title: 'Thông tin cửa hàng' }));
+router.get('/cai-dat', (req, res) => res.render('admin/settings', {
+  title: 'Thông tin cửa hàng',
+  zbot: { hasToken: !!db.getSecret('zbot_token'), chat: db.getSecret('zbot_chat'), name: db.getSecret('zbot_name') },
+}));
+
+// Kết nối Zalo Bot để nhận đơn hàng qua Zalo
+router.post('/zalo-bot', async (req, res) => {
+  const zalobot = require('../zalobot');
+  const back = (k, msg) => res.redirect(`/admin/cai-dat?${k}=${encodeURIComponent(msg)}#zalo-bot`);
+  const a = req.body.action;
+  try {
+    if (a === 'clear') {
+      ['zbot_token', 'zbot_chat', 'zbot_name'].forEach((k) => db.setSecret(k, ''));
+      return back('ok', 'Đã ngắt kết nối Zalo Bot. Đơn mới sẽ không gửi qua Zalo nữa.');
+    }
+    if (a === 'token') {
+      const token = String(req.body.token || '').trim();
+      if (!/^\d+:[\w-]+$/.test(token)) return back('err', 'Mã bot (Bot Token) chưa đúng dạng. Hãy dán nguyên mã Zalo gửi cho bạn, ví dụ 1234567890:AbCd...');
+      await zalobot.checkToken(token);
+      db.setSecret('zbot_token', token); db.setSecret('zbot_chat', ''); db.setSecret('zbot_name', '');
+      return back('ok', 'Đã lưu mã bot. Bước tiếp: dùng Zalo nhắn cho bot một tin bất kỳ, rồi bấm "Kết nối Zalo của tôi".');
+    }
+    const token = db.getSecret('zbot_token');
+    if (!token) return back('err', 'Hãy lưu mã bot (Bot Token) trước.');
+    if (a === 'connect') {
+      const c = await zalobot.latestChat(token, 20);
+      if (!c) return back('err', 'Chưa thấy tin nhắn nào gửi tới bot. Hãy mở Zalo, nhắn cho bot một tin (ví dụ "xin chào"), rồi bấm lại "Kết nối Zalo của tôi" trong vòng 1 phút.');
+      db.setSecret('zbot_chat', c.chatId); db.setSecret('zbot_name', c.name);
+      await zalobot.sendText(token, c.chatId, '✅ Đã kết nối với website Hưng Thịnh Food. Đơn khách đặt trên web sẽ được gửi vào đây.');
+      return back('ok', `Đã kết nối. Đơn hàng mới sẽ gửi tới Zalo của ${c.name || 'bạn'}.`);
+    }
+    if (a === 'test') {
+      const chat = db.getSecret('zbot_chat');
+      if (!chat) return back('err', 'Chưa kết nối Zalo của bạn với bot.');
+      await zalobot.sendText(token, chat, '🔔 Tin nhắn thử từ website Hưng Thịnh Food: kết nối đang hoạt động.');
+      return back('ok', 'Đã gửi tin nhắn thử. Hãy kiểm tra Zalo.');
+    }
+    return back('err', 'Thao tác không hợp lệ.');
+  } catch (e) {
+    return back('err', `Zalo Bot báo lỗi: ${e.message}`);
+  }
+});
 
 router.post('/cai-dat', (req, res) => {
   db.saveSettings(req.body);
