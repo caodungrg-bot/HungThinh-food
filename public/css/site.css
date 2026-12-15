@@ -618,3 +618,17 @@ span.ribbon-more { color: var(--muted); font-weight: 400; }
 .cart-sent { background: var(--green-bg); color: var(--green-ink); padding: .7rem .9rem; border-radius: 8px; font-weight: 600; }
 .cart-list-title { margin: .4rem 0 .3rem; font-weight: 600; }
 .cart-copy-note { margin: .75rem 0 0; padding: .7rem .9rem; background: #FFF6D6; border-left: 4px solid var(--yellow); border-radius: 8px; color: var(--ink); font-size: .95rem; line-height: 1.5; }
+
+/* Thanh tìm sản phẩm ở đầu trang Sản phẩm */
+.page-banner .wrap:has(.banner-search) { display: grid; grid-template-columns: 1fr minmax(0, 440px); column-gap: 2rem; align-items: center; }
+.page-banner .wrap:has(.banner-search) > :not(.banner-search) { grid-column: 1; }
+.banner-search { grid-column: 2; grid-row: 1 / span 2; }
+.banner-search input { min-height: 52px; font-size: 1rem; border-color: transparent; }
+.banner-search input:focus { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(245,184,0,.4); }
+.products-page [hidden] { display: none !important; }
+.search-status { margin: 0 0 1rem; font-weight: 600; color: var(--green-ink); }
+.searching .ribbon-more { display: none; }
+@media (max-width: 720px) {
+  .page-banner .wrap:has(.banner-search) { grid-template-columns: minmax(0, 1fr); }
+  .banner-search { grid-column: 1; grid-row: auto; margin-top: 1rem; }
+}

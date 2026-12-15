@@ -2,6 +2,13 @@
   <div class="wrap">
     <h1><%= heading %></h1>
     <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><% (typeof trail !== 'undefined' ? trail : []).forEach(function (t) { %><span aria-hidden="true">/</span><% if (t[1]) { %><a href="<%= t[1] %>"><%= t[0] %></a><% } else { %><span aria-current="page"><%= t[0] %></span><% } %><% }) %></nav>
+    <% if (typeof search !== 'undefined' && search) { %>
+    <form class="search banner-search" role="search" action="/san-pham" method="get" data-product-search>
+      <label class="sr" for="pq">Tìm sản phẩm</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="pq" name="q" type="search" placeholder="Tìm sản phẩm, ví dụ: cà chua" autocomplete="off" enterkeyhint="search">
+    </form>
+    <% } %>
   </div>
 </section>
 <script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Trang chủ', '/']].concat(typeof trail !== 'undefined' ? trail : []).map(function (t, i, a) { var it = { '@type': 'ListItem', position: i + 1, name: t[0] }; var href = t[1] || (i === a.length - 1 ? path : ''); if (href) it.item = baseUrl + href.replace(/#.*$/, ''); return it; }) }).replace(/</g, '\\u003c') %></script>

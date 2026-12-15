@@ -243,3 +243,60 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) location.href = (dx < 0 ? next : prev).href;
   });
 })();
+
+/* Trang Sản phẩm: lọc ngay khi gõ, có dấu hay không dấu đều tìm được */
+(function () {
+  var form = document.querySelector('[data-product-search]');
+  var box = document.getElementById('ket-qua');
+  if (!form || !box) return;
+  var input = form.querySelector('input');
+  var status = box.querySelector('[data-search-status]');
+  var empty = box.querySelector('[data-search-empty]');
+  var clean = function (s) { return ' ' + String(s || '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };
+  var fold = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); };
+  var items = Array.prototype.map.call(box.querySelectorAll('li[data-name]'), function (li) {
+    var n = clean(li.dataset.name);
+    return { li: li, name: n, plain: fold(n) };
+  });
+  var blocks = Array.prototype.map.call(box.querySelectorAll('.cat-block'), function (b) {
+    var link = document.querySelector('.cat-jump a[href="#' + b.id + '"]');
+    var count = link && link.querySelector('small');
+    return { el: b, link: link, count: count, total: count ? count.textContent : '' };
+  });
+  // mỗi từ khách gõ phải khớp đầu một từ trong tên
+  var match = function (key, text) {
+    var words = text.trim().split(' ');
+    return items.filter(function (it) { return words.every(function (w) { return it[key].indexOf(' ' + w) !== -1; }); });
+  };
+
+  function apply() {
+    var term = clean(input.value);
+    var on = !!term.trim();
+    var hits = items;
+    if (on) {
+      // gõ có dấu: ưu tiên đúng dấu ("cà" không ra "cải"); không có thì tìm không dấu
+      hits = term !== fold(term) ? match('name', term) : [];
+      if (!hits.length) hits = match('plain', fold(term));
+    }
+    items.forEach(function (it) { it.li.hidden = hits.indexOf(it) === -1; });
+    blocks.forEach(function (b) {
+      var found = b.el.querySelectorAll('li[data-name]:not([hidden])').length;
+      var hide = on && !found;
+      if (b.count) b.count.textContent = on ? found : b.total;
+      b.el.hidden = hide;
+      if (b.link) b.link.hidden = hide;
+    });
+    box.classList.toggle('searching', on);
+    status.hidden = !on || !hits.length;
+    status.textContent = on ? 'Tìm thấy ' + hits.length + ' mặt hàng cho "' + input.value.trim() + '"' : '';
+    empty.hidden = !on || hits.length > 0;
+    var url = new URL(location.href);
+    if (on) { url.searchParams.set('q', input.value.trim()); url.hash = ''; } else url.searchParams.delete('q');
+    if (url.href !== location.href) history.replaceState(null, '', url);
+  }
+  input.addEventListener('input', apply);
+  form.addEventListener('submit', function (e) { e.preventDefault(); apply(); input.blur(); });
+  var q = new URLSearchParams(location.search).get('q');
+  if (q) input.value = q;
+  if (input.value) apply();
+})();
