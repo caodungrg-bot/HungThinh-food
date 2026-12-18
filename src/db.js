@@ -105,8 +105,8 @@ fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const DEFAULT_SETTINGS = {
   company: 'Công ty TNHH TM Hưng Thịnh Food',
-  phone: '0969 769 443',
-  zalo: '0969769443',
+  phone: '0397 497 954',
+  zalo: '0397497954',
   email: 'congtyhungthinhfood@gmail.com',
   address: 'Số 141, Quốc Lộ 1A, Phường Tam Bình, Thành Phố Hồ Chí Minh',
   hours: 'Nhận đơn 7:00 – 24:00, giao hàng 24/7',
@@ -116,6 +116,11 @@ const DEFAULT_SETTINGS = {
   facebook: 'https://www.facebook.com/profile.php?id=61597435991560',
   freeship_kg: '30', // đơn từ bao nhiêu kg thì miễn phí vận chuyển
 };
+
+// Đổi số điện thoại, Zalo cũ sang số mới (nếu chưa từng sửa khác đi trong trang quản trị)
+for (const [key, olds] of [['phone', ['0969 769 443', '0969769443', '0969.769.443']], ['zalo', ['0969769443', '0969 769 443']]]) {
+  for (const old of olds) db.prepare('UPDATE settings SET value = ? WHERE key = ? AND value = ?').run(DEFAULT_SETTINGS[key], key, old);
+}
 
 // Đổi giờ làm việc cũ (nếu chưa từng sửa trong trang quản trị) sang giờ mới
 for (const old of ['Nhận đơn 7:00 – 22:00, giao hàng 3:00 – 7:00 sáng hằng ngày', 'Nhận đơn 7:00 – 24:00, giao hàng 0:00 – 12:00, hoạt động 24/7']) {
