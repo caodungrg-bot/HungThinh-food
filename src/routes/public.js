@@ -129,7 +129,7 @@ router.get('/nguon-anh', (req, res) => {
 });
 
 router.get('/gioi-thieu', (req, res) => res.render('about', { title: 'Giới thiệu Hưng Thịnh Food, nông sản chợ Thủ Đức', description: 'Hưng Thịnh Food thu mua rau củ, trái cây mỗi ngày tại chợ đầu mối Thủ Đức và các vùng trồng Đà Lạt, miền Tây, Củ Chi; cung cấp cho nhà hàng, bếp ăn, trường học và gia đình tại TP.HCM.' }));
-router.get('/van-chuyen', (req, res) => res.render('shipping', { title: 'Dịch vụ vận chuyển miễn phí' }));
+router.get('/van-chuyen', (req, res) => res.render('shipping', { title: 'Vận chuyển, miễn phí cho đơn từ ' + util.freeKg(res.locals.site) + 'kg' }));
 
 router.get('/lien-he', (req, res) => res.render('contact', { title: 'Liên hệ đặt hàng, báo giá', description: 'Liên hệ Hưng Thịnh Food để đặt rau củ, trái cây và nhận báo giá sỉ: điện thoại, Zalo, địa chỉ và bản đồ.', sent: req.query.sent === '1', error: null, form: { kind: req.query.loai === 'nha-hang' ? 'Nhà hàng, quán ăn' : '' } }));
 

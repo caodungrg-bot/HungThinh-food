@@ -77,4 +77,12 @@ function srcset(prefix) {
   return _seen.get(prefix) ? `${ver(prefix + '-s.webp')} 360w, ${ver(prefix + '-s2.webp')} 720w` : '';
 }
 
-module.exports = { srcset, img, TZ, todayVN, isISODate, addDays, fmtDate, fmtTime, fmtMoney, slugify, parseMoney };
+// Miễn phí vận chuyển theo tổng số kg (chỉ cộng các mặt hàng tính theo kg)
+function freeKg(site) { const n = Number(String((site && site.freeship_kg) || '').replace(',', '.')); return n > 0 ? n : 30; }
+function shipInfo(items, site) {
+  const min = freeKg(site);
+  const kg = Math.round((items || []).reduce((t, it) => t + (String(it.unit).trim().toLowerCase() === 'kg' ? Number(it.qty) || 0 : 0), 0) * 100) / 100;
+  return { min, kg, free: kg >= min, need: Math.max(0, Math.round((min - kg) * 100) / 100) };
+}
+
+module.exports = { freeKg, shipInfo, srcset, img, TZ, todayVN, isISODate, addDays, fmtDate, fmtTime, fmtMoney, slugify, parseMoney };

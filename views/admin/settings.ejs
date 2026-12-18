@@ -10,6 +10,7 @@
   <label class="wide">Địa chỉ<input name="address" value="<%= site.address %>"></label>
   <label class="wide">Đường dẫn Fanpage Facebook (để trống để ẩn nút)<input name="facebook" type="url" value="<%= site.facebook %>" placeholder="https://www.facebook.com/..."></label>
   <label class="wide">Giờ làm việc<input name="hours" value="<%= site.hours %>"></label>
+  <label>Miễn phí vận chuyển cho đơn từ (kg)<input name="freeship_kg" inputmode="decimal" value="<%= site.freeship_kg %>" placeholder="30"></label>
   <label class="wide">Ghi chú về giá (hiện trên bảng giá)<textarea name="wholesale_note" rows="3"><%= site.wholesale_note %></textarea></label>
   <label class="wide">Mã xác minh Google Search Console (không bắt buộc)<input name="google_verify" value="<%= site.google_verify %>" placeholder="Dán phần content=&quot;...&quot; của thẻ meta Google cấp" autocomplete="off"></label>
   <div class="wide actions"><button class="btn" type="submit">Lưu thông tin</button></div>

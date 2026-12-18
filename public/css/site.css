@@ -642,3 +642,18 @@ span.ribbon-more { color: var(--muted); font-weight: 400; }
   .page-banner .wrap:has(.banner-search) { grid-template-columns: minmax(0, 1fr); }
   .banner-search { grid-column: 1; grid-row: auto; margin-top: 1rem; }
 }
+
+/* Miễn phí vận chuyển theo số kg trong giỏ */
+.freeship { margin: -.25rem 0 1rem; padding: .75rem .9rem; border-radius: 10px; background: var(--leaf-2); }
+.freeship[hidden] { display: none; }
+.fs-msg { display: flex; align-items: center; gap: .5rem; margin: 0; font-weight: 700; color: var(--green-800); }
+.fs-msg svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.fs-bar { height: 8px; margin: .55rem 0 .4rem; border-radius: 999px; background: rgba(255,255,255,.8); overflow: hidden; }
+.fs-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--green); transition: width .3s ease; }
+.fs-sub { margin: 0; font-size: .85rem; color: var(--muted); }
+.fs-sub:empty { display: none; }
+.freeship.ok { background: var(--green); }
+.freeship.ok .fs-msg { color: #fff; }
+.freeship.ok .fs-bar { display: none; }
+@media (prefers-reduced-motion: reduce) { .fs-bar i { transition: none; } }
+.order-free { margin: .4rem 0 0; font-size: .9rem; font-weight: 600; color: var(--green-800); }

@@ -39,7 +39,7 @@
       '@type': ['WholesaleStore', 'GroceryStore'], '@id': baseUrl + '/#cuahang',
       name: 'HUNG THINH FOOD', legalName: site.company, url: baseUrl + '/',
       logo: baseUrl + '/img/logo-full.png', image: baseUrl + '/img/og-cover.jpg',
-      description: 'Cung cấp rau củ, trái cây, nấm và gia vị từ chợ đầu mối Thủ Đức; bảng giá cập nhật mỗi ngày, giao hàng tận nơi miễn phí.',
+      description: 'Cung cấp rau củ, trái cây, nấm và gia vị từ chợ đầu mối Thủ Đức; bảng giá cập nhật mỗi ngày, giao hàng tận nơi, miễn phí vận chuyển cho đơn từ ' + u.freeKg(site) + 'kg.',
       telephone: '+84' + String(site.phone).replace(/\D/g, '').replace(/^0/, ''), email: site.email,
       address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'Thủ Đức', addressRegion: 'TP. Hồ Chí Minh', addressCountry: 'VN' },
       areaServed: [{ '@type': 'City', name: 'Thành phố Hồ Chí Minh' }, { '@type': 'AdministrativeArea', name: 'Bình Dương' }],

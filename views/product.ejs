@@ -2,7 +2,7 @@
   var _price = row && row.wholesale;
   var _ld = {
     '@type': 'Product', name: p.name, sku: p.code, category: p.category_name,
-    description: p.name + ' tươi từ chợ đầu mối Thủ Đức' + (p.origin ? ', nguồn hàng ' + p.origin : '') + '. Bán sỉ và lẻ theo ' + p.unit + ', giao hàng tận nơi miễn phí tại TP.HCM.',
+    description: p.name + ' tươi từ chợ đầu mối Thủ Đức' + (p.origin ? ', nguồn hàng ' + p.origin : '') + '. Bán sỉ và lẻ theo ' + p.unit + ', giao hàng tận nơi tại TP.HCM, miễn phí vận chuyển cho đơn từ ' + u.freeKg(site) + 'kg.',
     brand: { '@type': 'Brand', name: 'HUNG THINH FOOD' },
     url: canonical,
   };
@@ -58,6 +58,7 @@
         <button class="btn btn-primary" type="submit">Thêm vào đơn hàng</button>
       </div>
       <p id="qty-hint" class="order-hint">Nhập số bất kỳ, ví dụ 2,5 hoặc 30. Chọn xong các món, mở giỏ hàng để đặt qua Zalo.</p>
+      <p class="order-free">Đơn từ <%= u.freeKg(site) %>kg trở lên được miễn phí vận chuyển (Free Ship).</p>
       <p class="order-added" role="status" hidden></p>
     </form>
     <div class="hero-actions">

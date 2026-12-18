@@ -59,6 +59,31 @@
       list.appendChild(li);
     });
     $('[data-cart-total]').textContent = money(total);
+    renderShip();
+  }
+
+  // Miễn phí vận chuyển khi tổng các món tính theo kg đạt mốc (mặc định 30kg)
+  var FREE_KG = Number(dlg.dataset.freekg) || 30;
+  function shipInfo(items) {
+    var kg = 0;
+    items.forEach(function (it) { if (String(it.unit).trim().toLowerCase() === 'kg') kg += Number(it.qty) || 0; });
+    kg = Math.round(kg * 100) / 100;
+    return { kg: kg, free: kg >= FREE_KG, need: Math.max(0, Math.round((FREE_KG - kg) * 100) / 100) };
+  }
+  function renderShip() {
+    var box = $('[data-freeship]');
+    if (!box) return;
+    box.hidden = !cart.length;
+    var s = shipInfo(cart);
+    box.classList.toggle('ok', s.free);
+    $('[data-fs-bar]').style.width = Math.min(100, s.kg / FREE_KG * 100) + '%';
+    if (s.free) {
+      $('[data-fs-text]').textContent = 'Đơn ' + qtyText(s.kg) + ' kg được miễn phí vận chuyển (Free Ship)';
+      $('[data-fs-sub]').textContent = '';
+    } else {
+      $('[data-fs-text]').textContent = 'Đặt thêm ' + qtyText(s.need) + ' kg để được miễn phí vận chuyển';
+      $('[data-fs-sub]').textContent = 'Đơn hiện có ' + qtyText(s.kg) + ' kg. Đơn dưới ' + qtyText(FREE_KG) + ' kg: phí vận chuyển sẽ báo khi xác nhận đơn.';
+    }
   }
 
   function add(item) {
@@ -125,6 +150,9 @@
       lines.push((i + 1) + '. ' + it.name + ': ' + qtyText(it.qty) + ' ' + it.unit + (it.price ? ' x ' + money(it.price) + ' = ' + money(it.price * it.qty) : ' (giá liên hệ)'));
     });
     lines.push('', 'Tạm tính: ' + money(total));
+    var s = shipInfo(items);
+    if (s.kg) lines.push('Tổng khối lượng: ' + qtyText(s.kg) + ' kg');
+    lines.push(s.free ? 'Vận chuyển: Miễn phí (đơn từ ' + qtyText(FREE_KG) + ' kg)' : 'Vận chuyển: báo phí khi xác nhận (đơn dưới ' + qtyText(FREE_KG) + ' kg)');
     if (f.note) lines.push('Ghi chú: ' + f.note);
     return lines.join('\n');
   }

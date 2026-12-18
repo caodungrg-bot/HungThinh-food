@@ -1,7 +1,7 @@
 'use strict';
 const express = require('express');
 const db = require('../db');
-const { isISODate, fmtMoney } = require('../util');
+const { isISODate, fmtMoney, shipInfo } = require('../util');
 const zalobot = require('../zalobot');
 
 // Nội dung tin nhắn đơn hàng gửi tới Zalo của chủ cửa hàng
@@ -14,6 +14,9 @@ function orderMessage(o, base) {
     lines.push(`${i + 1}. ${it.name}: ${q(it.qty)} ${it.unit}` + (it.price ? ` x ${fmtMoney(it.price)} đ = ${fmtMoney(Math.round(it.price * it.qty))} đ` : ' (giá liên hệ)'));
   });
   lines.push('', `Tạm tính: ${fmtMoney(o.total)} đ`);
+  const s = shipInfo(o.items, db.getSettings());
+  if (s.kg) lines.push(`Tổng khối lượng: ${q(s.kg)} kg`);
+  lines.push(s.free ? `Vận chuyển: MIỄN PHÍ (đơn từ ${q(s.min)} kg)` : `Vận chuyển: báo phí khi xác nhận (đơn dưới ${q(s.min)} kg)`);
   if (o.note) lines.push(`Ghi chú: ${o.note}`);
   if (base) lines.push('', `Xem và tải Excel: ${base}/admin/don-hang`);
   return lines.join('\n');

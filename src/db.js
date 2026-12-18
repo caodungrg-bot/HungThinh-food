@@ -114,6 +114,7 @@ const DEFAULT_SETTINGS = {
   map_query: 'Số 141 Quốc Lộ 1A, Phường Tam Bình, Thành Phố Hồ Chí Minh',
   google_verify: '',
   facebook: 'https://www.facebook.com/profile.php?id=61597435991560',
+  freeship_kg: '30', // đơn từ bao nhiêu kg thì miễn phí vận chuyển
 };
 
 // Đổi giờ làm việc cũ (nếu chưa từng sửa trong trang quản trị) sang giờ mới
