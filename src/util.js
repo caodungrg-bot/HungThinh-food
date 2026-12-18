@@ -85,4 +85,23 @@ function shipInfo(items, site) {
   return { min, kg, free: kg >= min, need: Math.max(0, Math.round((min - kg) * 100) / 100) };
 }
 
-module.exports = { freeKg, shipInfo, srcset, img, TZ, todayVN, isISODate, addDays, fmtDate, fmtTime, fmtMoney, slugify, parseMoney };
+// Nội dung đơn hàng dạng tin nhắn (gửi Zalo, sao chép trong trang quản trị)
+function orderText(o, site, title = 'ĐƠN HÀNG') {
+  const q = (n) => String(Math.round(n * 100) / 100).replace('.', ',');
+  const lines = [`${title} ${o.code}`];
+  if (o.created_at) lines.push(`Đặt lúc: ${fmtTime(o.created_at)}, ${fmtDate(todayVN(new Date(o.created_at)))}`);
+  lines.push(`Khách: ${o.name} - ${o.phone}`);
+  if (o.address) lines.push(`Giao đến: ${o.address}`);
+  lines.push('');
+  o.items.forEach((it, i) => {
+    lines.push(`${i + 1}. ${it.name}: ${q(it.qty)} ${it.unit}` + (it.price ? ` x ${fmtMoney(it.price)} đ = ${fmtMoney(Math.round(it.price * it.qty))} đ` : ' (giá liên hệ)'));
+  });
+  lines.push('', `Tạm tính: ${fmtMoney(o.total)} đ`);
+  const s = shipInfo(o.items, site);
+  if (s.kg) lines.push(`Tổng khối lượng: ${q(s.kg)} kg`);
+  lines.push(s.free ? `Vận chuyển: MIỄN PHÍ (đơn từ ${q(s.min)} kg)` : `Vận chuyển: báo phí khi xác nhận (đơn dưới ${q(s.min)} kg)`);
+  if (o.note) lines.push(`Ghi chú: ${o.note}`);
+  return lines.join('\n');
+}
+
+module.exports = { orderText, freeKg, shipInfo, srcset, img, TZ, todayVN, isISODate, addDays, fmtDate, fmtTime, fmtMoney, slugify, parseMoney };

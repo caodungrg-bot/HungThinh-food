@@ -38,6 +38,7 @@
     <form method="post" action="/admin/don-hang/<%= o.code %>" class="inline">
       <input type="hidden" name="_csrf" value="<%= csrf %>">
       <input type="hidden" name="ngay" value="<%= day %>">
+      <button type="button" class="btn-lite copy-order" data-copy="<%= u.orderText(o, site) %>"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Sao chép nội dung đơn</span></button>
       <a class="btn-lite" href="/admin/don-hang/<%= o.code %>/excel">Tải Excel</a>
       <button class="btn-lite" name="action" value="toggle"><%= o.is_done ? 'Đánh dấu chưa xử lý' : 'Đánh dấu đã xử lý' %></button>
       <button class="btn-lite danger" name="action" value="delete" data-confirm="Xóa đơn <%= o.code %> của <%= o.name %>?">Xóa</button>

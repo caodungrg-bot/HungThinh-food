@@ -1,25 +1,14 @@
 'use strict';
 const express = require('express');
 const db = require('../db');
-const { isISODate, fmtMoney, shipInfo } = require('../util');
+const { isISODate, orderText } = require('../util');
 const zalobot = require('../zalobot');
 
 // Nội dung tin nhắn đơn hàng gửi tới Zalo của chủ cửa hàng
 function orderMessage(o, base) {
-  const q = (n) => String(Math.round(n * 100) / 100).replace('.', ',');
-  const lines = [`🛒 ĐƠN HÀNG MỚI ${o.code}`, `Khách: ${o.name} - ${o.phone}`];
-  if (o.address) lines.push(`Giao đến: ${o.address}`);
-  lines.push('');
-  o.items.forEach((it, i) => {
-    lines.push(`${i + 1}. ${it.name}: ${q(it.qty)} ${it.unit}` + (it.price ? ` x ${fmtMoney(it.price)} đ = ${fmtMoney(Math.round(it.price * it.qty))} đ` : ' (giá liên hệ)'));
-  });
-  lines.push('', `Tạm tính: ${fmtMoney(o.total)} đ`);
-  const s = shipInfo(o.items, db.getSettings());
-  if (s.kg) lines.push(`Tổng khối lượng: ${q(s.kg)} kg`);
-  lines.push(s.free ? `Vận chuyển: MIỄN PHÍ (đơn từ ${q(s.min)} kg)` : `Vận chuyển: báo phí khi xác nhận (đơn dưới ${q(s.min)} kg)`);
-  if (o.note) lines.push(`Ghi chú: ${o.note}`);
-  if (base) lines.push('', `Xem và tải Excel: ${base}/admin/don-hang`);
-  return lines.join('\n');
+  let t = orderText(o, db.getSettings(), '🛒 ĐƠN HÀNG MỚI');
+  if (base) t += `\n\nXem và tải Excel: ${base}/admin/don-hang`;
+  return t;
 }
 
 // Gửi đơn tới Zalo chủ cửa hàng (nếu đã kết nối Zalo Bot trong trang quản trị). Trả về true nếu gửi được.

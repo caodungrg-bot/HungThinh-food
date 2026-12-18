@@ -36,17 +36,19 @@
     var b = e.target.closest('[data-copy]');
     if (!b) return;
     var label = b.querySelector('span');
+    if (!b.dataset.label) b.dataset.label = label.textContent;
     copyText(b.dataset.copy).then(function () {
       b.classList.add('done'); label.textContent = 'Đã chép';
     }, function () {
       // Không chép tự động được: bôi đen sẵn mã đơn để bấm Ctrl+C
-      var code = b.parentNode.querySelector('b');
+      var code = b.closest('.o-code') && b.parentNode.querySelector('b');
+      if (!code) { label.textContent = 'Chưa chép được, thử lại'; return; }
       var r = document.createRange(); r.selectNodeContents(code);
       var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
       label.textContent = 'Bấm Ctrl+C';
     });
     clearTimeout(b._t);
-    b._t = setTimeout(function () { b.classList.remove('done'); label.textContent = 'Sao chép'; }, 2500);
+    b._t = setTimeout(function () { b.classList.remove('done'); label.textContent = b.dataset.label; }, 2500);
   });
 
   // Hỏi lại trước khi xóa
