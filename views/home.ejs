@@ -59,7 +59,6 @@
         <% if (r.image) { %><img src="<%= u.img(r.image, 's') %>" alt="" width="56" height="56" loading="lazy"><% } else { %><span class="ph"></span><% } %>
         <span class="tl-name"><%= r.name %></span>
         <span class="tl-price"><b><%= u.fmtMoney(r.wholesale) %></b> đ/<%= r.unit %></span>
-        <% if (r.change) { %><%- include('partials/change', { r }) %><% } %>
       </a></li>
       <% }) %>
     </ul>
