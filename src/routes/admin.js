@@ -342,8 +342,8 @@ router.post('/zalo-bot', async (req, res) => {
     const token = db.getSecret('zbot_token');
     if (!token) return back('err', 'Hãy lưu mã bot (Bot Token) trước.');
     if (a === 'connect') {
-      const c = await zalobot.latestChat(token, 20);
-      if (!c) return back('err', 'Chưa thấy tin nhắn nào gửi tới bot. Hãy mở Zalo, nhắn cho bot một tin (ví dụ "xin chào"), rồi bấm lại "Kết nối Zalo của tôi" trong vòng 1 phút.');
+      const c = await zalobot.latestChat(token, 45);
+      if (!c) return back('err', 'Chưa thấy tin nhắn nào gửi tới bot trong 45 giây. Bấm lại "Kết nối Zalo của tôi", rồi ngay sau đó mở Zalo nhắn cho bot một tin (ví dụ "xin chào") khi trang đang chờ.');
       db.setSecret('zbot_chat', c.chatId); db.setSecret('zbot_name', c.name);
       await zalobot.sendText(token, c.chatId, '✅ Đã kết nối với website Hưng Thịnh Food. Đơn khách đặt trên web sẽ được gửi vào đây.');
       return back('ok', `Đã kết nối. Đơn hàng mới sẽ gửi tới Zalo của ${c.name || 'bạn'}.`);

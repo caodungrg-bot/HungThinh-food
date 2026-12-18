@@ -57,6 +57,13 @@
     if (b && !confirm(b.dataset.confirm)) e.preventDefault();
   });
 
+  // Nút cần chờ lâu (kết nối Zalo Bot): đổi chữ để biết trang đang chờ
+  document.addEventListener('submit', function (e) {
+    var b = e.submitter;
+    if (!b || !b.dataset.wait || e.defaultPrevented) return;
+    setTimeout(function () { b.textContent = b.dataset.wait; b.disabled = true; }, 0);
+  });
+
   // Ô giá: định dạng 18.000, tô màu ô đã sửa, cảnh báo chênh > 30%
   var form = document.getElementById('price-form');
   if (form) {

@@ -39,17 +39,31 @@ async function sendText(token, chatId, text) {
   for (const part of split(text)) await call(token, 'sendMessage', { chat_id: String(chatId), text: part });
 }
 
-// Tin nhắn mới nhất gửi tới bot (dùng khi kết nối: chủ cửa hàng nhắn cho bot một tin bất kỳ)
-async function latestChat(token, waitSec = 20) {
+// getUpdates không chạy khi bot đã đặt Webhook: gỡ Webhook trước khi chờ tin nhắn
+async function clearWebhook(token) {
   try {
-    const res = await call(token, 'getUpdates', { timeout: String(waitSec) }, (waitSec + 5) * 1000);
-    const list = Array.isArray(res) ? res : [res];
-    const ev = list.reverse().find((u) => u && u.message && u.message.chat && u.message.chat.id);
-    return ev ? { chatId: String(ev.message.chat.id), name: (ev.message.from && ev.message.from.display_name) || '' } : null;
-  } catch (e) {
-    if (e.code === 408) return null; // chưa có tin nhắn mới
-    throw e;
+    const info = await call(token, 'getWebhookInfo', {});
+    if (info && info.url) await call(token, 'deleteWebhook', {});
+  } catch (e) { console.error('Zalo Bot: kiểm tra Webhook', e.code, e.message); }
+}
+
+// Chờ tin nhắn gửi tới bot trong tối đa totalSec giây (Zalo chỉ trả tin nhắn đến trong lúc đang chờ).
+// Dùng khi kết nối: chủ cửa hàng bấm Kết nối rồi nhắn cho bot một tin bất kỳ.
+async function latestChat(token, totalSec = 45) {
+  await clearWebhook(token);
+  const end = Date.now() + totalSec * 1000;
+  while (Date.now() < end) {
+    const wait = Math.max(5, Math.min(25, Math.round((end - Date.now()) / 1000)));
+    try {
+      const res = await call(token, 'getUpdates', { timeout: String(wait) }, (wait + 5) * 1000);
+      const list = (Array.isArray(res) ? res : [res]).filter(Boolean);
+      const ev = list.reverse().find((u) => u.message && u.message.chat && u.message.chat.id);
+      if (ev) return { chatId: String(ev.message.chat.id), name: (ev.message.from && ev.message.from.display_name) || '' };
+    } catch (e) {
+      if (e.code !== 408) throw e; // 408: chưa có tin nhắn mới, chờ tiếp
+    }
   }
+  return null;
 }
 
 const checkToken = (token) => call(token, 'getMe', {});

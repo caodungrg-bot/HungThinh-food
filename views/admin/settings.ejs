@@ -24,8 +24,8 @@
   <ol class="zbot-steps">
     <li>Mở Zalo, tìm <b>Zalo Bot Manager</b>, vào khung chat và chọn <b>Tạo bot</b>. Đặt tên bắt đầu bằng "Bot", ví dụ <i>Bot Hưng Thịnh Food</i>.</li>
     <li>Zalo gửi cho bạn <b>Bot Token</b> (dạng 1234567890:AbCd...). Dán vào ô bên dưới và bấm <b>Lưu mã bot</b>.</li>
-    <li>Trong Zalo, mở bot vừa tạo và nhắn một tin bất kỳ, ví dụ "xin chào".</li>
-    <li>Quay lại đây, bấm <b>Kết nối Zalo của tôi</b>.</li>
+    <li>Bấm <b>Kết nối Zalo của tôi</b>. Trang sẽ chờ tối đa 45 giây.</li>
+    <li>Trong lúc trang đang chờ, mở Zalo, vào bot vừa tạo và nhắn một tin bất kỳ, ví dụ "xin chào". Tin gửi trước khi bấm nút sẽ không được tính.</li>
   </ol>
   <% } %>
   <form method="post" action="/admin/zalo-bot" class="zbot-row">
@@ -36,7 +36,7 @@
   <% if (zbot.hasToken) { %>
   <form method="post" action="/admin/zalo-bot" class="zbot-actions">
     <input type="hidden" name="_csrf" value="<%= csrf %>">
-    <button class="btn" name="action" value="connect"><%= zbot.chat ? 'Kết nối lại Zalo khác' : 'Kết nối Zalo của tôi' %></button>
+    <button class="btn" name="action" value="connect" data-wait="Đang chờ tin nhắn… hãy nhắn cho bot trên Zalo"><%= zbot.chat ? 'Kết nối lại Zalo khác' : 'Kết nối Zalo của tôi' %></button>
     <% if (zbot.chat) { %><button class="btn btn-ghost" name="action" value="test">Gửi tin thử</button><% } %>
     <button class="btn-lite danger" name="action" value="clear" data-confirm="Ngắt kết nối Zalo Bot? Đơn mới sẽ không gửi qua Zalo nữa.">Ngắt kết nối</button>
   </form>
