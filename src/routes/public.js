@@ -13,7 +13,7 @@ function boardContext() {
   return {
     date, rows, updatedAt: date ? db.lastUpdatedAt(date) : null, isToday: date === todayVN(), categories: db.categories().filter((c) => rows.some((r) => r.category_id === c.id)),
     hasRetail: rows.some((r) => r.retail),
-    hasChange: rows.some((r) => r.prev !== null),
+    hasChange: false, // không hiện biến động giá theo ngày cho khách
   };
 }
 

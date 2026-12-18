@@ -22,7 +22,7 @@
     }; });
   }
 %><%- include('partials/head', {
-  description: 'Giá ' + p.name.toLowerCase() + ' hôm nay tại chợ đầu mối Thủ Đức: ' + (_price ? u.fmtMoney(_price) + ' đ/' + p.unit : 'liên hệ để báo giá') + '. Bán sỉ, lẻ; xem biểu đồ giá 30 ngày và đặt hàng qua Zalo, giao tận nơi TP.HCM.',
+  description: 'Giá ' + p.name.toLowerCase() + ' hôm nay tại chợ đầu mối Thủ Đức: ' + (_price ? u.fmtMoney(_price) + ' đ/' + p.unit : 'liên hệ để báo giá') + '. Bán sỉ, lẻ; đặt hàng qua Zalo, giao tận nơi TP.HCM.',
   ogImage: p.image ? u.img(p.image, 'm') : '', ogType: 'product', ld: _ld,
 }) %>
 <%- include('partials/header') %>
@@ -44,7 +44,6 @@
         <b class="num small"><%= u.fmtMoney(row.retail) %></b><span class="per">đ/<%= p.unit %></span>
       </div>
       <% } %>
-      <% if (row && row.change !== null) { %><div><span class="label">So phiên trước</span><%- include('partials/change', { r: row }) %></div><% } %>
     </div>
     <form class="order-box" data-add-cart data-slug="<%= p.slug %>" data-name="<%= p.name %>" data-unit="<%= p.unit %>" data-price="<%= row && row.wholesale ? row.wholesale : 0 %>">
       <label for="qty">Số lượng muốn đặt</label>
@@ -81,24 +80,6 @@
     <figcaption>Ảnh minh họa<% if (credit) { %>: <a href="<%= credit.page %>" target="_blank" rel="noopener"><%= credit.artist || 'Wikimedia Commons' %></a>, <%= credit.license %><% } %></figcaption>
   </figure>
   <% } %>
-  <div class="chart-card">
-    <div class="chart-head">
-      <h2>Đơn giá theo ngày</h2>
-      <div class="seg" role="group" aria-label="Khoảng thời gian">
-        <button type="button" data-range="30" aria-pressed="true">30 ngày</button>
-        <button type="button" data-range="90" aria-pressed="false">90 ngày</button>
-      </div>
-    </div>
-    <div id="chart" class="chart" role="img" aria-label="Biểu đồ đơn giá <%= p.name %> theo ngày"></div>
-    <script type="application/json" id="hist-data"><%- JSON.stringify({ unit: p.unit, history: hist.map(h => [h.date, h.wholesale]) }).replace(/</g, '\\u003c') %></script>
-    <% if (stats) { %>
-    <dl class="stats">
-      <div><dt>Thấp nhất 30 ngày</dt><dd><%= u.fmtMoney(stats.min30) %> đ</dd></div>
-      <div><dt>Trung bình 30 ngày</dt><dd><%= u.fmtMoney(stats.avg30) %> đ</dd></div>
-      <div><dt>Cao nhất 30 ngày</dt><dd><%= u.fmtMoney(stats.max30) %> đ</dd></div>
-    </dl>
-    <% } %>
-  </div>
   </div>
 </section>
 
