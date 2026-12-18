@@ -150,3 +150,10 @@ form.inline { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; m
 .v-cols .a-card { margin: 0; }
 .v-table thead th { position: static; }
 @media (max-width: 900px) { .v-stats { grid-template-columns: 1fr 1fr; } .v-main { grid-column: 1 / -1; } .v-cols { grid-template-columns: 1fr; } }
+
+/* Sao chép mã đơn */
+.o-code { display: inline-flex; align-items: center; gap: .4rem; }
+.copy-code { display: inline-flex; align-items: center; gap: .3rem; min-height: 30px; padding: .15rem .6rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font: 500 .82rem 'Be Vietnam Pro', sans-serif; cursor: pointer; }
+.copy-code:hover { border-color: var(--ink); color: var(--ink); }
+.copy-code.done { background: var(--green-bg); border-color: var(--green-bg); color: var(--green-ink); }
+.sr-copy { position: fixed; top: 0; left: 0; opacity: 0; }

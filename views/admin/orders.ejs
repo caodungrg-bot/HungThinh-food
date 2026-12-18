@@ -16,7 +16,7 @@
 <% rows.forEach(function (o) { %>
   <li class="a-card <%= o.is_done ? 'read' : 'unread' %>">
     <div class="msg-head">
-      <b><%= o.code %></b>
+      <span class="o-code"><b><%= o.code %></b><button type="button" class="copy-code" data-copy="<%= o.code %>" title="Sao chép mã đơn <%= o.code %>" aria-live="polite"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Sao chép</span></button></span>
       <span><%= o.name %></span>
       <a href="tel:<%= o.phone.replace(/[^\d+]/g, '') %>"><%= o.phone %></a>
       <span class="tag <%= o.is_done ? 'ok' : '' %>"><%= o.is_done ? 'Đã xử lý' : 'Mới' %></span>

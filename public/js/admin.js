@@ -15,6 +15,40 @@
   // Chọn ngày tự chuyển trang
   document.querySelectorAll('[data-autosubmit]').forEach(function (el) { el.addEventListener('change', function () { el.form.submit(); }); });
 
+  // Sao chép mã đơn
+  // Cách cũ, chạy được cả khi trình duyệt không cho dùng Clipboard API
+  var copyOld = function (t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.className = 'sr-copy';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  };
+  var copyText = function (t) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(t).catch(function () { if (!copyOld(t)) throw new Error('copy'); });
+    }
+    return copyOld(t) ? Promise.resolve() : Promise.reject(new Error('copy'));
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]');
+    if (!b) return;
+    var label = b.querySelector('span');
+    copyText(b.dataset.copy).then(function () {
+      b.classList.add('done'); label.textContent = 'Đã chép';
+    }, function () {
+      // Không chép tự động được: bôi đen sẵn mã đơn để bấm Ctrl+C
+      var code = b.parentNode.querySelector('b');
+      var r = document.createRange(); r.selectNodeContents(code);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      label.textContent = 'Bấm Ctrl+C';
+    });
+    clearTimeout(b._t);
+    b._t = setTimeout(function () { b.classList.remove('done'); label.textContent = 'Sao chép'; }, 2500);
+  });
+
   // Hỏi lại trước khi xóa
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-confirm]');
