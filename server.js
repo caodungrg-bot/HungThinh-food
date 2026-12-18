@@ -36,6 +36,7 @@ function assetHash(...files) {
   return h.digest('hex').slice(0, 10);
 }
 app.locals.assetV = assetHash('css/site.css', 'js/site.js', 'js/cart.js');
+app.locals.adminV = assetHash('css/admin.css', 'js/admin.js');
 
 app.use(helmet({
   contentSecurityPolicy: {
@@ -72,6 +73,9 @@ app.use((req, res, next) => {
   res.locals.canonical = res.locals.baseUrl + (req.path === '/' ? '/' : req.path.replace(/\/+$/, ''));
   next();
 });
+
+// Đếm lượt truy cập (xem trong Quản trị > Truy cập)
+app.use(require('./src/stats').middleware((req) => !!require('./src/auth').sessionOf(req)));
 
 app.use('/api', require('./src/routes/api'));
 app.use('/admin', require('./src/routes/admin'));

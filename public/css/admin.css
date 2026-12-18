@@ -123,3 +123,30 @@ form.inline { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; m
 .zbot-row label { display: grid; gap: .3rem; flex: 1 1 320px; font-size: .9rem; color: var(--muted); }
 .zbot-row input { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; min-height: 40px; }
 .zbot-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+/* Lượt truy cập */
+.seg { display: flex; background: #fff; border-radius: 999px; box-shadow: 0 0 0 1px var(--line); padding: 3px; }
+.seg a { padding: .35rem .9rem; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.seg a[aria-current="page"] { background: var(--ink); color: #fff; }
+.v-stats { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 1rem; }
+.v-stat { background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .2rem; }
+.v-stat span { color: var(--muted); font-size: .88rem; }
+.v-stat b { font: 700 2rem/1.1 'Bricolage Grotesque', sans-serif; font-variant-numeric: tabular-nums; }
+.v-stat small { color: var(--muted); font-size: .82rem; }
+.v-main { background: var(--ink); color: #fff; box-shadow: none; }
+.v-main span, .v-main small { color: rgba(255,255,255,.75); }
+.v-main b { font-size: 2.8rem; color: var(--yellow); }
+.v-legend { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.v-legend h2 { margin: 0 auto 0 0; }
+.v-legend span { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .88rem; }
+.v-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.k-views { background: #C9D5F0; } .k-people { background: var(--blue); }
+.v-chart { width: 100%; height: auto; display: block; margin-top: .75rem; }
+.v-chart .b-views { fill: #C9D5F0; } .v-chart .b-people { fill: var(--blue); }
+.v-chart .hit { fill: transparent; } .v-chart g:hover .b-views { fill: #A9BCE8; }
+.v-chart .grid { stroke: var(--line); stroke-dasharray: 4 4; } .v-chart .base { stroke: #B8BFB2; }
+.v-chart .ax { fill: var(--muted); font-size: 13px; font-family: 'Be Vietnam Pro', sans-serif; }
+.v-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.v-cols .a-card { margin: 0; }
+.v-table thead th { position: static; }
+@media (max-width: 900px) { .v-stats { grid-template-columns: 1fr 1fr; } .v-main { grid-column: 1 / -1; } .v-cols { grid-template-columns: 1fr; } }

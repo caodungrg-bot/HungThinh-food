@@ -1,0 +1,72 @@
+<%- include('_head') %>
+<%
+  const dmy = (d) => d.split('-').reverse().join('/');
+  const dm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
+  const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
+  const diff = r.today.people - r.yesterday.people;
+  const maxV = Math.max(1, ...r.series.map((s) => s.views));
+  const W = 1000, H = 220, n = r.series.length, slot = W / n, bw = Math.max(2, slot * 0.62);
+  const every = n <= 7 ? 1 : n <= 30 ? 5 : 15;
+  const totalSrc = r.sources.reduce((a, s) => a + s.n, 0) || 1;
+%>
+<div class="a-head">
+  <div>
+    <h1>Lượt truy cập</h1>
+    <p class="muted">Bắt đầu đếm từ ngày <%= dmy(r.since || r.today.day) %>. Không tính robot của Google, Facebook và lượt bạn xem khi đang đăng nhập quản trị.</p>
+  </div>
+  <nav class="seg" aria-label="Khoảng thời gian">
+    <% [7, 30, 90].forEach((k) => { %><a href="/admin/truy-cap?ky=<%= k %>" <%- k === days ? 'aria-current="page"' : '' %>><%= k %> ngày</a><% }) %>
+  </nav>
+</div>
+
+<div class="v-stats">
+  <div class="v-stat v-main">
+    <span>Khách hôm nay</span>
+    <b><%= fmt(r.today.people) %></b>
+    <small><%= diff === 0 ? 'Bằng hôm qua' : (diff > 0 ? 'Hơn hôm qua ' + fmt(diff) : 'Ít hơn hôm qua ' + fmt(-diff)) %> (hôm qua <%= fmt(r.yesterday.people) %>)</small>
+  </div>
+  <div class="v-stat"><span>Lượt xem trang hôm nay</span><b><%= fmt(r.today.views) %></b></div>
+  <div class="v-stat"><span>Khách trong <%= days %> ngày</span><b><%= fmt(r.totalPeople) %></b><small>Cộng số khách từng ngày</small></div>
+  <div class="v-stat"><span>Lượt xem trong <%= days %> ngày</span><b><%= fmt(r.totalViews) %></b></div>
+  <div class="v-stat"><span>Đơn đặt trên web trong <%= days %> ngày</span><b><%= fmt(r.totalOrders) %></b><small><a href="/admin/don-hang">Xem đơn hàng</a></small></div>
+</div>
+
+<section class="a-card">
+  <div class="v-legend"><h2>Theo ngày</h2><span><i class="k-views"></i>Lượt xem trang</span><span><i class="k-people"></i>Khách</span></div>
+  <svg class="v-chart" viewBox="0 0 <%= W %> <%= H + 28 %>" role="img" aria-label="Biểu đồ lượt xem và số khách theo ngày trong <%= days %> ngày">
+    <% [0.5, 1].forEach((f) => { const y = H - H * f; %><line class="grid" x1="0" x2="<%= W %>" y1="<%= y %>" y2="<%= y %>"/><text class="ax" x="<%= W - 4 %>" y="<%= y + 14 %>" text-anchor="end"><%= fmt(Math.round(maxV * f)) %></text><% }) %>
+    <line class="base" x1="0" x2="<%= W %>" y1="<%= H %>" y2="<%= H %>"/>
+    <% r.series.forEach((s, i) => {
+      const x = i * slot + (slot - bw) / 2;
+      const hv = s.views / maxV * H, hp = s.people / maxV * H; %>
+      <g><title><%= dmy(s.day) %>: <%= fmt(s.people) %> khách, <%= fmt(s.views) %> lượt xem<%= s.orders ? ', ' + s.orders + ' đơn hàng' : '' %></title>
+        <rect class="b-views" x="<%= x %>" y="<%= H - hv %>" width="<%= bw %>" height="<%= hv %>" rx="2"/>
+        <rect class="b-people" x="<%= x + bw * 0.2 %>" y="<%= H - hp %>" width="<%= bw * 0.6 %>" height="<%= hp %>" rx="2"/>
+        <rect class="hit" x="<%= i * slot %>" y="0" width="<%= slot %>" height="<%= H %>"/>
+      </g>
+      <% if (i % every === 0 || i === n - 1) { %><text class="ax" x="<%= i * slot + slot / 2 %>" y="<%= H + 20 %>" text-anchor="middle"><%= dm(s.day) %></text><% } %>
+    <% }) %>
+  </svg>
+</section>
+
+<div class="v-cols">
+  <section class="a-card">
+    <h2>Khách đến từ đâu</h2>
+    <p class="muted">Tính lượt vào web từ bên ngoài, không tính lúc khách bấm sang trang khác trong web.</p>
+    <% if (!r.sources.length) { %><p class="muted">Chưa có số liệu.</p><% } else { %>
+    <table class="a-table v-table">
+      <thead><tr><th>Nguồn</th><th class="num">Lượt vào</th><th class="num">Tỷ lệ</th></tr></thead>
+      <tbody><% r.sources.forEach((s) => { %><tr><td><%= s.source %></td><td class="num"><%= fmt(s.n) %></td><td class="num"><%= Math.round(s.n / totalSrc * 100) %>%</td></tr><% }) %></tbody>
+    </table><% } %>
+  </section>
+  <section class="a-card">
+    <h2>Trang được xem nhiều nhất</h2>
+    <p class="muted">Mặt hàng khách quan tâm nhất là những trang sản phẩm đứng đầu.</p>
+    <% if (!r.pages.length) { %><p class="muted">Chưa có số liệu.</p><% } else { %>
+    <table class="a-table v-table">
+      <thead><tr><th>Trang</th><th class="num">Lượt xem</th></tr></thead>
+      <tbody><% r.pages.forEach((p) => { %><tr><td><a href="<%= p.path %>" target="_blank" rel="noopener"><%= p.name %></a></td><td class="num"><%= fmt(p.n) %></td></tr><% }) %></tbody>
+    </table><% } %>
+  </section>
+</div>
+<%- include('_foot') %>

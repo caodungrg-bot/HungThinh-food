@@ -231,6 +231,29 @@ async function sendOrdersExcel(res, list, name, label) {
   await wb.xlsx.write(res); res.end();
 }
 
+// ---------- Lượt truy cập ----------
+const PAGE_NAMES = { '/': 'Trang chủ', '/bang-gia': 'Bảng giá', '/san-pham': 'Sản phẩm', '/lien-he': 'Liên hệ', '/gioi-thieu': 'Giới thiệu', '/van-chuyen': 'Vận chuyển', '/nguon-anh': 'Nguồn ảnh' };
+router.get('/truy-cap', (req, res) => {
+  const days = [7, 30, 90].includes(Number(req.query.ky)) ? Number(req.query.ky) : 30;
+  const r = require('../stats').report(days);
+  const bySlug = db.db.prepare('SELECT name FROM products WHERE slug = ?');
+  r.pages = r.pages.map((p) => {
+    const m = p.path.match(/^\/bang-gia\/([^/]+)$/);
+    const prod = m && bySlug.get(m[1]);
+    return { ...p, name: PAGE_NAMES[p.path] || (prod ? prod.name : p.path) };
+  });
+  // Đơn hàng trong kỳ, theo ngày
+  const from = r.series[0].day;
+  const ordersByDay = {};
+  for (const o of db.db.prepare('SELECT created_at FROM orders ORDER BY created_at DESC LIMIT 2000').all()) {
+    const d = todayVN(new Date(o.created_at));
+    if (d >= from) ordersByDay[d] = (ordersByDay[d] || 0) + 1;
+  }
+  r.series.forEach((s) => { s.orders = ordersByDay[s.day] || 0; });
+  r.totalOrders = r.series.reduce((a, s) => a + s.orders, 0);
+  res.render('admin/visits', { title: 'Lượt truy cập', days, r });
+});
+
 router.get('/don-hang', (req, res) => {
   const day = isISODate(req.query.ngay) ? req.query.ngay : '';
   const days = db.db.prepare('SELECT created_at FROM orders ORDER BY created_at DESC LIMIT 500').all()
