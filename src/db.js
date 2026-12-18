@@ -113,6 +113,7 @@ const DEFAULT_SETTINGS = {
   wholesale_note: 'Đơn giá tham khảo theo báo giá của Hưng Thịnh Food, có thể thay đổi theo giá chợ. Liên hệ để có giá theo số lượng và điều kiện công nợ.',
   map_query: 'Số 141 Quốc Lộ 1A, Phường Tam Bình, Thành Phố Hồ Chí Minh',
   google_verify: '',
+  facebook: 'https://www.facebook.com/profile.php?id=61597435991560',
 };
 
 // Đổi giờ làm việc cũ (nếu chưa từng sửa trong trang quản trị) sang giờ mới

@@ -45,7 +45,7 @@
       areaServed: [{ '@type': 'City', name: 'Thành phố Hồ Chí Minh' }, { '@type': 'AdministrativeArea', name: 'Bình Dương' }],
       openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
       priceRange: '₫', currenciesAccepted: 'VND',
-      sameAs: ['https://zalo.me/' + site.zalo],
+      sameAs: ['https://zalo.me/' + site.zalo].concat(site.facebook ? [site.facebook] : []),
     },
     { '@type': 'WebSite', '@id': baseUrl + '/#website', url: baseUrl + '/', name: 'HUNG THINH FOOD', inLanguage: 'vi', publisher: { '@id': baseUrl + '/#cuahang' } },
   ],

@@ -7,7 +7,7 @@
 <section class="wrap contact-grid">
   <div class="contact-info">
     <a class="big-phone dark" href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a>
-    <p><a class="btn btn-primary" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Nhắn Zalo <%= site.zalo %></a></p>
+    <p class="contact-btns"><a class="btn btn-primary" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Nhắn Zalo <%= site.zalo %></a><% if (site.facebook) { %> <a class="btn btn-fb" href="<%= site.facebook %>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></svg>Fanpage Facebook</a><% } %></p>
     <dl>
       <dt>Địa chỉ</dt><dd><%= site.address %></dd>
       <dt>Giờ làm việc</dt><dd><%= site.hours %></dd>
