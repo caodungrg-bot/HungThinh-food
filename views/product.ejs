@@ -22,7 +22,7 @@
     }; });
   }
 %><%- include('partials/head', {
-  description: 'Giá ' + p.name.toLowerCase() + ' hôm nay tại chợ đầu mối Thủ Đức: ' + (_price ? u.fmtMoney(_price) + ' đ/' + p.unit : 'liên hệ để báo giá') + '. Bán sỉ, lẻ; đặt hàng qua Zalo, giao tận nơi TP.HCM.',
+  description: 'Giá ' + p.name.toLowerCase() + ' tại chợ đầu mối Thủ Đức' + (_price ? (row.price_date === u.todayVN() ? ' hôm nay ' : ' cập nhật ngày ') + u.fmtDate(row.price_date) + ': ' + u.fmtMoney(_price) + ' đ/' + p.unit : ': liên hệ để báo giá') + '. Bán sỉ, lẻ; đặt hàng qua Zalo, giao tận nơi Thành phố Hồ Chí Minh.',
   ogImage: p.image ? u.img(p.image, 'm') : '', ogType: 'product', ld: _ld,
 }) %>
 <%- include('partials/header') %>

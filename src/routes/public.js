@@ -75,6 +75,16 @@ router.get('/bang-gia.xlsx', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
+// Tiêu đề Google của từng món: có giá trong ngày mới ghi "hôm nay", giá cũ thì ghi rõ ngày của giá đó
+function priceTitle(p, row) {
+  const name = p.name.toLowerCase();
+  if (!row || !row.wholesale) return `Giá ${name}, chợ đầu mối Thủ Đức`;
+  const when = row.price_date === todayVN() ? 'hôm nay' : 'mới nhất';
+  const t = `Giá ${name} ${when} ${fmtDate(row.price_date, { year: false })}: ${util.fmtMoney(row.wholesale)}đ/${p.unit}`;
+  const market = ', chợ đầu mối Thủ Đức';
+  return t.length + market.length <= 65 ? t + market : t;
+}
+
 router.get('/bang-gia/:slug', (req, res, next) => {
   const p = db.productBySlug(req.params.slug);
   if (!p || !p.active) return next();
@@ -99,7 +109,7 @@ router.get('/bang-gia/:slug', (req, res, next) => {
   const reviews = db.reviewsOf(p.id);
   const rstats = db.reviewStats(p.id);
   const rv = req.query['danh-gia'];
-  res.render('product', { p, info, guides, row, hist, stats, related, nav, date, reviews, rstats, reviewSent: rv === 'ok', reviewError: rv === 'loi', credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay, chợ đầu mối Thủ Đức` });
+  res.render('product', { p, info, guides, row, hist, stats, related, nav, date, reviews, rstats, reviewSent: rv === 'ok', reviewError: rv === 'loi', credit: creditOf(p.image), title: priceTitle(p, row) });
 });
 
 // Khách gửi đánh giá: lưu ở trạng thái chờ duyệt, cửa hàng duyệt trong trang quản trị rồi mới hiện
