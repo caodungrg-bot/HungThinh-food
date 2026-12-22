@@ -4,6 +4,7 @@ const db = require('../db');
 const util = require('../util');
 const { todayVN, fmtDate } = util;
 const { priceWorkbook } = require('../excel');
+const noiDung = require('../data/noi-dung');
 
 const router = express.Router();
 
@@ -50,7 +51,7 @@ router.get('/', (req, res) => {
   }
   const up = ctx.rows.filter((r) => r.change > 0).length;
   const down = ctx.rows.filter((r) => r.change < 0).length;
-  res.render('home', { ...ctx, featured, groups, slides, priceRows: featured.slice(0, 8), up, down, title: null });
+  res.render('home', { ...ctx, featured, groups, slides, priceRows: featured.slice(0, 8), up, down, guidePages: noiDung.pages, title: null });
 });
 
 router.get('/san-pham', (req, res) => {
@@ -93,10 +94,12 @@ router.get('/bang-gia/:slug', (req, res, next) => {
   const nav = same.length > 1 && at >= 0
     ? { prev: same[(at - 1 + same.length) % same.length], next: same[(at + 1) % same.length], pos: at + 1, total: same.length }
     : null;
+  const info = noiDung.products[p.slug] || null;
+  const guides = noiDung.posts.filter((x) => x.items.includes(p.slug)).map((x) => ({ href: `/meo-bep/${x.slug}`, nav: x.nav }));
   const reviews = db.reviewsOf(p.id);
   const rstats = db.reviewStats(p.id);
   const rv = req.query['danh-gia'];
-  res.render('product', { p, row, hist, stats, related, nav, date, reviews, rstats, reviewSent: rv === 'ok', reviewError: rv === 'loi', credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay, chợ đầu mối Thủ Đức` });
+  res.render('product', { p, info, guides, row, hist, stats, related, nav, date, reviews, rstats, reviewSent: rv === 'ok', reviewError: rv === 'loi', credit: creditOf(p.image), title: `Giá ${p.name.toLowerCase()} hôm nay, chợ đầu mối Thủ Đức` });
 });
 
 // Khách gửi đánh giá: lưu ở trạng thái chờ duyệt, cửa hàng duyệt trong trang quản trị rồi mới hiện
@@ -131,6 +134,25 @@ router.get('/nguon-anh', (req, res) => {
 router.get('/gioi-thieu', (req, res) => res.render('about', { title: 'Giới thiệu Hưng Thịnh Food, nông sản chợ Thủ Đức', description: 'Hưng Thịnh Food thu mua rau củ, trái cây mỗi ngày tại chợ đầu mối Thủ Đức và các vùng trồng Đà Lạt, miền Tây, Củ Chi; cung cấp cho nhà hàng, bếp ăn, trường học và gia đình tại TP.HCM.' }));
 router.get('/van-chuyen', (req, res) => res.render('shipping', { title: 'Vận chuyển, miễn phí cho đơn từ ' + util.freeKg(res.locals.site) + 'kg' }));
 
+// Trang theo nhóm khách và bài Mẹo bếp (nội dung ở src/data/noi-dung.js)
+function renderGuide(res, c, kind) {
+  const date = db.latestPriceDate();
+  const rows = db.board(date);
+  const items = c.items.map((slug) => rows.find((r) => r.slug === slug)).filter(Boolean);
+  const cover = items.find((r) => r.image);
+  const list = kind === 'bai' ? noiDung.posts : noiDung.pages;
+  const others = list.filter((x) => x !== c).map((x) => ({ href: (kind === 'bai' ? '/meo-bep/' : '/') + x.slug, nav: x.nav }));
+  if (kind !== 'bai') others.push({ href: '/meo-bep', nav: 'Mẹo bếp' });
+  res.render('noi-dung', { c, kind, items, date, others, title: c.title, ogImage: cover ? util.img(cover.image, 'm') : '/img/og-cover.jpg' });
+}
+for (const c of noiDung.pages) router.get('/' + c.slug, (req, res) => renderGuide(res, c, 'trang'));
+router.get('/meo-bep', (req, res) => res.render('meo-bep', { title: 'Mẹo bếp: chọn, giữ rau củ tươi', posts: noiDung.posts }));
+router.get('/meo-bep/:slug', (req, res, next) => {
+  const c = noiDung.posts.find((x) => x.slug === req.params.slug);
+  if (!c) return next();
+  renderGuide(res, c, 'bai');
+});
+
 router.get('/lien-he', (req, res) => res.render('contact', { title: 'Liên hệ đặt hàng, báo giá', description: 'Liên hệ Hưng Thịnh Food để đặt rau củ, trái cây và nhận báo giá sỉ: điện thoại, Zalo, địa chỉ và bản đồ.', sent: req.query.sent === '1', error: null, form: { kind: req.query.loai === 'nha-hang' ? 'Nhà hàng, quán ăn' : '' } }));
 
 router.post('/lien-he', (req, res) => {
@@ -156,12 +178,13 @@ router.get('/robots.txt', (req, res) => {
 
 router.get('/sitemap.xml', (req, res) => {
   const base = res.locals.baseUrl;
-  const today = todayVN();
+  const priced = db.latestPriceDate(); // ngày đổi giá gần nhất: lastmod phải đúng thì Google mới dùng
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const pages = [['/', 1.0], ['/bang-gia', 0.9], ['/san-pham', 0.8], ['/van-chuyen', 0.6], ['/gioi-thieu', 0.6], ['/lien-he', 0.6], ['/nguon-anh', 0.2]]
-    .map(([loc, pr]) => ({ loc, pr }));
-  const items = db.board().map((r) => ({ loc: `/bang-gia/${r.slug}`, pr: 0.7, img: r.image ? util.img(r.image, 'm') : '', name: r.name }));
-  const body = pages.concat(items).map((x) => `<url><loc>${base}${x.loc}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>${x.pr.toFixed(1)}</priority>${x.img ? `<image:image><image:loc>${base}${x.img}</image:loc><image:title>${esc(x.name)}</image:title></image:image>` : ''}</url>`).join('');
+  const pages = [['/', 1.0, priced], ['/bang-gia', 0.9, priced], ['/san-pham', 0.8, priced], ['/van-chuyen', 0.6], ['/gioi-thieu', 0.6], ['/lien-he', 0.6], ['/meo-bep', 0.6], ['/nguon-anh', 0.2]]
+    .concat(noiDung.pages.map((c) => ['/' + c.slug, 0.8, c.updated]), noiDung.posts.map((c) => ['/meo-bep/' + c.slug, 0.6, c.updated || c.date]))
+    .map(([loc, pr, mod]) => ({ loc, pr, mod }));
+  const items = db.board().map((r) => ({ loc: `/bang-gia/${r.slug}`, pr: 0.7, mod: priced, img: r.image ? util.img(r.image, 'm') : '', name: r.name }));
+  const body = pages.concat(items).map((x) => `<url><loc>${base}${x.loc}</loc>${x.mod ? `<lastmod>${x.mod}</lastmod>` : ''}<priority>${x.pr.toFixed(1)}</priority>${x.img ? `<image:image><image:loc>${base}${x.img}</image:loc><image:title>${esc(x.name)}</image:title></image:image>` : ''}</url>`).join('');
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${body}</urlset>`);
 });
 

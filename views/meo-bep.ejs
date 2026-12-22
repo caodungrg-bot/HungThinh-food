@@ -1,0 +1,11 @@
+<%- include('partials/head', { description: 'Mẹo chọn, bảo quản rau củ và tính lượng hàng cho bếp nhà hàng, quán ăn, bếp ăn công nghiệp từ Hưng Thịnh Food.' }) %>
+<%- include('partials/header') %>
+<%- include('partials/banner', { heading: 'Mẹo bếp', trail: [['Mẹo bếp']] }) %>
+<section class="wrap guide-index">
+  <ul>
+    <% posts.forEach(function (p) { %>
+    <li><h2><a href="/meo-bep/<%= p.slug %>"><%= p.title %></a></h2><p><%= p.description %></p></li>
+    <% }) %>
+  </ul>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,48 @@
+<%
+  var t = function (s) { return String(s).replace(/\{kg\}/g, u.freeKg(site)); };
+  var isPost = kind === 'bai';
+  var ld = isPost ? { '@type': 'Article', headline: c.title, description: t(c.description), datePublished: c.date, dateModified: c.updated || c.date, inLanguage: 'vi', mainEntityOfPage: canonical, image: baseUrl + ogImage, author: { '@id': baseUrl + '/#cuahang' }, publisher: { '@id': baseUrl + '/#cuahang' } }
+    : { '@type': 'Service', name: c.title, description: t(c.description), url: canonical, provider: { '@id': baseUrl + '/#cuahang' }, areaServed: ['Thành phố Hồ Chí Minh', 'Bình Dương'] };
+%><%- include('partials/head', { description: t(c.description), ogImage: ogImage, ogType: isPost ? 'article' : 'website', ld: ld }) %>
+<%- include('partials/header') %>
+<%- include('partials/banner', { heading: c.title, trail: isPost ? [['Mẹo bếp', '/meo-bep'], [c.nav]] : [[c.nav]] }) %>
+
+<section class="wrap prose-grid guide">
+  <article class="prose">
+    <p class="guide-lead"><%= t(c.lead) %></p>
+    <% c.sections.forEach(function (s) { %>
+    <h2><%= t(s.h) %></h2>
+    <% (s.p || []).forEach(function (x) { %><p><%= t(x) %></p><% }) %>
+    <% if (s.ul) { %><ul><% s.ul.forEach(function (x) { %><li><%= t(x) %></li><% }) %></ul><% } %>
+    <% }) %>
+    <% if (c.faq) { %>
+    <h2>Câu hỏi thường gặp</h2>
+    <% c.faq.forEach(function (q) { %><h3><%= t(q[0]) %></h3><p><%= t(q[1]) %></p><% }) %>
+    <% } %>
+    <% if (isPost) { %><p class="muted">Cập nhật <%= u.fmtDate(c.updated || c.date) %></p><% } %>
+  </article>
+  <aside class="about-aside">
+    <h2>Đặt hàng cho sáng mai</h2>
+    <p>Nhận đơn đến 24h. Miễn phí vận chuyển cho đơn từ <%= u.freeKg(site) %>kg.</p>
+    <div class="guide-cta">
+      <a class="btn btn-primary" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Nhắn Zalo đặt hàng</a>
+      <a class="btn btn-ghost" href="tel:<%= site.phone.replace(/\s/g, '') %>">Gọi <%= site.phone %></a>
+    </div>
+    <h2><%= isPost ? 'Mẹo bếp khác' : 'Xem thêm' %></h2>
+    <ul class="guide-links">
+      <% others.forEach(function (o) { %><li><a href="<%= o.href %>"><%= o.nav %></a></li><% }) %>
+    </ul>
+  </aside>
+</section>
+
+<% if (items.length) { %>
+<section class="wrap related guide-items">
+  <h2><%= isPost ? 'Món có trong bài' : 'Món thường đặt' %></h2>
+  <p class="page-sub">Đơn giá ngày <%= u.fmtDate(date) %>. Ảnh chỉ để minh họa. <a href="/bang-gia">Xem cả bảng giá</a></p>
+  <ul class="pgrid <%= isPost ? 'guide-3' : 'guide-4' %>">
+    <% items.forEach(function (r) { %><li><%- include('partials/pcard', { r }) %></li><% }) %>
+  </ul>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

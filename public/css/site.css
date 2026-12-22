@@ -657,3 +657,30 @@ span.ribbon-more { color: var(--muted); font-weight: 400; }
 .freeship.ok .fs-bar { display: none; }
 @media (prefers-reduced-motion: reduce) { .fs-bar i { transition: none; } }
 .order-free { margin: .4rem 0 0; font-size: .9rem; font-weight: 600; color: var(--green-800); }
+
+/* Trang theo nhóm khách, Mẹo bếp, thông tin món */
+.guide { padding-top: 2.25rem; }
+.guide-lead { font-size: 1.2rem; line-height: 1.6; font-weight: 500; color: var(--green-800); }
+.guide .prose h3 { margin: 1.25rem 0 .25rem; font-size: 1.05rem; }
+.guide-cta { display: flex; flex-direction: column; gap: .6rem; margin: 1rem 0 1.75rem; }
+.guide-links { list-style: none; margin: 0; padding: 0; }
+.guide-links li + li { border-top: 1px solid var(--line); }
+.guide-links a { display: block; padding: .7rem 0; }
+.guide-index ul { list-style: none; margin: 0; padding: 1.5rem 0 3rem; max-width: 48rem; }
+.guide-index li { padding: 1.35rem 0; }
+.guide-index li + li { border-top: 1px solid var(--line); }
+.guide-index h2 { font-size: 1.25rem; margin: 0 0 .35rem; }
+.guide-index p { color: var(--muted); margin: 0; }
+.product-info { padding-bottom: 2.5rem; }
+.product-info dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2.5rem; margin: 1rem 0; }
+.product-info dt { font-weight: 700; color: var(--green-800); margin-bottom: .25rem; }
+.product-info dd { margin: 0; }
+.home-guides { padding: 3rem 0; }
+.home-guides ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2.5rem; }
+.home-guides a { display: block; padding: .9rem 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+@media (max-width: 900px) { .home-guides ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) { .product-info dl, .home-guides ul { grid-template-columns: 1fr; } }
+.guide-items .guide-4 { grid-template-columns: repeat(4, 1fr); }
+.guide-items .guide-3 { grid-template-columns: repeat(3, 1fr); }
+.product-info h2 { color: var(--green-800); }
+@media (max-width: 720px) { .guide-items .guide-4, .guide-items .guide-3 { grid-template-columns: 1fr 1fr; } }

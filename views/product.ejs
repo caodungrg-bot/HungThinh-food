@@ -83,6 +83,18 @@
   </div>
 </section>
 
+<% if (info) { %>
+<section class="wrap product-info" aria-labelledby="pi-title">
+  <h2 id="pi-title">Chọn, giữ và nấu <%= p.name.toLowerCase() %></h2>
+  <dl>
+    <div><dt>Cách chọn</dt><dd><%= info[0] %></dd></div>
+    <div><dt>Cách giữ</dt><dd><%= info[1] %></dd></div>
+    <div><dt>Món hợp nấu</dt><dd><%= info[2] %></dd></div>
+  </dl>
+  <% if (guides.length) { %><p>Đọc thêm: <% guides.forEach(function (g, i) { %><%= i ? ', ' : '' %><a href="<%= g.href %>"><%= g.nav %></a><% }) %></p><% } %>
+</section>
+<% } %>
+
 <section class="wrap reviews" id="danh-gia" aria-labelledby="rv-title">
   <div class="rv-head">
     <h2 id="rv-title">Đánh giá và bình luận</h2>

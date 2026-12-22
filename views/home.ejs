@@ -111,6 +111,14 @@
   </div>
 </section>
 
+<section class="wrap home-guides" aria-labelledby="hg-title">
+  <h2 id="hg-title">Hưng Thịnh giao cho bếp của bạn</h2>
+  <ul>
+    <% guidePages.forEach(function (c) { %><li><a href="/<%= c.slug %>"><%= c.nav %></a></li><% }) %>
+    <li><a href="/meo-bep">Mẹo bếp</a></li>
+  </ul>
+</section>
+
 <section class="contact-band">
   <div class="wrap contact-band-in">
     <div>
