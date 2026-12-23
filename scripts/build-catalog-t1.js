@@ -14,6 +14,7 @@ const CATEGORIES = [
   ['so-che', 'Rau củ sơ chế sẵn'],
   ['trai-cay', 'Trái cây'],
   ['trai-cay-nhap-khau', 'Trái cây nhập khẩu'],
+  ['nong-san-nhap-khau', 'Nông sản nhập khẩu'],
   ['dau-hu-bun', 'Đậu hũ, bún, bánh'],
   ['trung', 'Trứng'],
   ['gao', 'Gạo'],
